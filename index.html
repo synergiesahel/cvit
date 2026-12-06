@@ -233,6 +233,9 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 .zot-go{display:flex;align-items:center;gap:14px;font-weight:600;font-size:16px;color:var(--accent);white-space:nowrap}
 .zot-link:hover .arrow-circle{transform:translateX(5px);background:var(--accent);color:#fff}
 @media (max-width:760px){.zot-inner{grid-template-columns:1fr}.zot-art{width:100%;max-width:300px}}
+.contact-cta{margin-top:24px}
+.contact-desc a{text-decoration:underline;text-underline-offset:2px}
+.contact-desc a:hover{color:var(--accent)}
 .site-footer{border-top:1px solid var(--border)}
 .footer-inner{max-width:var(--page-max);margin:0 auto;padding:28px var(--gutter);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-muted)}
 .footer-inner a:hover{color:var(--accent)}
@@ -255,6 +258,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <a class="nav-link" href="#/prise-en-charge" data-nav="prise-en-charge">Prise en charge</a>
 <a class="nav-link" href="#/prevention" data-nav="prevention">Prévention</a>
 <a class="nav-link" href="#/news" data-nav="news">News</a>
+<a class="nav-link" href="#/contact" data-nav="contact">Contact</a>
 </nav>
 <a class="nav-cta" href="#/tableau-de-bord" data-nav="tableau-de-bord">Tableau de bord</a>
 </div>
@@ -473,6 +477,28 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </a>
 </section>
 </div>
+
+<div class="page" data-route="contact" hidden>
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/960px-Canton_Nassian.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1920px-Canton_Nassian.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4000" height="3000" alt="Piste de terre rouge sous les arbres dans le canton de Nassian" style="object-position:50% 60%" loading="lazy" decoding="async"><figcaption>Piste dans le canton de Nassian. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Canton_Nassian.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
+<section class="sec pt-page pb-md">
+<h1 class="page-title page-title-anchor mw" style="--mw:15ch" tabindex="-1">Nous contacter.</h1>
+<p class="page-lede mw" style="--mw:54ch">Une question sur les données de veille, une province à couvrir ou un partenariat autour de Synex : écrivez à l'équipe de Synergie Sahel.</p>
+</section>
+<section class="sec pb-xxl">
+<div class="split">
+<div>
+<h2 class="split-title">Un courriel suffit.</h2>
+<p class="split-lede">Décrivez votre besoin en quelques lignes. Nous revenons vers vous sous 48 heures.</p>
+<p class="contact-cta"><a class="btn btn-primary" href="mailto:salamat@synergiesahel.org?subject=Synex">Écrire à l'équipe <span class="arrow" aria-hidden="true">&#8594;</span></a></p>
+</div>
+<div class="contacts">
+<div class="contact"><div><div class="contact-name">Courriel</div><div class="contact-desc"><a href="mailto:salamat@synergiesahel.org">salamat@synergiesahel.org</a></div></div></div>
+<div class="contact"><div><div class="contact-name">Siège</div><div class="contact-desc">N'Djaména, Tchad</div></div></div>
+<div class="contact"><div><div class="contact-name">Formulaire détaillé</div><div class="contact-desc"><a href="https://www.synergiesahel.org/contact/">synergiesahel.org/contact</a></div></div></div>
+</div>
+</div>
+</section>
+</div>
 </main>
 <section class="zot">
 <a class="zot-link" href="https://zottle.org/" target="_blank" rel="noopener">
@@ -487,6 +513,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <div class="footer-inner">
 <span>Synex · Veille des conflits et services VBG</span>
 <span>Données collectées par le <a href="https://www.facebook.com/crash.tchad/" target="_blank" rel="noopener">CRASH</a></span>
+<span><a href="#/contact">Nous contacter</a></span>
 <span>Visualisation : <a class="footer-house" href="https://www.synergiesahel.org/">Synergie Sahel</a></span>
 </div>
 </footer>
@@ -494,7 +521,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 (function () {
 "use strict";
 var DEFAUT = "apercu";
-var TITRES = { "apercu": "Synex · Le conflit, lisible avant la crise", "veille": "Veille · Synex", "prise-en-charge": "Prise en charge · Synex", "prevention": "Prévention · Synex", "news": "News · Synex", "tableau-de-bord": "Tableau de bord · Synex" };
+var TITRES = { "apercu": "Synex · Le conflit, lisible avant la crise", "veille": "Veille · Synex", "prise-en-charge": "Prise en charge · Synex", "prevention": "Prévention · Synex", "news": "News · Synex", "tableau-de-bord": "Tableau de bord · Synex", "contact": "Nous contacter · Synex" };
 var pages = {}, liens = {}, courante = null, anim = null;
 document.querySelectorAll("[data-route]").forEach(function (el) { pages[el.getAttribute("data-route")] = el; });
 document.querySelectorAll("[data-nav]").forEach(function (el) { liens[el.getAttribute("data-nav")] = el; });
