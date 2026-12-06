@@ -12,11 +12,11 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.synex.synergiesahel.org/">
 <meta property="og:locale" content="fr_FR">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23B65A1F'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='none' stroke='%23FFF8EF' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237A3B17'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='none' stroke='%23FFF8EF' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<style>:root{--bg:#F5EFE6;--surface:#FBF7F0;--surface-2:#F1E9DC;--surface-glass:rgba(245,239,230,.78);--border:rgba(26,24,20,.11);--border-strong:rgba(26,24,20,.2);--text:#1A1814;--text-muted:#6F6355;--accent:#B65A1F;--accent-2:#D97B33;--accent-contrast:#FFF8EF;--accent-soft:rgba(182,90,31,.1);--glow:rgba(182,90,31,.38);--alert:#C8102E;--success:#2E8B57;--shadow:0 1px 2px rgba(26,24,20,.05),0 18px 40px -24px rgba(26,24,20,.28);--r-sm:8px;--r-md:12px;--r-xl:24px;--r-pill:999px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;--ease:cubic-bezier(.22,.61,.36,1);--page-max:1120px;--gutter:28px;--brush:rgba(182,90,31,.2)}
+<style>:root{--bg:#FFFFFF;--surface:#FFFFFF;--tint:#F8F4F1;--border:#ECE6E1;--border-strong:#D9CFC8;--text:#1E1916;--text-muted:#6A615B;--accent:#7A3B17;--accent-hover:#5E2C10;--accent-soft:rgba(122,59,23,.07);--alert:#B42318;--success:#2E7D4F;--r-sm:8px;--r-md:12px;--r-lg:16px;--r-pill:999px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--ease:cubic-bezier(.22,.61,.36,1);--page-max:1120px;--gutter:28px}
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0;background:var(--bg);scroll-behavior:smooth}
 body{color:var(--text);font-family:var(--font);font-size:17px;overflow-x:hidden;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
@@ -25,12 +25,12 @@ a{color:inherit;text-decoration:none}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 h1,h2,h3,p{margin:0}
 img,svg{max-width:100%}
-.skip-link{position:absolute;left:-9999px;top:0;z-index:60;background:var(--accent);color:var(--accent-contrast);padding:12px 20px;border-radius:0 0 var(--r-md) 0;font-weight:600}
+.ico{width:24px;height:24px;flex:none;fill:none;stroke:var(--accent);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.ico--sm{width:18px;height:18px}
+.skip-link{position:absolute;left:-9999px;top:0;z-index:60;background:var(--accent);color:#fff;padding:12px 20px;border-radius:0 0 var(--r-md) 0;font-weight:600}
 .skip-link:focus{left:0}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes fade{from{opacity:0}to{opacity:1}}
-@keyframes breathe{0%,100%{opacity:.45}50%{opacity:1}}
-@keyframes brush{from{background-size:0% 34%}to{background-size:100% 34%}}
 @keyframes pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){html,body{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 .sec{max-width:var(--page-max);margin:0 auto;padding-inline:var(--gutter)}
@@ -41,67 +41,61 @@ img,svg{max-width:100%}
 .pb-xl{padding-bottom:clamp(48px,7vw,96px)}
 .pb-xxl{padding-bottom:clamp(56px,8vw,104px)}
 .mw{max-width:var(--mw)}
-.eyebrow{font-family:var(--mono);font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;color:var(--accent);margin-bottom:14px}
-.eyebrow--sec{margin-bottom:clamp(24px,3vw,40px)}
+.eyebrow{font-size:14px;font-weight:600;color:var(--accent);margin-bottom:12px}
+.eyebrow--sec{margin-bottom:clamp(20px,2.6vw,32px)}
 .eyebrow--alerte{color:var(--alert)}
-.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(24px,3vw,36px)}
-.head .eyebrow{margin-bottom:10px}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(20px,2.6vw,32px)}
+.head .eyebrow{margin-bottom:8px}
 .h2{font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;max-width:20ch}
 /* En-tête */
-.site-header{position:sticky;top:0;z-index:30;background:var(--surface-glass);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);border-bottom:1px solid var(--border)}
+.site-header{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
 .header-inner{max-width:var(--page-max);margin:0 auto;padding:14px var(--gutter);display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px;margin-right:auto}
-.brand-mark{width:28px;height:28px;border-radius:var(--r-sm);background:var(--accent);color:var(--accent-contrast);display:inline-flex;align-items:center;justify-content:center;flex:none}
-.brand-mark svg{width:15px;height:15px;display:block}
+.brand{display:flex;align-items:center;gap:10px;margin-right:auto;padding-block:8px;margin-block:-8px}
+.brand-mark{display:inline-flex;color:var(--accent);flex:none}
+.brand-mark svg{width:26px;height:26px;display:block}
 .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
-.brand-sub{font-family:var(--mono);font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text-muted);margin-left:2px;white-space:nowrap}
-.brand-pulse{width:6px;height:6px;border-radius:var(--r-pill);background:var(--accent);display:inline-block;animation:breathe 3s ease-in-out infinite}
-.nav{display:flex;align-items:center;gap:4px;font-size:14px;flex-wrap:wrap}
+.brand-sub{font-size:12.5px;color:var(--text-muted);margin-left:4px;padding-left:12px;border-left:1px solid var(--border-strong);white-space:nowrap}
+.nav{display:flex;align-items:center;gap:2px;font-size:14.5px;flex-wrap:wrap}
 .nav-link{border-radius:var(--r-pill);padding:8px 14px;color:var(--text-muted);transition:color .15s var(--ease),background .15s var(--ease)}
-.nav-link:hover{color:var(--text);background:var(--surface-2)}
-.nav-link[aria-current="page"]{color:var(--text);background:var(--accent-soft)}
+.nav-link:hover{color:var(--text);background:var(--tint)}
+.nav-link[aria-current="page"]{color:var(--accent);background:var(--accent-soft);font-weight:600}
 .nav-link .ext{font-size:11px;margin-left:3px;color:var(--accent)}
-.nav-cta{margin-left:8px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--r-pill);background:var(--accent);color:var(--accent-contrast);font-weight:600;font-size:14.5px;transition:filter .15s var(--ease)}
-.nav-cta:hover{filter:brightness(1.08)}
-.nav-cta[aria-current="page"]{background:var(--text)}
-/* Ouverture claire */
-.hero{position:relative;isolation:isolate;overflow:hidden;padding:clamp(56px,8vw,112px) 0 clamp(112px,13vw,184px)}
-.hero-grid-bg{position:absolute;inset:0;z-index:-2;background-image:linear-gradient(rgba(26,24,20,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(26,24,20,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);mask-image:linear-gradient(180deg,#000,transparent 90%);pointer-events:none}
-.hero-glow{position:absolute;inset:-30% -10% auto -10%;height:130%;z-index:-1;background:radial-gradient(46% 40% at 80% 24%,rgba(217,123,51,.16),transparent 70%);pointer-events:none}
+.nav-cta{margin-left:8px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--r-pill);background:var(--accent);color:#fff;font-weight:600;font-size:14.5px;transition:background .15s var(--ease)}
+.nav-cta:hover,.nav-cta[aria-current="page"]{background:var(--accent-hover)}
+/* Ouverture */
+.hero{padding:clamp(56px,8vw,112px) 0 clamp(44px,6vw,80px)}
 .hero-inner{max-width:var(--page-max);margin:0 auto;padding-inline:var(--gutter)}
-.badge{display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px 0 12px;border-radius:var(--r-pill);border:1px solid var(--border);background:var(--surface);font-family:var(--mono);font-size:11px;font-weight:500;text-transform:uppercase;letter-spacing:.18em;color:var(--text-muted);margin-bottom:clamp(24px,3.5vw,36px);animation:rise .7s var(--ease) both}
-.badge i{width:7px;height:7px;border-radius:var(--r-pill);background:var(--accent-2);animation:breathe 2.4s ease-in-out infinite}
-.hero-title{font-weight:800;font-size:clamp(40px,7.6vw,96px);line-height:.98;letter-spacing:-.035em;margin:0 0 clamp(28px,4vw,44px);max-width:14ch;animation:rise .7s var(--ease) 80ms both}
-.brush{font-style:italic;color:var(--accent);background-image:linear-gradient(var(--brush),var(--brush));background-repeat:no-repeat;background-position:0 86%;background-size:100% 34%;padding:0 .08em;animation:brush .6s var(--ease) .7s both}
+.badge{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 14px 0 12px;border-radius:var(--r-pill);border:1px solid var(--border);font-size:13px;font-weight:500;color:var(--text-muted);margin-bottom:clamp(24px,3.5vw,36px);animation:rise .6s var(--ease) both}
+.badge i{width:7px;height:7px;border-radius:var(--r-pill);background:var(--accent)}
+.hero-title{font-weight:800;font-size:clamp(40px,7.4vw,92px);line-height:1;letter-spacing:-.035em;margin:0 0 clamp(28px,4vw,44px);max-width:14ch;animation:rise .6s var(--ease) 60ms both}
+.brush{font-style:italic;color:var(--accent);padding-right:.04em}
 .hero-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(28px,5vw,72px);align-items:end}
-.hero-lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:46ch;color:var(--text-muted);animation:rise .7s var(--ease) .18s both}
-.hero-actions{display:flex;flex-wrap:wrap;gap:12px;animation:rise .7s var(--ease) .28s both}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:var(--r-pill);font:inherit;font-size:15.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:filter .15s var(--ease),background .15s var(--ease),border-color .15s var(--ease)}
+.hero-lede{font-size:clamp(17px,1.6vw,20px);line-height:1.6;max-width:46ch;color:var(--text-muted);animation:rise .6s var(--ease) .14s both}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;animation:rise .6s var(--ease) .22s both}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:12px 26px;border-radius:var(--r-pill);font:inherit;font-size:15.5px;font-weight:600;border:1px solid transparent;cursor:pointer;transition:background .15s var(--ease),border-color .15s var(--ease),color .15s var(--ease)}
 .btn .arrow{transition:transform .3s var(--ease)}
 .btn:hover .arrow{transform:translateX(4px)}
-.btn-primary{background:var(--accent);color:var(--accent-contrast);box-shadow:0 0 40px -14px var(--glow)}
-.btn-primary:hover{filter:brightness(1.08)}
-.btn-ghost{border-color:var(--border-strong);background:var(--surface);color:var(--text);font-weight:500}
-.btn-ghost:hover{border-color:var(--text)}
+.btn-primary{background:var(--accent);color:#fff}
+.btn-primary:hover{background:var(--accent-hover)}
+.btn-ghost{border-color:var(--border-strong);background:#fff;color:var(--text);font-weight:500}
+.btn-ghost:hover{border-color:var(--accent);color:var(--accent)}
 /* Carte */
-.map-section{position:relative;z-index:2;margin-top:calc(-1 * clamp(80px,9vw,136px))}
-.map-card{position:relative;border-radius:var(--r-xl);border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);padding:clamp(24px,4vw,48px);animation:fade .7s ease .3s both}
+.map-section{position:relative}
+.map-card{position:relative;border-radius:var(--r-lg);border:1px solid var(--border);background:#fff;padding:clamp(24px,4vw,48px);animation:fade .6s ease .2s both}
 .map-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,56px);align-items:center}
 .map-fig{position:relative;width:100%;margin:0 auto}
 .map-fig svg{display:block;width:100%;height:auto}
 .map-fig.zoom>svg{-webkit-mask-image:linear-gradient(180deg,transparent,#000 26%),linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(180deg,transparent,#000 26%),linear-gradient(90deg,transparent,#000 12%,#000 90%,transparent);mask-composite:intersect}
-.pv{fill:#EFE5D5;stroke:#FBF7F0;stroke-width:1.2;stroke-linejoin:round;transition:fill .2s var(--ease)}
-.pv.has{fill:#E7C9AE}
-.pv.on{fill:rgba(182,90,31,.13);stroke:var(--accent);stroke-width:1.6}
+.pv{fill:#F2EEEA;stroke:#fff;stroke-width:1.2;stroke-linejoin:round;transition:fill .2s var(--ease)}
+.pv.on{fill:rgba(122,59,23,.13);stroke:var(--accent);stroke-width:1.5}
 .pv.hot{cursor:pointer}
-.pv.hot:hover,.pv.hot.hl{fill:rgba(182,90,31,.24)}
-.dot{animation:pop .42s var(--ease) both;transform-box:fill-box;transform-origin:center;stroke:#FBF7F0;stroke-width:.8}
-.lbl{font-family:var(--mono);font-size:5.4px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;fill:var(--text);paint-order:stroke;stroke:#FBF7F0;stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}
-.lbl-n{font-family:var(--font);font-weight:300;font-size:13px;fill:var(--accent);paint-order:stroke;stroke:#FBF7F0;stroke-width:3px;pointer-events:none}
-.inset{position:absolute;right:0;bottom:0;width:clamp(64px,16%,96px);padding:6px;border:1px solid var(--border);border-radius:var(--r-md);background:var(--surface)}
+.pv.hot:hover,.pv.hot.hl{fill:rgba(122,59,23,.2)}
+.dot{animation:pop .42s var(--ease) both;transform-box:fill-box;transform-origin:center;stroke:#fff;stroke-width:.8}
+.lbl{font-family:var(--font);font-size:5.6px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:#fff;stroke-width:2.2px;stroke-linejoin:round;pointer-events:none}
+.inset{position:absolute;right:0;bottom:0;width:clamp(64px,16%,96px);padding:6px;border:1px solid var(--border);border-radius:var(--r-md);background:#fff}
 .inset .pv{stroke-width:.8}
 .inset rect{fill:none;stroke:var(--text);stroke-width:2.2}
-.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--text-muted)}
+.map-legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:12.5px;color:var(--text-muted)}
 .map-legend span{display:inline-flex;align-items:center;gap:7px}
 .ld{width:8px;height:8px;border-radius:var(--r-pill);display:inline-block}
 .map-headline{font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.25;letter-spacing:-.02em;margin:0 0 22px;max-width:22ch}
@@ -111,31 +105,30 @@ img,svg{max-width:100%}
 .stat-num--alerte{color:var(--alert)}
 .stat-label{font-size:14.5px;line-height:1.45;color:var(--text-muted)}
 .prov-list{display:grid;gap:2px;margin-top:22px}
-.prov-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:10px 12px;margin-inline:-12px;border-radius:var(--r-md);cursor:default;transition:background .15s var(--ease)}
-.prov-row:hover,.prov-row.hl{background:var(--accent-soft)}
+.prov-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:10px 12px;margin-inline:-12px;border-radius:var(--r-md);transition:background .15s var(--ease)}
+.prov-row:hover,.prov-row.hl{background:var(--tint)}
 .prov-name{font-weight:600;font-size:15px}
-.prov-val{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--text-muted);white-space:nowrap}
+.prov-val{font-size:13px;color:var(--text-muted);white-space:nowrap;font-variant-numeric:tabular-nums}
 .prov-bar{grid-column:1/-1;height:3px;border-radius:var(--r-pill);background:var(--border);overflow:hidden}
-.prov-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent-2));border-radius:var(--r-pill)}
-.tip{position:absolute;pointer-events:none;z-index:5;min-width:200px;max-width:280px;background:var(--surface);border:1px solid var(--border-strong);border-radius:var(--r-md);box-shadow:var(--shadow);padding:12px 14px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
+.prov-bar i{display:block;height:100%;background:var(--accent);border-radius:var(--r-pill)}
+.tip{position:absolute;pointer-events:none;z-index:5;min-width:200px;max-width:280px;background:#fff;border:1px solid var(--border-strong);border-radius:var(--r-md);box-shadow:0 8px 24px -12px rgba(30,25,22,.25);padding:12px 14px;font-size:13.5px;line-height:1.45;opacity:0;transform:translateY(4px);transition:opacity .15s,transform .15s}
 .tip.on{opacity:1;transform:none}
 .tip b{display:block;font-size:14.5px;margin-bottom:2px}
-.tip .n{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.tip .n{font-size:12.5px;font-weight:600;color:var(--accent)}
 .tip ul{margin:8px 0 0;padding-left:16px;color:var(--text-muted)}
 /* Blocs */
 .reach{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:clamp(28px,4vw,56px)}
 .reach>div{border-top:1px solid var(--border);padding-top:22px}
-.reach>div:first-child{border-top:2px solid var(--accent)}
-.reach-num{font-family:var(--mono);font-size:clamp(40px,5vw,64px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;margin-bottom:16px;color:var(--text-muted);white-space:nowrap}
+.reach-num{font-weight:300;font-size:clamp(40px,5vw,60px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-bottom:14px;color:var(--text);white-space:nowrap}
 .reach-num--accent{color:var(--accent)}
 .reach-title{font-weight:700;font-size:18px;letter-spacing:-.015em;margin-bottom:8px}
 .reach-desc{font-size:15px;line-height:1.6;color:var(--text-muted);max-width:34ch}
-.quote{font-style:italic;font-weight:400;font-size:clamp(22px,3.4vw,42px);line-height:1.28;letter-spacing:-.02em;max-width:24ch}
-.quote--sm{font-size:clamp(20px,2.8vw,34px);max-width:26ch;margin-bottom:20px}
-.link-arrow{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:16px;color:var(--accent)}
+.quote{font-style:italic;font-weight:400;font-size:clamp(22px,3.2vw,40px);line-height:1.3;letter-spacing:-.02em;max-width:24ch}
+.quote--sm{font-size:clamp(20px,2.8vw,32px);max-width:26ch;margin-bottom:20px}
+.link-arrow{display:inline-flex;align-items:center;gap:12px;padding-block:10px;margin-block:-10px;font-weight:600;font-size:16px;color:var(--accent)}
 .link-arrow .arrow{transition:transform .3s var(--ease)}
 .link-arrow:hover .arrow{transform:translateX(4px)}
-.page-title{font-weight:800;font-size:clamp(34px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0 0 22px;animation:rise .6s var(--ease) both}
+.page-title{font-weight:800;font-size:clamp(34px,6vw,68px);line-height:1.03;letter-spacing:-.035em;margin:0 0 22px;animation:rise .5s var(--ease) both}
 .page-title:focus,.hero-title:focus{outline:none}
 .page-lede{font-size:clamp(16px,1.5vw,19px);line-height:1.6;color:var(--text-muted)}
 .note{font-size:14px;line-height:1.6;color:var(--text-muted);margin-top:clamp(24px,3vw,36px);max-width:70ch}
@@ -144,31 +137,36 @@ img,svg{max-width:100%}
 .rows>*{border-top:1px solid var(--border)}
 .rows>*:last-child{border-bottom:1px solid var(--border)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;padding:clamp(22px,3vw,30px) clamp(12px,1.4vw,18px);margin-inline:calc(-1 * clamp(12px,1.4vw,18px));border-radius:var(--r-md);transition:background .15s var(--ease)}
-a.row:hover{background:var(--accent-soft)}
+.row.has-ico{grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(16px,2.4vw,28px);align-items:start}
+.row.has-ico .ico{margin-top:4px}
+.row.has-ico>.row-arrow,.row.has-ico>.arrow-circle{align-self:center}
+a.row:hover{background:var(--tint)}
 .row .row-arrow{font-size:22px;color:var(--accent);transition:transform .3s var(--ease)}
 a.row:hover .row-arrow{transform:translateX(5px)}
 .row--compact{padding-block:clamp(18px,2.4vw,26px)}
-.row-title{font-weight:700;font-size:clamp(20px,2.4vw,28px);line-height:1.2;letter-spacing:-.025em;margin-bottom:8px}
+.row-title{font-weight:700;font-size:clamp(20px,2.4vw,27px);line-height:1.2;letter-spacing:-.025em;margin-bottom:8px}
 .row--compact .row-title{font-size:clamp(18px,2.1vw,23px);margin-bottom:6px}
 .row-desc{font-size:15px;line-height:1.6;color:var(--text-muted);max-width:60ch}
-.row-tags{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-top:10px}
+.row-tags{font-size:13px;font-weight:500;color:var(--accent);margin-top:10px}
 .row--lead{gap:24px;padding-block:clamp(24px,3vw,34px);border-top:2px solid var(--accent)!important;border-radius:0 0 var(--r-md) var(--r-md)}
 .row--lead .row-title{font-weight:800;font-size:clamp(22px,2.8vw,32px);line-height:1.15}
-.arrow-circle{width:clamp(44px,5vw,60px);height:clamp(44px,5vw,60px);border-radius:var(--r-pill);background:var(--accent);color:var(--accent-contrast);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,2.2vw,26px);flex:none;transition:transform .3s var(--ease)}
-.row--lead:hover .arrow-circle{transform:translateX(5px)}
+.arrow-circle{width:clamp(44px,5vw,56px);height:clamp(44px,5vw,56px);border-radius:var(--r-pill);border:1.5px solid var(--accent);color:var(--accent);display:flex;align-items:center;justify-content:center;font-size:clamp(20px,2.2vw,24px);flex:none;transition:transform .3s var(--ease),background .15s,color .15s}
+.row--lead:hover .arrow-circle{transform:translateX(5px);background:var(--accent);color:#fff}
 .thresholds{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:clamp(24px,3vw,44px)}
-.th{border-top:2px solid var(--border);padding-top:18px}
-.th--faible{border-top-color:var(--success)}
-.th--moderee,.th--accent{border-top-color:var(--accent)}
-.th--elevee{border-top-color:var(--alert)}
-.th-num{font-family:var(--mono);font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:-.04em;margin-bottom:10px;white-space:nowrap}
-.th-name{font-family:var(--mono);font-size:11.5px;font-weight:500;text-transform:uppercase;letter-spacing:.2em;margin-bottom:8px;color:var(--text-muted)}
+.th{border-top:1px solid var(--border);padding-top:18px}
+.th-num{font-weight:300;font-size:clamp(30px,3.6vw,42px);line-height:1;letter-spacing:-.03em;margin-bottom:10px;white-space:nowrap}
+.th-name{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;margin-bottom:8px}
+.th-name::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.th--faible .th-name::before{background:var(--success)}
+.th--elevee .th-name::before{background:var(--alert)}
+.th--plain .th-name::before{display:none}
 .th-desc{font-size:14.5px;line-height:1.6;color:var(--text-muted);max-width:32ch}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:clamp(20px,3vw,40px)}
 .facts--wide{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
 .fact{border-top:1px solid var(--border);padding-top:16px}
+.fact .ico{margin-bottom:12px}
 .fact-title{font-weight:700;font-size:15.5px;letter-spacing:-.01em;margin-bottom:6px}
-.fact-role{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.fact-role{font-size:13px;font-weight:600;color:var(--accent);margin-bottom:8px}
 .fact-desc{font-size:14px;line-height:1.55;color:var(--text-muted)}
 .split{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:clamp(28px,4vw,64px)}
 .split-title{font-weight:800;font-size:clamp(26px,3.4vw,40px);line-height:1.1;letter-spacing:-.03em;margin:0 0 16px;max-width:16ch}
@@ -178,37 +176,42 @@ a.row:hover .row-arrow{transform:translateX(5px)}
 .contact:last-child{border-bottom:1px solid var(--border)}
 .contact-name{font-weight:600;font-size:16px}
 .contact-desc{font-size:14px;line-height:1.5;color:var(--text-muted)}
-.contact-value{font-family:var(--mono);font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.14em;color:var(--alert);white-space:nowrap}
+.contact-desc a{display:inline-block;padding-block:9px;margin-block:-9px}
+.contact-value{font-size:13px;font-weight:600;color:var(--alert);white-space:nowrap}
 .contact-value--muted{color:var(--text-muted)}
 .steps{display:grid}
-.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,36px);align-items:start;padding:clamp(22px,3vw,30px) 0;border-top:1px solid var(--border)}
+.step{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(18px,3vw,32px);align-items:start;padding:clamp(22px,3vw,30px) 0;border-top:1px solid var(--border)}
 .step:last-child{border-bottom:1px solid var(--border)}
-.step-num{font-family:var(--mono);font-size:clamp(26px,3vw,38px);line-height:1.1;letter-spacing:-.04em;color:var(--accent);font-variant-numeric:tabular-nums}
-.step-title{font-weight:700;font-size:clamp(18px,2.1vw,24px);letter-spacing:-.02em;margin-bottom:8px}
+.step .ico{width:28px;height:28px;margin-top:2px}
+.step-title{font-weight:700;font-size:clamp(18px,2.1vw,23px);letter-spacing:-.02em;margin-bottom:8px}
 .step-desc{font-size:15px;line-height:1.6;color:var(--text-muted);max-width:56ch}
-.news-row{display:grid;grid-template-columns:9.5em minmax(0,1fr) auto;gap:clamp(16px,3vw,36px);align-items:baseline;padding:clamp(22px,3vw,30px) clamp(12px,1.4vw,18px);margin-inline:calc(-1 * clamp(12px,1.4vw,18px));border-radius:var(--r-md);transition:background .15s var(--ease)}
-a.news-row:hover{background:var(--accent-soft)}
-.news-date{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);font-variant-numeric:tabular-nums}
-.news-title{font-weight:700;font-size:clamp(18px,2.1vw,23px);line-height:1.25;letter-spacing:-.02em;margin-bottom:6px}
-.news-desc{font-size:15px;line-height:1.6;color:var(--text-muted);max-width:60ch}
-.news-meta{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-muted);margin-top:10px}
-.news-meta b{font-weight:500;color:var(--accent)}
+.news-year{font-size:15px;font-weight:700;color:var(--accent);margin:clamp(32px,4vw,48px) 0 12px}
+.news-year:first-child{margin-top:0}
+.news-row{display:grid;grid-template-columns:11em minmax(0,1fr) auto;gap:clamp(16px,3vw,36px);align-items:baseline;padding:clamp(22px,3vw,30px) clamp(12px,1.4vw,18px);margin-inline:calc(-1 * clamp(12px,1.4vw,18px));border-radius:var(--r-md);transition:background .15s var(--ease)}
+a.news-row:hover{background:var(--tint)}
+.news-date{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.news-date .ico{width:16px;height:16px}
+.news-title{font-weight:700;font-size:clamp(18px,2.1vw,22px);line-height:1.28;letter-spacing:-.02em;margin-bottom:6px}
+.news-desc{font-size:15px;line-height:1.6;color:var(--text-muted);max-width:62ch}
+.news-meta{font-size:13px;color:var(--text-muted);margin-top:10px}
+.news-meta b{font-weight:600;color:var(--accent)}
 .news-arrow{font-size:20px;color:var(--accent);transition:transform .3s var(--ease)}
-a.news-row:hover .news-arrow{transform:translateX(5px)}
-.cta-band{border-top:1px solid var(--border);background:radial-gradient(60% 140% at 80% 50%,rgba(217,123,51,.16),transparent 70%),var(--surface-2)}
-.cta-band-link{display:block}
-.cta-band-inner{max-width:var(--page-max);margin:0 auto;padding:clamp(56px,8vw,112px) var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center}
-.cta-band-title{font-weight:800;font-size:clamp(30px,4.4vw,54px);line-height:1.06;letter-spacing:-.035em;max-width:19ch}
+a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
+.cta-band{border-top:1px solid var(--border)}
+.cta-band-link{display:block;transition:background .2s var(--ease)}
+.cta-band-link:hover{background:var(--tint)}
+.cta-band-inner{max-width:var(--page-max);margin:0 auto;padding:clamp(56px,8vw,104px) var(--gutter);display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:36px;align-items:center}
+.cta-band-title{font-weight:800;font-size:clamp(30px,4.4vw,52px);line-height:1.06;letter-spacing:-.035em;max-width:19ch}
 .cta-band-action{display:flex;align-items:center;gap:18px}
-.cta-band-label{font-weight:600;font-size:clamp(18px,2vw,22px)}
-.cta-band-circle{width:clamp(52px,6vw,72px);height:clamp(52px,6vw,72px);border-radius:var(--r-pill);background:var(--accent);color:var(--accent-contrast);display:flex;align-items:center;justify-content:center;font-size:clamp(22px,2.4vw,28px);flex:none;box-shadow:0 0 44px -12px var(--glow);transition:transform .3s var(--ease)}
+.cta-band-label{font-weight:600;font-size:clamp(18px,2vw,21px);color:var(--accent)}
+.cta-band-circle{width:clamp(52px,6vw,64px);height:clamp(52px,6vw,64px);border-radius:var(--r-pill);background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,2.4vw,26px);flex:none;transition:transform .3s var(--ease)}
 .cta-band-link:hover .cta-band-circle{transform:translateX(5px)}
 .site-footer{border-top:1px solid var(--border)}
-.footer-inner{max-width:var(--page-max);margin:0 auto;padding:30px var(--gutter);display:flex;flex-wrap:wrap;gap:14px 28px;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+.footer-inner{max-width:var(--page-max);margin:0 auto;padding:28px var(--gutter);display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center;font-size:13px;color:var(--text-muted)}
 .footer-inner a:hover{color:var(--accent)}
-.footer-house{color:var(--text)}
+.footer-house{color:var(--text);font-weight:600}
 @media (max-width:760px){.header-inner{padding:12px var(--gutter);gap:12px}.nav-cta{order:2;height:38px;padding:0 18px;margin-left:0}.nav{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:2px;margin-inline:calc(-1 * var(--gutter));padding-inline:var(--gutter)}.nav::-webkit-scrollbar{display:none}.nav-link{white-space:nowrap;padding:7px 12px}.brand-sub{display:none}.news-row{grid-template-columns:minmax(0,1fr) auto}.news-date{grid-column:1/-1}}
-@media (max-width:520px){:root{--gutter:20px}.lbl{font-size:8px}.inset{width:58px}.hero-actions{flex-direction:column;align-items:stretch}.btn{width:100%}.map-card{padding:22px 18px}}</style>
+@media (max-width:520px){:root{--gutter:20px}.hero-actions{flex-direction:column;align-items:stretch}.btn{width:100%}.map-card{padding:22px 18px}.lbl{font-size:8px}.inset{width:58px}.row.has-ico{grid-template-columns:auto minmax(0,1fr)}.row.has-ico>.row-arrow{display:none}}</style>
 </head>
 <body>
 <a class="skip-link" href="#contenu">Aller au contenu</a>
@@ -216,7 +219,7 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 <div class="header-inner">
 <a class="brand" href="#/apercu" aria-label="Synex, accueil">
 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span>
-<span class="brand-name">Synex</span><span class="brand-pulse" aria-hidden="true"></span>
+<span class="brand-name">Synex</span>
 <span class="brand-sub">Synergie Sahel</span>
 </a>
 <nav class="nav" aria-label="Navigation principale">
@@ -233,8 +236,6 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 
 <div class="page" data-route="apercu">
 <section class="hero">
-<div class="hero-grid-bg" aria-hidden="true"></div>
-<div class="hero-glow" aria-hidden="true"></div>
 <div class="hero-inner">
 <span class="badge"><i aria-hidden="true"></i>Veille active</span>
 <h1 class="hero-title page-title-anchor" tabindex="-1">Le conflit, <span class="brush">lisible</span> avant la crise.</h1>
@@ -279,9 +280,9 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 <section class="sec pb-xl">
 <div class="eyebrow eyebrow--sec">La portée</div>
 <div class="reach">
-<div><div class="reach-num reach-num--accent">03</div><div class="reach-title">Le socle méridional</div><p class="reach-desc">Cinq années de journal continu, le protocole de qualification stabilisé, les seuils de gravité calibrés.</p></div>
+<div><div class="reach-num reach-num--accent">3</div><div class="reach-title">Le socle méridional</div><p class="reach-desc">Cinq années de journal continu, le protocole de qualification stabilisé, les seuils de gravité calibrés.</p></div>
 <div><div class="reach-num">23</div><div class="reach-title">Le Tchad entier</div><p class="reach-desc">Du Logone au Tibesti, même maille sanitaire, mêmes dénominateurs, un indice comparable partout.</p></div>
-<div><div class="reach-num">05</div><div class="reach-title">Les pays voisins</div><p class="reach-desc">Les corridors de transhumance vers le Cameroun, la Centrafrique, le Niger, le Nigeria, le Soudan.</p></div>
+<div><div class="reach-num">5</div><div class="reach-title">Les pays voisins</div><p class="reach-desc">Les corridors de transhumance vers le Cameroun, la Centrafrique, le Niger, le Nigeria, le Soudan.</p></div>
 </div>
 </section>
 <section class="sec pb-xxl">
@@ -296,11 +297,11 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 </section>
 <section class="sec pb-xl">
 <div class="rows">
-<a class="row" href="#/tableau-de-bord"><div><div class="row-title">Intensité de la violence</div><div class="row-desc">Affrontements, rixes, opérations de sécurité. Décès, blessés, enlèvements, déplacés, comptés un par un.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row" href="#/tableau-de-bord"><div><div class="row-title">Réponses de paix</div><div class="row-desc">Arbitrages, médiations, accords locaux. La veille suit aussi ce qui apaise.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row" href="#/tableau-de-bord"><div><div class="row-title">Qui affronte qui</div><div class="row-desc">Une matrice acteur contre acteur. Les dyades qui reviennent sautent aux yeux.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row" href="#/prise-en-charge"><div><div class="row-title">Violences basées sur le genre</div><div class="row-desc">Un type de conflit à part entière. Agression sexuelle, viol, violence conjugale, mariage précoce, déni de ressources.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row" href="#/tableau-de-bord"><div><div class="row-title">Gravité rapportée</div><div class="row-desc">Le bilan pour 100 000 habitants. Un district peu peuplé cesse d'être invisible.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4 21 19.5H3z"/><path d="M12 10v4.5M12 17.2v.3"/></svg><div><div class="row-title">Intensité de la violence</div><div class="row-desc">Affrontements, rixes, opérations de sécurité. Décès, blessés, enlèvements, déplacés, comptés un par un.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 19c0-8.5 6-14 14-14 0 8.5-5.5 14-14 14zM5 19l7.5-7.5"/></svg><div><div class="row-title">Réponses de paix</div><div class="row-desc">Arbitrages, médiations, accords locaux. La veille suit aussi ce qui apaise.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg><div><div class="row-title">Qui affronte qui</div><div class="row-desc">Une matrice acteur contre acteur. Les dyades qui reviennent sautent aux yeux.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row has-ico" href="#/prise-en-charge"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M5.5 20.5v-1.8a6.5 6.5 0 0 1 13 0v1.8"/></svg><div><div class="row-title">Violences basées sur le genre</div><div class="row-desc">Un type de conflit à part entière. Agression sexuelle, viol, violence conjugale, mariage précoce, déni de ressources.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 16.5a8 8 0 1 1 16 0"/><path d="m12 16.5 4-5"/></svg><div><div class="row-title">Gravité rapportée</div><div class="row-desc">Le bilan pour 100 000 habitants. Un district peu peuplé cesse d'être invisible.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
 </div>
 </section>
 <section class="sec pb-xxl">
@@ -317,27 +318,27 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 <div class="page" data-route="prise-en-charge" hidden>
 <section class="sec pt-page pb-sm">
 <h1 class="page-title page-title-anchor mw" style="--mw:16ch" tabindex="-1">Une seule porte, le guichet unique.</h1>
-<p class="page-lede mw" style="--mw:58ch">Le Centre intégré des services multisectoriels réunit le médical, le psychosocial, le juridique et la sécurité au même endroit. Une survivante n'a plus à raconter son histoire quatre fois, ni à traverser la ville quatre fois. Le Tchad en compte huit, quatre à N'Djamena, quatre en province.</p>
+<p class="page-lede mw" style="--mw:58ch">Le Centre intégré des services multisectoriels réunit le médical, le psychosocial, le juridique et la sécurité au même endroit. Une survivante n'a plus à raconter son histoire quatre fois, ni à traverser la ville quatre fois. Le dixième centre du pays a ouvert à Abéché en janvier 2025.</p>
 </section>
 <section class="sec pb-lg">
-<a class="row row--lead" href="#/tableau-de-bord"><div><div class="row-title">Le CISM le plus proche</div><div class="row-desc">Localisation, horaires, numéro du point focal, gratuité des soins. Confidentialité, sécurité, respect et non discrimination garantis à l'accueil.</div></div><span class="arrow-circle" aria-hidden="true">&#8594;</span></a>
+<a class="row row--lead has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><div class="row-title">Le CISM le plus proche</div><div class="row-desc">Localisation, horaires, numéro du point focal, gratuité des soins. Confidentialité, sécurité, respect et non discrimination garantis à l'accueil.</div></div><span class="arrow-circle" aria-hidden="true">&#8594;</span></a>
 </section>
 <section class="sec pb-lg">
 <p class="section-lede mw" style="--mw:58ch">Autour du guichet unique, Synex cartographie chaque structure relais et sa fonctionnalité réelle, comme pour les autres formes de conflit.</p>
 <div class="rows">
-<a class="row row--compact" href="#/tableau-de-bord"><div><div class="row-title">Soins de santé</div><div class="row-desc">Gestion clinique des cas de viol, prophylaxie post exposition, contraception d'urgence, certificat médical.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row row--compact" href="#/tableau-de-bord"><div><div class="row-title">Aide juridique et judiciaire</div><div class="row-desc">Consultation, accompagnement devant les tribunaux, médiation, assistance à la comparution.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row row--compact" href="#/tableau-de-bord"><div><div class="row-title">Soutien psychosocial</div><div class="row-desc">Consultation individuelle ou de groupe, psychothérapie du traumatisme, gestion des cas, médiation familiale.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row row--compact" href="#/tableau-de-bord"><div><div class="row-title">Hébergement et espace sûr</div><div class="row-desc">Refuge temporaire, durée d'accueil, espace pour les enfants, accessibilité aux survivantes vivant avec un handicap.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
-<a class="row row--compact" href="#/tableau-de-bord"><div><div class="row-title">Réinsertion économique</div><div class="row-desc">Activités génératrices de revenu, petits métiers, accès à la terre, épargne et crédit villageois.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row row--compact has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M12 10.2v4.6M9.7 12.5h4.6"/></svg><div><div class="row-title">Soins de santé</div><div class="row-desc">Gestion clinique des cas de viol, prophylaxie post exposition, contraception d'urgence, certificat médical.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row row--compact has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.6 6.2a2.6 2.6 0 0 0 5.2 0zM19 7l-2.6 6.2a2.6 2.6 0 0 0 5.2 0z"/></svg><div><div class="row-title">Aide juridique et judiciaire</div><div class="row-desc">Consultation, accompagnement devant les tribunaux, médiation, assistance à la comparution.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row row--compact has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9.5L4 20z"/><path d="M8.5 9.5h7M8.5 12.5h4"/></svg><div><div class="row-title">Soutien psychosocial</div><div class="row-desc">Consultation individuelle ou de groupe, psychothérapie du traumatisme, gestion des cas, médiation familiale.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row row--compact has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5h4v5"/></svg><div><div class="row-title">Hébergement et espace sûr</div><div class="row-desc">Refuge temporaire, durée d'accueil, espace pour les enfants, accessibilité aux survivantes vivant avec un handicap.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
+<a class="row row--compact has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><ellipse cx="12" cy="6.5" rx="7" ry="2.8"/><path d="M5 6.5v5.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V6.5M5 12v5.5c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V12"/></svg><div><div class="row-title">Réinsertion économique</div><div class="row-desc">Activités génératrices de revenu, petits métiers, accès à la terre, épargne et crédit villageois.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
 </div>
 </section>
 <section class="sec pb-lg">
 <div class="facts">
-<div class="fact"><div class="fact-title">Personnel formé présent</div><div class="fact-desc">Gestion clinique du viol, écoute, plan de sécurité, chaque jour d'ouverture.</div></div>
-<div class="fact"><div class="fact-title">Délais critiques tenus</div><div class="fact-desc">Prophylaxie dans les 72 heures, contraception d'urgence dans les 120 heures.</div></div>
-<div class="fact"><div class="fact-title">Confidentialité assurée</div><div class="fact-desc">Salle d'écoute privée, dossiers sous clé ou protégés par mot de passe.</div></div>
-<div class="fact"><div class="fact-title">Répertoire à jour</div><div class="fact-desc">Date de dernière mise à jour visible pour chaque structure cartographiée.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 20c0-3.1 2.5-5.6 5.5-5.6s5.5 2.5 5.5 5.6M15.5 14.6c2.8.2 5 2.4 5 5.4"/></svg><div class="fact-title">Personnel formé présent</div><div class="fact-desc">Gestion clinique du viol, écoute, plan de sécurité, chaque jour d'ouverture.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><div class="fact-title">Délais critiques tenus</div><div class="fact-desc">Prophylaxie dans les 72 heures, contraception d'urgence dans les 120 heures.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/></svg><div class="fact-title">Confidentialité assurée</div><div class="fact-desc">Salle d'écoute privée, dossiers sous clé ou protégés par mot de passe.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></svg><div class="fact-title">Répertoire à jour</div><div class="fact-desc">Date de dernière mise à jour visible pour chaque structure cartographiée.</div></div>
 </div>
 </section>
 <section class="sec pb-xxl">
@@ -366,10 +367,10 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 </section>
 <section class="sec pb-xl">
 <div class="steps">
-<div class="step"><div class="step-num">01</div><div><div class="step-title">L'information là où elle se lit</div><p class="step-desc">Affiches et brochures dans les accueils, salles d'attente et salles de consultation, traduites dans les langues locales et compréhensibles pour les personnes peu instruites.</p></div></div>
-<div class="step"><div class="step-num">02</div><div><div class="step-title">Les relais communautaires</div><p class="step-desc">Chefs traditionnels, leaders religieux, associations féminines et clubs de jeunes, identifiés par village avec leur point de contact.</p></div></div>
-<div class="step"><div class="step-num">03</div><div><div class="step-title">Les zones sûres et dangereuses</div><p class="step-desc">Points d'eau, marchés, axes scolaires, couloirs de transhumance. L'analyse de genre des programmes identifie les risques avant d'ouvrir une activité.</p></div></div>
-<div class="step"><div class="step-num">04</div><div><div class="step-title">Les codes de conduite</div><p class="step-desc">Signature par tout le personnel, formation sur l'exploitation et les abus sexuels, clause de confidentialité vérifiée lors de la cartographie.</p></div></div>
+<div class="step"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 10v4h3.5l6.5 4.5v-13L7 10zM17 9a4 4 0 0 1 0 6M19.5 6.5a7.5 7.5 0 0 1 0 11"/></svg><div><div class="step-title">L'information là où elle se lit</div><p class="step-desc">Affiches et brochures dans les accueils, salles d'attente et salles de consultation, traduites dans les langues locales et compréhensibles pour les personnes peu instruites.</p></div></div>
+<div class="step"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 20c0-3.1 2.5-5.6 5.5-5.6s5.5 2.5 5.5 5.6M15.5 14.6c2.8.2 5 2.4 5 5.4"/></svg><div><div class="step-title">Les relais communautaires</div><p class="step-desc">Chefs traditionnels, leaders religieux, associations féminines et clubs de jeunes, identifiés par village avec leur point de contact.</p></div></div>
+<div class="step"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="6" cy="18" r="2"/><circle cx="18" cy="6" r="2"/><path d="M8 18h7a3 3 0 0 0 0-6H9a3 3 0 0 1 0-6h7"/></svg><div><div class="step-title">Les zones sûres et dangereuses</div><p class="step-desc">Points d'eau, marchés, axes scolaires, couloirs de transhumance. L'analyse de genre des programmes identifie les risques avant d'ouvrir une activité.</p></div></div>
+<div class="step"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l7 2.8v5.6c0 4.3-2.9 7.3-7 8.6-4.1-1.3-7-4.3-7-8.6V6.3z"/><path d="m9 12 2.2 2.2L15.5 10"/></svg><div><div class="step-title">Les codes de conduite</div><p class="step-desc">Signature par tout le personnel, formation sur l'exploitation et les abus sexuels, clause de confidentialité vérifiée lors de la cartographie.</p></div></div>
 </div>
 </section>
 <section class="sec pb-xxl">
@@ -381,16 +382,28 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 <div class="page" data-route="news" hidden>
 <section class="sec pt-page pb-sm">
 <h1 class="page-title page-title-anchor mw" style="--mw:14ch" tabindex="-1">Ce que le terrain raconte.</h1>
-<p class="page-lede mw" style="--mw:52ch">Les nouvelles des centres, des campagnes et des partenariats qui font bouger la prise en charge.</p>
+<p class="page-lede mw" style="--mw:56ch">Les nouvelles des centres de prise en charge, des campagnes, des médiations et des partenariats, dans le Tchad méridional et dans le reste du pays.</p>
 </section>
 <section class="sec pb-xxl">
+<div class="news-year">2026</div>
 <div class="rows">
-<article class="news-row"><div class="news-date">15 décembre 2025</div><div><h2 class="news-title">Seize jours d'activisme, un engagement renouvelé</h2><p class="news-desc">La campagne annuelle de prévention des violences faites aux femmes et aux filles se clôture au Tchad.</p></div><span></span></article>
-<article class="news-row"><div class="news-date">28 novembre 2025</div><div><h2 class="news-title">Le Tchad lance sa campagne de prévention</h2><p class="news-desc">Prévention des violences faites aux femmes et aux filles pour un développement durable.</p></div><span></span></article>
-<article class="news-row"><div class="news-date">6 février 2025</div><div><h2 class="news-title">Le CISM Bon Samaritain, refuge du sud de N'Djamena</h2><p class="news-desc">Ouvert en mai 2022, le centre a pris en charge plus de 400 cas et accompagné plus de dix dossiers devant la justice en 2024.</p></div><span></span></article>
-<article class="news-row"><div class="news-date">25 avril 2024</div><div><h2 class="news-title">Un appui supplémentaire pour les guichets uniques</h2><p class="news-desc">Après la visite du centre Bon Samaritain, un accord se prépare pour soutenir le CISM de Bagassola.</p></div><span></span></article>
+<a class="news-row" href="https://tchadinfos.com/2026/11/26/16-jours-dactivisme-le-logone-oriental-appelle-a-laction-contre-les-vbg/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>26 novembre 2026</div><div><h2 class="news-title">Doba : les 16 jours d'activisme lancés dans le Logone Oriental</h2><p class="news-desc">La délégation provinciale de la Femme et de la Petite enfance et l'ONG CARE International ont ouvert la campagne le 25 novembre, place de l'Indépendance. Au programme : suivi des survivantes dans les hôpitaux, émissions sur les radios locales et visites des maisons d'arrêt.</p><div class="news-meta"><b>Tchadinfos</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://tchadinfos.com/2026/11/26/logone-oriental-une-altercation-entre-bouviers-et-agriculteurs-fait-un-mort-a-bepara/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>26 novembre 2026</div><div><h2 class="news-title">Bepara : un mort après une altercation entre bouviers et agriculteurs</h2><p class="news-desc">Le 24 novembre, dans la Kouh-Est, un troupeau mené à l'abreuvoir près d'un champ de mil en pleine récolte a provoqué une rixe. L'éleveur blessé est décédé à l'hôpital de district de Bodo ; une enquête est ouverte.</p><div class="news-meta"><b>Tchadinfos</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://www.lepaystchad.com/16-jours-dactivisme-la-ltdf-recense-196-cas-de-vbg-dont-28-feminicides-en-2026/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>26 novembre 2026</div><div><h2 class="news-title">La LTDF recense 196 cas de VBG depuis janvier</h2><p class="news-desc">En lançant sa campagne au CEFOD de N'Djamena, la Ligue tchadienne des droits des femmes a présenté les cas reçus dans cinq villes, dont Sarh et Moundou : 28 féminicides, 26 viols et 14 mariages précoces ou forcés figurent dans ce décompte.</p><div class="news-meta"><b>Le Pays</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://chad.unfpa.org/fr/news/tchad-lunfpa-et-le-hcr-unissent-leurs-forces-au-service-des-plus-vuln%C3%A9rables" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>13 novembre 2026</div><div><h2 class="news-title">L'UNFPA et le HCR signent un accord jusqu'en 2028</h2><p class="news-desc">Le mémorandum prévoit des cliniques mobiles lors des distributions du HCR et un accès élargi aux CISM et aux espaces sûrs. Dix provinces sont prioritaires, dont quatre provinces du Sud.</p><div class="news-meta"><b>UNFPA Tchad</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://www.alwihdainfo.com/tchad-au-moyen-chari-la-date-du-retour-des-transhumants-fixee-au-15-decembre-2026/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>24 octobre 2026</div><div><h2 class="news-title">Moyen-Chari : retour des transhumants fixé au 15 décembre</h2><p class="news-desc">La circulaire du délégué général du gouvernement, signée le 22 octobre à Sarh, laisse aux agriculteurs le temps d'achever leurs récoltes avant le retour des troupeaux.</p><div class="news-meta"><b>Alwihda Info</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://tchadinfos.com/2026/10/22/logone-oriental-les-acteurs-echangent-autour-de-la-planification-et-de-la-securisation-de-la-campagne-de-transhumance-2026-2027/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>22 octobre 2026</div><div><h2 class="news-title">Logone Oriental : un plan provincial pour la transhumance 2026-2027</h2><p class="news-desc">Réunis les 21 et 22 octobre par Concordis International, avec un financement de l'Union européenne, les acteurs de la province ont cartographié les couloirs de passage et préparé un plan d'action concerté.</p><div class="news-meta"><b>Tchadinfos</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://www.alwihdainfo.com/tchad-au-moyen-chari-les-mediateurs-agropastoraux-renforcent-leur-collaboration-pour-prevenir-les-conflits/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>3 octobre 2026</div><div><h2 class="news-title">Sarh : les médiateurs agropastoraux du Moyen-Chari se coordonnent</h2><p class="news-desc">Le Centre pour le dialogue humanitaire a réuni les 2 et 3 octobre les réseaux de médiateurs de Maro, Sido, Danamadji-Moyo, Sandana et d'autres localités de la province.</p><div class="news-meta"><b>Alwihda Info</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://www.alwihdainfo.com/tchad-dmandoul-atelier-pour-prevenir-les-violences-basees-sur-le-genre/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>22 juillet 2026</div><div><h2 class="news-title">Koumra : prévenir les VBG sur les chantiers du PATN</h2><p class="news-desc">Un atelier ouvert par le secrétaire général du Mandoul a formé les acteurs des sous-projets du Projet d'aménagement du territoire national au signalement et à la prise en charge des VBG, de l'exploitation et des abus sexuels.</p><div class="news-meta"><b>Alwihda Info</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://www.alwihdainfo.com/tchad-vers-une-carte-nationale-des-services-pour-les-survivantes-de-violences/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>8 mai 2026</div><div><h2 class="news-title">Vers une carte nationale des services de prise en charge</h2><p class="news-desc">Le ministère de la Femme et de la Protection de l'Enfance, avec l'appui du projet SWEDD+, a ouvert à N'Djamena la validation d'un formulaire unifié de collecte sur les services offerts aux survivantes.</p><div class="news-meta"><b>Alwihda Info</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
 </div>
-<p class="note">Nouvelles reprises des communications publiques des partenaires du programme.</p>
+<div class="news-year">2025</div>
+<div class="rows">
+<a class="news-row" href="https://www.amnesty.org/fr/latest/news/2025/11/chad-clashes-herders-farmers/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>20 novembre 2025</div><div><h2 class="news-title">Amnesty documente les violences entre éleveurs et agriculteurs du Sud</h2><p class="news-desc">Le rapport « Vivre de la terre et mourir pour elle » porte sur quatre provinces, dont le Logone Oriental, le Mandoul et le Moyen-Chari. Sur les sept épisodes étudiés entre 2022 et 2024, trois seulement ont abouti à un procès.</p><div class="news-meta"><b>Amnesty International</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://www.amnesty.org/fr/countries/africa/chad/report-chad/" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>10 juillet 2025</div><div><h2 class="news-title">Le Comité CEDAW salue la nouvelle loi sur les violences faites aux femmes</h2><p class="news-desc">Le Comité des Nations Unies demande la mise en œuvre effective de la loi et relève le faible nombre de poursuites et de condamnations.</p><div class="news-meta"><b>Amnesty International</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+<a class="news-row" href="https://chad.unfpa.org/fr/news/tchad-zoom-sur-le-cism-bon-samaritain-%C3%A0-ndjamena" target="_blank" rel="noopener"><div class="news-date"><svg class="ico ico--sm" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>6 février 2025</div><div><h2 class="news-title">Le CISM Bon Samaritain, refuge du sud de N'Djamena</h2><p class="news-desc">Ouvert en mai 2022, le centre a pris en charge plus de 400 cas ; plus de dix dossiers ont été portés devant la justice en 2024 avec l'appui d'avocats.</p><div class="news-meta"><b>UNFPA Tchad</b></div></div><span class="news-arrow" aria-hidden="true">&#8599;</span></a>
+</div>
+<p class="note">Sélection mise à jour le 6 décembre 2026 à partir des articles de Tchadinfos, Alwihda Info, Le Pays, de l'UNFPA Tchad et d'Amnesty International. Chaque titre ouvre l'article d'origine.</p>
 </section>
 </div>
 
@@ -401,15 +414,15 @@ a.news-row:hover .news-arrow{transform:translateX(5px)}
 </section>
 <section class="sec pb-lg">
 <div class="facts facts--wide">
-<div class="fact"><div class="fact-title">Filtres croisés</div><div class="fact-desc">Années, provinces, type d'événement, thématique.</div></div>
-<div class="fact"><div class="fact-title">Carte des conflits</div><div class="fact-desc">Choroplèthe par district, zoom continu, points géolocalisés.</div></div>
-<div class="fact"><div class="fact-title">Carte de population</div><div class="fact-desc">Urbain, rural, nomade, projections 2026 par district sanitaire.</div></div>
-<div class="fact"><div class="fact-title">Cartographie des services</div><div class="fact-desc">CISM et structures relais, horaires, gratuité, point focal.</div></div>
-<div class="fact"><div class="fact-title">Courbe de tendance</div><div class="fact-desc">Violence, réponses de paix et décès, au mois ou à l'année.</div></div>
-<div class="fact"><div class="fact-title">Thématiques dominantes</div><div class="fact-desc">Causes classées, cliquables pour filtrer tout le tableau.</div></div>
-<div class="fact"><div class="fact-title">Matrice des acteurs</div><div class="fact-desc">Acteur 1 contre acteur 2, dyades récurrentes.</div></div>
-<div class="fact"><div class="fact-title">Synthèse de situation</div><div class="fact-desc">Une note d'analyse rédigée sur la sélection courante.</div></div>
-<div class="fact"><div class="fact-title">Journal et export</div><div class="fact-desc">Chaque événement, sa source, ses notes, export Excel intégral.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><div class="fact-title">Filtres croisés</div><div class="fact-desc">Années, provinces, type d'événement, thématique.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 6.5 9 4l6 2.5L20.5 4v13.5L15 20l-6-2.5L3.5 20z"/><path d="M9 4v13.5M15 6.5V20"/></svg><div class="fact-title">Carte des conflits</div><div class="fact-desc">Choroplèthe par district, zoom continu, points géolocalisés.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3.5 20c0-3.1 2.5-5.6 5.5-5.6s5.5 2.5 5.5 5.6M15.5 14.6c2.8.2 5 2.4 5 5.4"/></svg><div class="fact-title">Carte de population</div><div class="fact-desc">Urbain, rural, nomade, projections 2026 par district sanitaire.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div class="fact-title">Cartographie des services</div><div class="fact-desc">CISM et structures relais, horaires, gratuité, point focal.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 17 9 11.5l4 4 7.5-7.5"/><path d="M15.5 8h5v5"/></svg><div class="fact-title">Courbe de tendance</div><div class="fact-desc">Violence, réponses de paix et décès, au mois ou à l'année.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.5 12V4h8l9 9-8 8z"/><circle cx="7.8" cy="7.8" r="1.4"/></svg><div class="fact-title">Thématiques dominantes</div><div class="fact-desc">Causes classées, cliquables pour filtrer tout le tableau.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16M12 4v16"/></svg><div class="fact-title">Matrice des acteurs</div><div class="fact-desc">Acteur 1 contre acteur 2, dyades récurrentes.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 3h7l5 5v13H7zM14 3v5h5M10 13h6M10 17h6"/></svg><div class="fact-title">Synthèse de situation</div><div class="fact-desc">Une note d'analyse rédigée sur la sélection courante.</div></div>
+<div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 6.5h11M9 12h11M9 17.5h11M4.5 6.5h.5M4.5 12h.5M4.5 17.5h.5"/></svg><div class="fact-title">Journal et export</div><div class="fact-desc">Chaque événement, sa source, ses notes, export Excel intégral.</div></div>
 </div>
 </section>
 <section class="cta-band">
