@@ -197,6 +197,15 @@ a.news-row:hover{background:var(--tint)}
 .news-meta b{font-weight:600;color:var(--accent)}
 .news-arrow{font-size:20px;color:var(--accent);transition:transform .3s var(--ease)}
 a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
+/* Bannières photo */
+.ban-sec{padding-top:clamp(18px,2.6vw,28px)}
+.ban-sec+.hero{padding-top:clamp(36px,5vw,64px)}
+.ban-sec+.pt-page{padding-top:clamp(36px,5vw,64px)}
+.ban{margin:0;animation:fade .5s ease both}
+.ban img{display:block;width:100%;max-width:none;height:clamp(170px,30vw,340px);object-fit:cover;border-radius:var(--r-lg);background:var(--tint)}
+.ban figcaption{margin-top:8px;font-size:12px;line-height:1.5;color:var(--text-muted)}
+.ban figcaption a{text-decoration:underline;text-underline-offset:2px}
+.ban figcaption a:hover{color:var(--accent)}
 .cta-band{border-top:1px solid var(--border)}
 .cta-band-link{display:block;transition:background .2s var(--ease)}
 .cta-band-link:hover{background:var(--tint)}
@@ -235,6 +244,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <main id="contenu">
 
 <div class="page" data-route="apercu">
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/960px-Andoum.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1920px-Andoum.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4032" height="3024" alt="Piste de terre rouge bordée de grands arbres et de maisons en briques à Andoum" style="object-position:50% 55%" fetchpriority="high" decoding="async"><figcaption>Andoum. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Andoum.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="hero">
 <div class="hero-inner">
 <span class="badge"><i aria-hidden="true"></i>Veille active</span>
@@ -292,6 +302,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 
 <div class="page" data-route="veille" hidden>
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/960px-Les_troupeaux_%28Tchad%294.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1920px-Les_troupeaux_%28Tchad%294.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4080" height="3060" alt="Troupeau de bœufs au pâturage sur un sol sec" style="object-position:50% 38%" loading="lazy" decoding="async"><figcaption>Troupeau au pâturage, Tchad. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Les_troupeaux_%28Tchad%294.jpg" target="_blank" rel="noopener">Abdeldjelil Souleyman</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page pb-md">
 <h1 class="page-title page-title-anchor mw" style="--mw:16ch" tabindex="-1">Cinq lectures d'un même terrain.</h1>
 <p class="page-lede mw" style="--mw:54ch">Un incident n'est jamais un chiffre isolé. Chaque événement est qualifié par son type, ses acteurs, sa cause et son bilan, puis ramené à la population du district.</p>
@@ -317,6 +328,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 
 <div class="page" data-route="prise-en-charge" hidden>
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/960px-H%C3%B4pital_provincial_de_Doba.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1920px-H%C3%B4pital_provincial_de_Doba.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4000" height="3000" alt="Portail d'entrée de l'hôpital provincial de Doba" style="object-position:50% 28%" loading="lazy" decoding="async"><figcaption>Entrée de l'hôpital provincial de Doba. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:H%C3%B4pital_provincial_de_Doba.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page pb-sm">
 <h1 class="page-title page-title-anchor mw" style="--mw:16ch" tabindex="-1">Une seule porte, le guichet unique.</h1>
 <p class="page-lede mw" style="--mw:58ch">Le Centre intégré des services multisectoriels réunit le médical, le psychosocial, le juridique et la sécurité au même endroit. Une survivante n'a plus à raconter son histoire quatre fois, ni à traverser la ville quatre fois. Le dixième centre du pays a ouvert à Abéché en janvier 2025.</p>
@@ -362,6 +374,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 
 <div class="page" data-route="prevention" hidden>
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page pb-md">
 <h1 class="page-title page-title-anchor mw" style="--mw:16ch" tabindex="-1">Avant l'incident, la norme.</h1>
 <p class="page-lede mw" style="--mw:54ch">La prévention se mesure aussi. Synex suit ce qui protège en amont : information visible et traduite, points focaux communautaires, codes de conduite signés, analyse des zones à risque.</p>
@@ -381,6 +394,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 
 <div class="page" data-route="news" hidden>
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/960px-La_ville_de_Moundou.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1920px-La_ville_de_Moundou.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4128" height="3096" alt="Toits et arbres de la ville de Moundou vus d'en haut" style="object-position:50% 45%" loading="lazy" decoding="async"><figcaption>Moundou vue d'en haut. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:La_ville_de_Moundou.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page pb-sm">
 <h1 class="page-title page-title-anchor mw" style="--mw:14ch" tabindex="-1">Ce que le terrain raconte.</h1>
 <p class="page-lede mw" style="--mw:56ch">Les nouvelles des centres de prise en charge, des campagnes, des médiations et des partenariats, dans le Tchad méridional et dans le reste du pays.</p>
@@ -409,6 +423,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 
 <div class="page" data-route="tableau-de-bord" hidden>
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/960px-ISS025-E-11641_-_View_of_Chad.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1920px-ISS025-E-11641_-_View_of_Chad.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4288" height="2929" alt="Méandres d'un fleuve du Tchad photographiés depuis l'orbite" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption>Le Tchad vu de la Station spatiale internationale. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:ISS025-E-11641_-_View_of_Chad.jpg" target="_blank" rel="noopener">NASA</a>, domaine public, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page pb-md">
 <h1 class="page-title page-title-anchor mw" style="--mw:15ch" tabindex="-1">Neuf modules, une seule sélection.</h1>
 <p class="page-lede mw" style="--mw:52ch">Un filtre posé sur la carte se répercute partout : tendances, matrices, indice de gravité, journal, export.</p>
