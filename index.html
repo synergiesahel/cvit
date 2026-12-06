@@ -206,6 +206,10 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 .ban figcaption{margin-top:8px;font-size:12px;line-height:1.5;color:var(--text-muted)}
 .ban figcaption a{text-decoration:underline;text-underline-offset:2px}
 .ban figcaption a:hover{color:var(--accent)}
+/* Tableau de bord intégré */
+.tb-sec{max-width:1440px;margin:0 auto;padding-inline:var(--gutter)}
+.tb-bar{display:flex;justify-content:flex-end;margin-bottom:14px}
+.tb-frame{display:block;width:100%;height:clamp(640px,88vh,1100px);border:1px solid var(--border);border-radius:var(--r-lg);background:#fff}
 .cta-band{border-top:1px solid var(--border)}
 .cta-band-link{display:block;transition:background .2s var(--ease)}
 .cta-band-link:hover{background:var(--tint)}
@@ -428,6 +432,10 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <h1 class="page-title page-title-anchor mw" style="--mw:15ch" tabindex="-1">Neuf modules, une seule sélection.</h1>
 <p class="page-lede mw" style="--mw:52ch">Un filtre posé sur la carte se répercute partout : tendances, matrices, indice de gravité, journal, export.</p>
 </section>
+<section class="tb-sec pb-lg">
+<div class="tb-bar"><a class="link-arrow" href="https://tableau.synex.synergiesahel.org/" target="_blank" rel="noopener">Ouvrir en plein écran <span class="arrow" aria-hidden="true">&#8594;</span></a></div>
+<iframe class="tb-frame" src="https://tableau.synex.synergiesahel.org/" title="Tableau de bord des conflits du Tchad méridional" loading="lazy"></iframe>
+</section>
 <section class="sec pb-lg">
 <div class="facts facts--wide">
 <div class="fact"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg><div class="fact-title">Filtres croisés</div><div class="fact-desc">Années, provinces, type d'événement, thématique.</div></div>
@@ -443,9 +451,9 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <p class="note">Les événements du tableau de bord sont collectés par le Centre de recherches en anthropologie et sciences humaines (CRASH). Synergie Sahel en a conçu la visualisation.</p>
 </section>
 <section class="cta-band">
-<a class="cta-band-link" href="https://tableau-bord-conflits-tchad.vercel.app/" target="_blank" rel="noopener">
+<a class="cta-band-link" href="https://tableau.synex.synergiesahel.org/" target="_blank" rel="noopener">
 <div class="cta-band-inner">
-<div class="cta-band-title">La salle de situation, maintenant.</div>
+<div class="cta-band-title">La salle de situation, en plein écran.</div>
 <div class="cta-band-action"><span class="cta-band-label">Ouvrir le tableau de bord</span><span class="cta-band-circle" aria-hidden="true">&#8594;</span></div>
 </div>
 </a>
