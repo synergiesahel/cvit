@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tableau de bord des conflits | Synex</title>
+<meta name="description" content="Tableau de bord Synex : incidents de conflit du Tchad méridional collectés par le CRASH, foyers, saisonnalité, escalade, journal et export.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237A3B17'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='none' stroke='%23FFF8EF' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--bg:#fff;--tint:#F8F4F1;--border:#ECE6E1;--border-strong:#D9CFC8;--text:#1E1916;--muted:#6A615B;--accent:#7A3B17;--accent-hover:#5E2C10;--soft:rgba(122,59,23,.07);--alert:#B42318;--peace:#2E7D4F;--ocre:#C27A2C;--r:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--max:1180px}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:var(--font);color:var(--text);background:var(--bg);font-size:15.5px;-webkit-font-smoothing:antialiased}
+a{color:inherit}h1,h2,h3,p{margin:0}
+.top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
+.top-in{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#FFF8EF;display:grid;place-items:center}.brand-mark svg{width:18px;height:18px}
+.brand b{font-weight:800;font-size:18px;letter-spacing:-.02em}.brand small{font-size:12px;color:var(--muted);font-weight:500}
+.nav{display:flex;gap:18px;font-size:14px;font-weight:500;color:var(--muted)}.nav a{text-decoration:none}.nav a:hover{color:var(--text)}
+.cta{font-size:14px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}.cta:hover{background:var(--accent);color:#fff}
+@media (max-width:860px){.nav{display:none}}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+.intro{padding:40px 0 22px}.eyebrow{font-size:13.5px;font-weight:600;color:var(--accent);margin-bottom:10px}
+h1{font-weight:800;font-size:clamp(28px,3.6vw,42px);line-height:1.08;letter-spacing:-.03em;max-width:24ch}
+.lede{margin-top:14px;color:var(--muted);max-width:70ch;line-height:1.6}
+.filters{position:sticky;top:55px;z-index:900;background:#fff;padding:12px 0;border-bottom:1px solid var(--border);display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.f{display:flex;flex-direction:column;gap:4px;min-width:150px;flex:1}.f label{font-size:12px;font-weight:600;color:var(--muted)}
+select,input[type=search],input[type=number]{font:inherit;font-size:14px;padding:8px 10px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--text)}
+.btn{font:inherit;font-size:14px;font-weight:600;padding:9px 14px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;cursor:pointer}.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{background:var(--accent-hover);color:#fff}
+.count{font-size:13px;color:var(--muted);align-self:center}
+.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin:22px 0}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}}@media (max-width:520px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{border:1px solid var(--border);border-radius:var(--r);padding:16px}.kpi b{display:block;font-size:30px;font-weight:800;letter-spacing:-.03em;line-height:1}.kpi span{display:block;margin-top:6px;font-size:13px;color:var(--muted)}
+.kpi.alert b{color:var(--alert)}
+.grid2{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;margin-bottom:16px}@media (max-width:900px){.grid2{grid-template-columns:1fr}}
+.card{border:1px solid var(--border);border-radius:var(--r);padding:20px;margin-bottom:16px;min-width:0}
+.card h2{font-size:17px;font-weight:700;letter-spacing:-.01em}.card .sub{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.5}
+.card-head{display:flex;justify-content:space-between;gap:12px;align-items:start;flex-wrap:wrap;margin-bottom:14px}
+.seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:999px;overflow:hidden}.seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:#fff;padding:6px 12px;cursor:pointer;color:var(--muted)}.seg button.on{background:var(--text);color:#fff}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+svg text{font-family:var(--mono);font-size:10.5px;fill:var(--muted)}
+.bars{display:flex;flex-direction:column;gap:10px}.bar{cursor:pointer}.bar-top{display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:5px}.bar-top b{font-family:var(--mono);font-weight:500}
+.bar-track{height:8px;border-radius:99px;background:var(--tint)}.bar-fill{height:8px;border-radius:99px;background:var(--accent)}.bar.on .bar-top span{color:var(--accent);font-weight:700}
+#map{height:520px;border-radius:10px;border:1px solid var(--border)}
+.leaflet-container{font-family:var(--font)}.leaflet-popup-content{font-size:13px;line-height:1.45;margin:12px 14px}.pop b{font-size:13.5px}.pop small{color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:12px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:1px solid var(--border-strong);white-space:nowrap}
+td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.n{font-family:var(--mono);text-align:right;white-space:nowrap}th.n{text-align:right}
+.tbl{overflow-x:auto}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--accent);margin:2px 4px 2px 0;white-space:nowrap}
+.tag.red{background:rgba(180,35,24,.08);color:var(--alert)}.tag.grn{background:rgba(46,125,79,.09);color:var(--peace)}.tag.grey{background:var(--tint);color:var(--muted)}
+.params{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.params .f{min-width:150px;flex:0}
+.stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stats3 div{background:var(--tint);border-radius:10px;padding:12px}.stats3 b{font-size:22px;font-weight:800;display:block}.stats3 span{font-size:12.5px;color:var(--muted)}
+.journal-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.journal-tools input{flex:1;min-width:220px}
+.desc{color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px;max-width:70ch}
+.pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:13px;color:var(--muted)}
+.note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
+.loading{padding:60px 0;text-align:center;color:var(--muted)}
+footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;font-size:13px;color:var(--muted);line-height:1.7}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span><b>Synex</b> <small>Synergie Sahel</small></span></a>
+  <nav class="nav"><a href="../#/apercu">Aperçu</a><a href="../#/veille">Veille</a><a href="../#/prise-en-charge">Prise en charge</a><a href="../#/prevention">Prévention</a><a href="../#/news">News</a></nav>
+  <a class="cta" href="../relais/">Espace relais</a>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <p class="eyebrow">Tableau de bord</p>
+    <h1>Les conflits du Tchad méridional, événement par événement.</h1>
+    <p class="lede" id="lede">Incidents collectés par le CRASH et par le réseau de relais, publiés après validation. Chargement des données…</p>
+  </section>
+
+  <section class="filters" aria-label="Filtres">
+    <div class="f"><label for="fAn">Année</label><select id="fAn"></select></div>
+    <div class="f"><label for="fPr">Province</label><select id="fPr"></select></div>
+    <div class="f"><label for="fEv">Type d'événement</label><select id="fEv"></select></div>
+    <div class="f"><label for="fTh">Thématique</label><select id="fTh"></select></div>
+    <button class="btn" id="reset" type="button">Réinitialiser</button>
+    <span class="count" id="count"></span>
+  </section>
+
+  <div id="app" hidden>
+  <section class="kpis" aria-label="Indicateurs">
+    <div class="kpi"><b id="kEv">0</b><span>événements</span></div>
+    <div class="kpi"><b id="kLo">0</b><span>localités touchées</span></div>
+    <div class="kpi alert"><b id="kMo">0</b><span>décès</span></div>
+    <div class="kpi"><b id="kBl">0</b><span>blessés</span></div>
+    <div class="kpi"><b id="kDe">0</b><span>personnes déplacées</span></div>
+    <div class="kpi"><b id="kFo">0</b><span>foyers actifs</span></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head"><div><h2>Courbe de tendance</h2><p class="sub">Violences, réponses (médiation, arbitrage, opérations) et décès.</p></div>
+      <div class="seg" id="segT"><button type="button" class="on" data-v="m">Mois</button><button type="button" data-v="a">Année</button></div></div>
+      <div id="trend"></div>
+      <div class="legend"><span><i style="background:var(--text)"></i>Violences</span><span><i style="background:var(--peace)"></i>Réponses</span><span><i style="background:var(--alert)"></i>Décès</span></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Thématiques dominantes</h2><p class="sub">Cliquez sur une thématique pour filtrer tout le tableau.</p></div></div>
+      <div class="bars" id="themes"></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><h2>Carte des incidents et des foyers</h2><p class="sub">Chaque point est un événement géolocalisé ; les cercles délimitent les foyers détectés ci-dessous.</p></div>
+    <div class="seg" id="segM"><button type="button" class="on" data-v="both">Événements et foyers</button><button type="button" data-v="pts">Événements</button><button type="button" data-v="fo">Foyers</button></div></div>
+    <div id="map" role="region" aria-label="Carte des incidents"></div>
+    <div class="legend"><span><i style="background:var(--alert)"></i>Violence (affrontement, attaque, criminalité)</span><span><i style="background:var(--peace)"></i>Réponse (médiation, arbitrage, prévention)</span><span><i style="background:#3B5B8C"></i>Opération militaire ou policière</span><span><i style="background:#9A8F87"></i>Autre</span></div>
+  </section>
+
+  <section class="card">
+    <div class="card-head"><div><h2>Foyers de conflit</h2><p class="sub">Regroupement géographique des événements (méthode DBSCAN) : un foyer réunit au moins le nombre d'événements indiqué, chacun à moins du rayon choisi d'un autre événement du foyer. Les événements isolés n'appartiennent à aucun foyer.</p></div>
+    <div class="params"><div class="f"><label for="pR">Rayon</label><select id="pR"><option value="10">10 km</option><option value="15" selected>15 km</option><option value="20">20 km</option><option value="25">25 km</option></select></div>
+    <div class="f"><label for="pM">Minimum</label><select id="pM"><option value="4">4 événements</option><option value="5" selected>5 événements</option><option value="6">6 événements</option><option value="8">8 événements</option></select></div></div></div>
+    <div class="stats3" id="foStats"></div>
+    <div class="tbl"><table><thead><tr><th>Foyer</th><th>Province</th><th class="n">Événements</th><th class="n">Décès</th><th>Période</th><th>Thématique dominante</th><th>Profil</th></tr></thead><tbody id="foBody"></tbody></table></div>
+    <p class="note">Profils : « meurtrier » au-delà d'un décès par événement ou de 20 décès ; « récurrent » quand le foyer est actif sur au moins trois années distinctes ; « médiation suivie » quand les réponses (médiation, arbitrage, prévention) dépassent 40 % des événements ; « actif » quand le dernier événement date de moins de six mois avant la donnée la plus récente.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head"><div><h2>Saisonnalité des violences</h2><p class="sub">Événements violents par mois de l'année, toutes années de la sélection confondues.</p></div></div>
+      <div id="season"></div>
+      <p class="note" id="seasonNote"></p>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Escalade et réponse</h2><p class="sub">Conflits suivis par un numéro de séquence : délai entre le premier événement et la première réponse.</p></div></div>
+      <div class="stats3" id="escStats"></div>
+      <div id="escChart"></div>
+    </section>
+  </div>
+
+  <div class="grid2">
+    <section class="card">
+      <div class="card-head"><div><h2>Gravité par province</h2><p class="sub">Volume, part des violences et bilan humain.</p></div></div>
+      <div class="tbl"><table><thead><tr><th>Province</th><th class="n">Événements</th><th class="n">Violences</th><th class="n">Décès</th><th class="n">Blessés</th><th class="n">Décès par violence</th></tr></thead><tbody id="prBody"></tbody></table></div>
+    </section>
+    <section class="card">
+      <div class="card-head"><div><h2>Dyades d'acteurs</h2><p class="sub">Paires d'acteurs opposés dans les affrontements et les violences contre des civils.</p></div></div>
+      <div class="tbl"><table><thead><tr><th>Acteur 1</th><th>Acteur 2</th><th class="n">Événements</th><th class="n">Décès</th></tr></thead><tbody id="dyBody"></tbody></table></div>
+    </section>
+  </div>
+
+  <section class="card">
+    <div class="card-head"><div><h2>Journal des événements</h2><p class="sub">Chaque événement avec sa source ; l'export reprend la sélection en cours.</p></div></div>
+    <div class="journal-tools"><input type="search" id="q" placeholder="Rechercher une localité, un acteur, un mot de la description"><button class="btn pri" id="exp" type="button">Exporter la sélection (CSV)</button></div>
+    <div class="tbl"><table><thead><tr><th>Date</th><th>Lieu</th><th>Événement</th><th>Acteurs</th><th class="n">Décès</th><th class="n">Blessés</th></tr></thead><tbody id="jBody"></tbody></table></div>
+    <div class="pager"><button class="btn" id="prev" type="button">Précédent</button><span id="page"></span><button class="btn" id="next" type="button">Suivant</button></div>
+  </section>
+  </div>
+  <p class="loading" id="loading">Chargement des données validées…</p>
+
+  <footer>Données collectées par le CRASH (Centre de recherches en anthropologie et sciences humaines, N'Djaména) et par les relais de Synex, validées par l'administrateur avant publication. Visualisation : Synergie Sahel. Les relais saisissent les nouveaux incidents depuis l'<a href="../relais/">espace relais</a>.</footer>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+"use strict";
+var SUPABASE_URL = "https://rvsqkczcpqhodvyakppq.supabase.co";
+var SUPABASE_KEY = "sb_publishable_RfiP1dV4L1wAX_BV278CQg_jiI1-7aN";
+var COLS = "id,date_evenement,evenement,sous_evenement,thematique,sous_thematique,acteur1,acteur2,province,departement,commune,localite,latitude,longitude,source,url,description,morts,blesses,kidnappes,arrestations,deplaces,numero_conflit,sequence";
+var VIOL = ["Affrontement", "Violence contre des civils", "Incident", "Criminalité", "Emeute", "Menaces"];
+var REP = ["Développement stratégique"];
+var OPS = ["Opération militaire ou policière"];
+var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+var MOIS_L = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
+var ALL = [], SEL = [], F = { an: "", pr: "", ev: "", th: "" }, trendMode = "m", mapMode = "both", page = 0, PER = 15, map, layerPts, layerFo, firstFit = true;
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+var nf = new Intl.NumberFormat("fr-FR");
+var fmt = function (n) { return nf.format(Math.round(n || 0)); };
+var fdate = function (iso) { var p = iso.split("-"); return p[2] + " " + MOIS[+p[1] - 1] + " " + p[0]; };
+var sum = function (a, k) { return a.reduce(function (s, x) { return s + (x[k] || 0); }, 0); };
+var kind = function (e) { return VIOL.indexOf(e) >= 0 ? "v" : REP.indexOf(e) >= 0 ? "r" : OPS.indexOf(e) >= 0 ? "o" : "x"; };
+var COLOR = { v: "#B42318", r: "#2E7D4F", o: "#3B5B8C", x: "#9A8F87" };
+function count(arr, f) { var m = new Map(); arr.forEach(function (x) { var k = f(x); if (k == null || k === "") return; m.set(k, (m.get(k) || 0) + 1); }); return Array.from(m.entries()).sort(function (a, b) { return b[1] - a[1]; }); }
+
+async function load() {
+  var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { persistSession: false, autoRefreshToken: false } });
+  var rows = [], from = 0, step = 1000;
+  while (true) {
+    var r = await sb.from("incidents").select(COLS).order("date_evenement", { ascending: true }).range(from, from + step - 1);
+    if (r.error) throw r.error;
+    rows = rows.concat(r.data); if (r.data.length < step) break; from += step;
+  }
+  return rows;
+}
+
+function options(id, label, values) {
+  var s = $(id); s.innerHTML = '<option value="">' + label + "</option>" + values.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join("");
+}
+function initFilters() {
+  options("fAn", "Toutes", Array.from(new Set(ALL.map(function (x) { return x.date_evenement.slice(0, 4); }))).sort().reverse());
+  options("fPr", "Toutes", count(ALL, function (x) { return x.province; }).map(function (e) { return e[0]; }));
+  options("fEv", "Tous", count(ALL, function (x) { return x.evenement; }).map(function (e) { return e[0]; }));
+  options("fTh", "Toutes", count(ALL, function (x) { return x.thematique; }).map(function (e) { return e[0]; }));
+  [["fAn", "an"], ["fPr", "pr"], ["fEv", "ev"], ["fTh", "th"]].forEach(function (p) { $(p[0]).onchange = function () { F[p[1]] = this.value; update(); }; });
+  $("reset").onclick = function () { F = { an: "", pr: "", ev: "", th: "" }; ["fAn", "fPr", "fEv", "fTh"].forEach(function (i) { $(i).value = ""; }); update(); };
+}
+function filtered() {
+  return ALL.filter(function (x) {
+    return (!F.an || x.date_evenement.slice(0, 4) === F.an) && (!F.pr || x.province === F.pr) && (!F.ev || x.evenement === F.ev) && (!F.th || x.thematique === F.th);
+  });
+}
+
+/* ---------- Analyses ---------- */
+function hav(a, b) {
+  var R = 6371, r = Math.PI / 180, dLa = (b.latitude - a.latitude) * r, dLo = (b.longitude - a.longitude) * r;
+  var h = Math.sin(dLa / 2) * Math.sin(dLa / 2) + Math.cos(a.latitude * r) * Math.cos(b.latitude * r) * Math.sin(dLo / 2) * Math.sin(dLo / 2);
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+function dbscan(P, eps, minPts) {
+  var n = P.length, lab = new Array(n).fill(undefined), c = 0, nb = [];
+  for (var i = 0; i < n; i++) { nb[i] = []; for (var j = 0; j < n; j++) if (hav(P[i], P[j]) <= eps) nb[i].push(j); }
+  for (i = 0; i < n; i++) {
+    if (lab[i] !== undefined) continue;
+    if (nb[i].length < minPts) { lab[i] = -1; continue; }
+    lab[i] = c; var seeds = nb[i].slice();
+    while (seeds.length) {
+      var k = seeds.pop();
+      if (lab[k] === -1) lab[k] = c;
+      if (lab[k] !== undefined) continue;
+      lab[k] = c; if (nb[k].length >= minPts) seeds = seeds.concat(nb[k]);
+    }
+    c++;
+  }
+  return { lab: lab, n: c };
+}
+function foyers(data) {
+  var P = data.filter(function (x) { return x.latitude != null && x.longitude != null; });
+  var res = dbscan(P, +$("pR").value, +$("pM").value), groups = [];
+  for (var c = 0; c < res.n; c++) groups.push([]);
+  res.lab.forEach(function (l, i) { if (l >= 0) groups[l].push(P[i]); });
+  var lastAll = ALL.length ? ALL[ALL.length - 1].date_evenement : "";
+  var cutoff = lastAll ? new Date(new Date(lastAll).getTime() - 183 * 864e5).toISOString().slice(0, 10) : "";
+  var out = groups.map(function (g) {
+    var lat = g.reduce(function (s, x) { return s + x.latitude; }, 0) / g.length, lon = g.reduce(function (s, x) { return s + x.longitude; }, 0) / g.length;
+    var rad = Math.max.apply(null, g.map(function (x) { return hav({ latitude: lat, longitude: lon }, x); }));
+    var dates = g.map(function (x) { return x.date_evenement; }).sort();
+    var morts = sum(g, "morts"), years = new Set(dates.map(function (d) { return d.slice(0, 4); })).size;
+    var rep = g.filter(function (x) { return kind(x.evenement) === "r"; }).length;
+    var lieux = count(g, function (x) { return x.localite || x.commune || x.departement; }).slice(0, 2).map(function (e) { return e[0]; });
+    var tags = [];
+    if (dates[dates.length - 1] >= cutoff) tags.push(["actif", "red"]);
+    if (morts >= 20 || morts / g.length > 1) tags.push(["meurtrier", "red"]);
+    if (years >= 3) tags.push(["récurrent", ""]);
+    if (rep / g.length > 0.4) tags.push(["médiation suivie", "grn"]);
+    return { g: g, lat: lat, lon: lon, rad: Math.max(rad, 3), nom: lieux.join(", "), province: count(g, function (x) { return x.province; })[0][0], n: g.length, morts: morts, debut: dates[0], fin: dates[dates.length - 1], theme: (count(g, function (x) { return x.thematique; })[0] || ["Non renseignée"])[0], tags: tags, actif: dates[dates.length - 1] >= cutoff };
+  }).sort(function (a, b) { return b.n - a.n; });
+  return { list: out, isoles: res.lab.filter(function (l) { return l === -1; }).length, geo: P.length };
+}
+
+/* ---------- Graphiques (SVG) ---------- */
+function lineChart(el, labels, series, h) {
+  var W = 640, H = h || 230, L = 34, R = 34, T = 12, B = 26, w = W - L - R, hh = H - T - B;
+  var max1 = Math.max(1, Math.max.apply(null, series.filter(function (s) { return !s.right; }).map(function (s) { return Math.max.apply(null, s.v); })));
+  var max2 = Math.max(1, Math.max.apply(null, series.filter(function (s) { return s.right; }).map(function (s) { return Math.max.apply(null, s.v); })));
+  var x = function (i) { return L + (labels.length < 2 ? w / 2 : i * w / (labels.length - 1)); };
+  var g = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Courbe de tendance">';
+  for (var t = 0; t <= 4; t++) { var yy = T + hh - t * hh / 4; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#ECE6E1"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + Math.round(max1 * t / 4) + '</text><text x="' + (W - R + 6) + '" y="' + (yy + 3) + '">' + Math.round(max2 * t / 4) + "</text>"; }
+  var stepL = Math.ceil(labels.length / 9);
+  labels.forEach(function (lb, i) { var last = labels.length - 1; if (i === last || (i % stepL === 0 && last - i >= stepL / 2)) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(lb) + "</text>"; });
+  series.forEach(function (s) {
+    var m = s.right ? max2 : max1;
+    var pts = s.v.map(function (v, i) { return x(i).toFixed(1) + "," + (T + hh - v / m * hh).toFixed(1); }).join(" ");
+    g += '<polyline fill="none" stroke="' + s.c + '" stroke-width="2" stroke-linejoin="round" points="' + pts + '"/>';
+    if (labels.length <= 40) s.v.forEach(function (v, i) { g += '<circle cx="' + x(i).toFixed(1) + '" cy="' + (T + hh - v / m * hh).toFixed(1) + '" r="2.6" fill="' + s.c + '"><title>' + esc(labels[i]) + " : " + v + " " + s.n + "</title></circle>"; });
+  });
+  el.innerHTML = g + "</svg>";
+}
+function barChart(el, labels, values, opts) {
+  opts = opts || {};
+  var W = 560, H = opts.h || 200, L = 28, T = 10, B = 24, w = W - L - 8, hh = H - T - B, max = Math.max(1, Math.max.apply(null, values)), bw = w / labels.length;
+  var g = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="' + esc(opts.aria || "Histogramme") + '">';
+  for (var t = 0; t <= 4; t++) { var yy = T + hh - t * hh / 4; g += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + yy + '" y2="' + yy + '" stroke="#ECE6E1"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + Math.round(max * t / 4) + "</text>"; }
+  values.forEach(function (v, i) {
+    var bh = v / max * hh, xx = L + i * bw + bw * 0.18, col = opts.hi && opts.hi.indexOf(i) >= 0 ? "#B42318" : "#7A3B17";
+    g += '<rect x="' + xx.toFixed(1) + '" y="' + (T + hh - bh).toFixed(1) + '" width="' + (bw * 0.64).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + col + '"><title>' + esc(labels[i]) + " : " + v + "</title></rect>";
+    g += '<text x="' + (xx + bw * 0.32).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(labels[i]) + "</text>";
+  });
+  el.innerHTML = g + "</svg>";
+}
+
+/* ---------- Rendu ---------- */
+function update() {
+  SEL = filtered(); page = 0;
+  $("count").textContent = fmt(SEL.length) + " événement" + (SEL.length > 1 ? "s" : "") + " sur " + fmt(ALL.length);
+  var fo = foyers(SEL);
+  $("kEv").textContent = fmt(SEL.length);
+  $("kLo").textContent = fmt(new Set(SEL.map(function (x) { return (x.localite || x.commune || "") + "|" + x.province; }).filter(function (k) { return k[0] !== "|"; })).size);
+  $("kMo").textContent = fmt(sum(SEL, "morts")); $("kBl").textContent = fmt(sum(SEL, "blesses")); $("kDe").textContent = fmt(sum(SEL, "deplaces"));
+  $("kFo").textContent = fmt(fo.list.filter(function (f) { return f.actif; }).length);
+  renderTrend(); renderThemes(); renderMap(fo); renderFoyers(fo); renderSeason(); renderEsc(); renderProvinces(); renderDyads(); renderJournal();
+}
+function renderTrend() {
+  if (!SEL.length) { $("trend").innerHTML = '<p class="note">Aucun événement dans la sélection.</p>'; return; }
+  var keyOf = trendMode === "m" ? function (x) { return x.date_evenement.slice(0, 7); } : function (x) { return x.date_evenement.slice(0, 4); };
+  var first = SEL[0].date_evenement, last = SEL[SEL.length - 1].date_evenement, keys = [];
+  if (trendMode === "m") { var y = +first.slice(0, 4), m = +first.slice(5, 7); while (y * 100 + m <= +last.slice(0, 4) * 100 + +last.slice(5, 7)) { keys.push(y + "-" + String(m).padStart(2, "0")); m++; if (m > 12) { m = 1; y++; } } }
+  else for (var a = +first.slice(0, 4); a <= +last.slice(0, 4); a++) keys.push(String(a));
+  var idx = {}; keys.forEach(function (k, i) { idx[k] = i; });
+  var v = keys.map(function () { return 0; }), r = v.slice(), d = v.slice();
+  SEL.forEach(function (x) { var i = idx[keyOf(x)], k = kind(x.evenement); if (k === "v") v[i]++; if (k === "r" || k === "o") r[i]++; d[i] += x.morts || 0; });
+  var labels = keys.map(function (k) { return trendMode === "m" ? MOIS[+k.slice(5) - 1] + " " + k.slice(2, 4) : k; });
+  lineChart($("trend"), labels, [{ n: "violences", v: v, c: "#1E1916" }, { n: "réponses", v: r, c: "#2E7D4F" }, { n: "décès", v: d, c: "#B42318", right: true }]);
+}
+function renderThemes() {
+  var c = count(SEL, function (x) { return x.thematique || "Non renseignée"; }).slice(0, 8), max = c.length ? c[0][1] : 1;
+  $("themes").innerHTML = c.map(function (e) { return '<div class="bar' + (F.th === e[0] ? " on" : "") + '" data-t="' + esc(e[0]) + '" role="button" tabindex="0"><div class="bar-top"><span>' + esc(e[0]) + "</span><b>" + e[1] + '</b></div><div class="bar-track"><div class="bar-fill" style="width:' + (e[1] / max * 100).toFixed(1) + '%"></div></div></div>'; }).join("") || '<p class="note">Aucune donnée.</p>';
+  Array.prototype.forEach.call($("themes").querySelectorAll(".bar"), function (b) {
+    var go = function () { var t = b.getAttribute("data-t"); if (t === "Non renseignée") return; F.th = F.th === t ? "" : t; $("fTh").value = F.th; update(); };
+    b.onclick = go; b.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
+  });
+}
+function renderMap(fo) {
+  if (!map) {
+    map = L.map("map", { scrollWheelZoom: false }).setView([8.9, 17.2], 7);
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+    layerPts = L.layerGroup().addTo(map); layerFo = L.layerGroup().addTo(map);
+  }
+  layerPts.clearLayers(); layerFo.clearLayers();
+  var bounds = [];
+  if (mapMode !== "fo") SEL.forEach(function (x) {
+    if (x.latitude == null) return;
+    bounds.push([x.latitude, x.longitude]);
+    var k = kind(x.evenement);
+    L.circleMarker([x.latitude, x.longitude], { radius: x.morts ? Math.min(4 + Math.sqrt(x.morts) * 2, 14) : 4, color: "#fff", weight: 1, fillColor: COLOR[k], fillOpacity: .85 })
+      .bindPopup('<div class="pop"><b>' + esc(x.evenement) + "</b><br><small>" + fdate(x.date_evenement) + " · " + esc([x.localite, x.departement, x.province].filter(Boolean).join(", ")) + "</small>" + (x.morts ? "<br>" + x.morts + " décès" : "") + (x.description ? "<br>" + esc(x.description.slice(0, 220)) + (x.description.length > 220 ? "…" : "") : "") + "</div>").addTo(layerPts);
+  });
+  if (mapMode !== "pts") fo.list.forEach(function (f, i) {
+    L.circle([f.lat, f.lon], { radius: f.rad * 1000, color: f.actif ? "#B42318" : "#7A3B17", weight: 1.5, fillOpacity: .06, dashArray: f.actif ? null : "4 4" })
+      .bindPopup('<div class="pop"><b>Foyer ' + (i + 1) + " : " + esc(f.nom) + "</b><br><small>" + esc(f.province) + "</small><br>" + f.n + " événements, " + f.morts + " décès<br>" + fdate(f.debut) + " au " + fdate(f.fin) + "</div>").addTo(layerFo);
+    bounds.push([f.lat, f.lon]);
+  });
+  if (bounds.length && firstFit) {
+    var la = bounds.map(function (b) { return b[0]; }).sort(function (a, b) { return a - b; }), lo = bounds.map(function (b) { return b[1]; }).sort(function (a, b) { return a - b; });
+    var q = function (a, p) { return a[Math.min(a.length - 1, Math.max(0, Math.round(p * (a.length - 1))))]; };
+    map.fitBounds([[q(la, .02), q(lo, .02)], [q(la, .98), q(lo, .98)]], { padding: [24, 24], maxZoom: 9 }); firstFit = false;
+  }
+}
+function renderFoyers(fo) {
+  var actifs = fo.list.filter(function (f) { return f.actif; }).length, inF = fo.list.reduce(function (s, f) { return s + f.n; }, 0);
+  $("foStats").innerHTML = "<div><b>" + fo.list.length + "</b><span>foyers détectés, dont " + actifs + " actifs</span></div><div><b>" + (fo.geo ? Math.round(inF / fo.geo * 100) : 0) + " %</b><span>des événements géolocalisés sont dans un foyer</span></div><div><b>" + fo.isoles + "</b><span>événements isolés</span></div>";
+  $("foBody").innerHTML = fo.list.map(function (f, i) {
+    return "<tr><td><b>" + (i + 1) + ". " + esc(f.nom) + "</b></td><td>" + esc(f.province) + '</td><td class="n">' + f.n + '</td><td class="n">' + fmt(f.morts) + "</td><td>" + f.debut.slice(0, 7).split("-").reverse().join("/") + " à " + f.fin.slice(0, 7).split("-").reverse().join("/") + "</td><td>" + esc(f.theme) + "</td><td>" + (f.tags.map(function (t) { return '<span class="tag ' + t[1] + '">' + t[0] + "</span>"; }).join("") || '<span class="tag grey">ponctuel</span>') + "</td></tr>";
+  }).join("") || '<tr><td colspan="7">Aucun foyer avec ces paramètres.</td></tr>';
+}
+function renderSeason() {
+  var v = new Array(12).fill(0);
+  SEL.forEach(function (x) { if (kind(x.evenement) === "v") v[+x.date_evenement.slice(5, 7) - 1]++; });
+  var tot = v.reduce(function (a, b) { return a + b; }, 0), order = v.map(function (n, i) { return [n, i]; }).sort(function (a, b) { return b[0] - a[0]; }), hi = order.slice(0, 2).filter(function (o) { return o[0] > 0; }).map(function (o) { return o[1]; });
+  barChart($("season"), MOIS, v, { hi: hi, aria: "Violences par mois" });
+  $("seasonNote").textContent = tot ? "Les deux mois les plus chargés, " + hi.map(function (i) { return MOIS_L[i]; }).join(" et ") + ", concentrent " + Math.round(hi.reduce(function (s, i) { return s + v[i]; }, 0) / tot * 100) + " % des " + tot + " violences de la sélection." : "Aucune violence dans la sélection.";
+}
+function renderEsc() {
+  var groups = new Map();
+  SEL.forEach(function (x) { if (!x.numero_conflit) return; var k = x.province + "|" + x.numero_conflit; if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x); });
+  var lags = [], total = 0, repris = 0;
+  groups.forEach(function (g) {
+    total++;
+    g.sort(function (a, b) { return a.date_evenement < b.date_evenement ? -1 : a.date_evenement > b.date_evenement ? 1 : (a.sequence || 0) - (b.sequence || 0); });
+    var t0 = new Date(g[0].date_evenement), resp = g.filter(function (x) { var k = kind(x.evenement); return k === "r" || k === "o"; })[0];
+    if (resp) {
+      lags.push(Math.round((new Date(resp.date_evenement) - t0) / 864e5));
+      if (g.some(function (x) { return kind(x.evenement) === "v" && x.date_evenement > resp.date_evenement; })) repris++;
+    }
+  });
+  lags.sort(function (a, b) { return a - b; });
+  var med = lags.length ? lags[Math.floor(lags.length / 2)] : null;
+  $("escStats").innerHTML = "<div><b>" + total + "</b><span>conflits suivis</span></div><div><b>" + (total ? Math.round(lags.length / total * 100) : 0) + " %</b><span>ont reçu une réponse</span></div><div><b>" + (med == null ? "–" : med + " j") + "</b><span>délai médian avant réponse</span></div>";
+  var bins = ["même jour", "1 j", "2 à 7 j", "8 à 30 j", "plus de 30 j"], vb = [0, 0, 0, 0, 0];
+  lags.forEach(function (l) { vb[l === 0 ? 0 : l === 1 ? 1 : l <= 7 ? 2 : l <= 30 ? 3 : 4]++; });
+  barChart($("escChart"), bins, vb, { h: 170, aria: "Délai avant réponse" });
+  if (repris) $("escChart").insertAdjacentHTML("beforeend", '<p class="note">' + repris + " conflit" + (repris > 1 ? "s ont" : " a") + " connu de nouvelles violences après la première réponse.</p>");
+}
+function renderProvinces() {
+  var by = new Map();
+  SEL.forEach(function (x) { var p = by.get(x.province) || { n: 0, v: 0, m: 0, b: 0, mv: 0 }; p.n++; if (kind(x.evenement) === "v") { p.v++; p.mv += x.morts || 0; } p.m += x.morts || 0; p.b += x.blesses || 0; by.set(x.province, p); });
+  $("prBody").innerHTML = Array.from(by.entries()).sort(function (a, b) { return b[1].m - a[1].m; }).map(function (e) {
+    var p = e[1]; return "<tr><td>" + esc(e[0]) + '</td><td class="n">' + p.n + '</td><td class="n">' + p.v + " (" + Math.round(p.v / p.n * 100) + ' %)</td><td class="n">' + fmt(p.m) + '</td><td class="n">' + fmt(p.b) + '</td><td class="n">' + (p.v ? (p.mv / p.v).toFixed(1).replace(".", ",") : "–") + "</td></tr>";
+  }).join("");
+}
+function renderDyads() {
+  var m = new Map();
+  SEL.forEach(function (x) {
+    if (x.evenement !== "Affrontement" && x.evenement !== "Violence contre des civils") return;
+    var cap = function (s) { s = (s || "Non identifié").trim(); return s.charAt(0).toUpperCase() + s.slice(1); }, a = cap(x.acteur1), b = cap(x.acteur2), k = [a, b].sort(function (p, q) { return p.localeCompare(q, "fr", { sensitivity: "base" }); }).join("||");
+    var d = m.get(k) || { n: 0, m: 0 }; d.n++; d.m += x.morts || 0; m.set(k, d);
+  });
+  $("dyBody").innerHTML = Array.from(m.entries()).sort(function (a, b) { return b[1].n - a[1].n; }).slice(0, 8).map(function (e) { var p = e[0].split("||"); return "<tr><td>" + esc(p[0]) + "</td><td>" + esc(p[1]) + '</td><td class="n">' + e[1].n + '</td><td class="n">' + fmt(e[1].m) + "</td></tr>"; }).join("") || '<tr><td colspan="4">Aucun affrontement dans la sélection.</td></tr>';
+}
+function journalRows() {
+  var q = $("q").value.trim().toLowerCase();
+  var r = SEL.slice().reverse();
+  if (q) r = r.filter(function (x) { return [x.localite, x.commune, x.departement, x.province, x.acteur1, x.acteur2, x.description, x.evenement, x.sous_evenement, x.source].join(" ").toLowerCase().indexOf(q) >= 0; });
+  return r;
+}
+function renderJournal() {
+  var r = journalRows(), pages = Math.max(1, Math.ceil(r.length / PER)); if (page >= pages) page = pages - 1;
+  $("jBody").innerHTML = r.slice(page * PER, page * PER + PER).map(function (x) {
+    return '<tr><td style="white-space:nowrap">' + fdate(x.date_evenement) + "</td><td><b>" + esc(x.localite || x.commune || x.departement || "") + "</b><br><small>" + esc([x.departement, x.province].filter(Boolean).join(", ")) + "</small></td><td><span class=\"tag " + ({ v: "red", r: "grn", o: "", x: "grey" })[kind(x.evenement)] + '">' + esc(x.evenement) + "</span>" + (x.sous_evenement ? " " + esc(x.sous_evenement) : "") + (x.description ? '<div class="desc">' + esc(x.description) + "</div>" : "") + (x.source ? '<div class="desc">Source : ' + (x.url ? '<a href="' + esc(x.url) + '" target="_blank" rel="noopener">' + esc(x.source) + "</a>" : esc(x.source)) + "</div>" : "") + "</td><td>" + esc([x.acteur1, x.acteur2].filter(Boolean).join(" / ")) + '</td><td class="n">' + (x.morts || "") + '</td><td class="n">' + (x.blesses || "") + "</td></tr>";
+  }).join("") || '<tr><td colspan="6">Aucun événement.</td></tr>';
+  $("page").textContent = "Page " + (page + 1) + " sur " + pages + " (" + fmt(r.length) + " événements)";
+  $("prev").disabled = page === 0; $("next").disabled = page >= pages - 1;
+}
+function exportCsv() {
+  var cols = [["date_evenement", "date"], ["province", "province"], ["departement", "département"], ["commune", "commune"], ["localite", "localité"], ["latitude", "latitude"], ["longitude", "longitude"], ["evenement", "événement"], ["sous_evenement", "sous-événement"], ["thematique", "thématique"], ["sous_thematique", "sous-thématique"], ["acteur1", "acteur 1"], ["acteur2", "acteur 2"], ["morts", "morts"], ["blesses", "blessés"], ["kidnappes", "kidnappés"], ["arrestations", "arrestations"], ["deplaces", "personnes déplacées"], ["numero_conflit", "numéro du conflit"], ["sequence", "séquence"], ["source", "source"], ["url", "URL"], ["description", "description"]];
+  var cell = function (v) { v = v == null ? "" : String(v); return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  var lines = [cols.map(function (c) { return c[1]; }).join(";")].concat(journalRows().map(function (x) { return cols.map(function (c) { var v = x[c[0]]; return cell(typeof v === "number" && c[0].indexOf("itude") > 0 ? String(v).replace(".", ",") : v); }).join(";"); }));
+  var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
+  a.href = URL.createObjectURL(blob); a.download = "synex_incidents_" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+}
+
+$("segT").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; trendMode = b.dataset.v; Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); renderTrend(); };
+$("segM").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; mapMode = b.dataset.v; Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); renderMap(foyers(SEL)); };
+$("pR").onchange = $("pM").onchange = function () { var fo = foyers(SEL); renderFoyers(fo); renderMap(fo); $("kFo").textContent = fmt(fo.list.filter(function (f) { return f.actif; }).length); };
+$("q").oninput = function () { page = 0; renderJournal(); };
+$("prev").onclick = function () { page--; renderJournal(); };
+$("next").onclick = function () { page++; renderJournal(); };
+$("exp").onclick = exportCsv;
+
+load().then(function (rows) {
+  ALL = rows.filter(function (x) { return x.date_evenement; });
+  var last = ALL.length ? ALL[ALL.length - 1].date_evenement : null;
+  $("lede").textContent = "Incidents collectés par le CRASH et par le réseau de relais, publiés après validation par l'administrateur. " + fmt(ALL.length) + " événements" + (last ? ", du " + fdate(ALL[0].date_evenement) + " au " + fdate(last) : "") + ".";
+  $("loading").hidden = true; $("app").hidden = false;
+  initFilters(); update(); setTimeout(function () { map.invalidateSize(); }, 50);
+}).catch(function (e) {
+  console.error(e);
+  $("loading").textContent = "Les données n'ont pas pu être chargées. Réessayez dans quelques instants.";
+});
+})();
+</script>
+</body>
+</html>
