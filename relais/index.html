@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Espace relais | Synex</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237A3B17'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='none' stroke='%23FFF8EF' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<style>
+:root{--tint:#F8F4F1;--border:#ECE6E1;--border-strong:#D9CFC8;--text:#1E1916;--muted:#6A615B;--accent:#7A3B17;--accent-hover:#5E2C10;--soft:rgba(122,59,23,.07);--alert:#B42318;--peace:#2E7D4F;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+*{box-sizing:border-box}html,body{margin:0}body{font-family:var(--font);color:var(--text);background:#fff;font-size:15.5px;-webkit-font-smoothing:antialiased}
+a{color:inherit}h1,h2,h3,p{margin:0}[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.95);border-bottom:1px solid var(--border)}
+.top-in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#FFF8EF;display:grid;place-items:center}.brand-mark svg{width:18px;height:18px}
+.brand b{font-weight:800;font-size:18px;letter-spacing:-.02em}.brand small{font-size:12px;color:var(--muted);font-weight:500}
+.toplink{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}.toplink:hover{color:var(--text)}
+.wrap{max-width:1080px;margin:0 auto;padding:28px 24px 60px}
+.eyebrow{font-size:13.5px;font-weight:600;color:var(--accent);margin-bottom:8px}
+h1{font-weight:800;font-size:clamp(26px,3.2vw,36px);letter-spacing:-.03em;line-height:1.1}
+.lede{color:var(--muted);margin-top:10px;line-height:1.6;max-width:68ch}
+.authbox{max-width:460px;margin:34px auto 0;border:1px solid var(--border);border-radius:14px;padding:28px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--border);margin:24px 0 20px}
+.tabs button{font:inherit;font-size:14px;font-weight:600;border:0;background:none;padding:10px 12px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs button.on{color:var(--accent);border-bottom-color:var(--accent)}
+.badge{display:inline-block;min-width:20px;padding:1px 7px;margin-left:4px;border-radius:99px;background:var(--alert);color:#fff;font-size:11.5px;text-align:center}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px}
+input,select,textarea{width:100%;font:inherit;font-size:15px;padding:10px 12px;border:1px solid var(--border-strong);border-radius:8px;background:#fff;color:var(--text)}
+textarea{min-height:110px;resize:vertical;line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+input[type=checkbox]{width:auto;margin-right:8px;vertical-align:-2px}
+.req::after{content:" *";color:var(--alert)}
+.hint{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:0 16px}.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:0 16px}.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px}
+@media (max-width:720px){.grid,.grid3{grid-template-columns:1fr}.grid4{grid-template-columns:repeat(2,1fr)}}
+fieldset{border:1px solid var(--border);border-radius:12px;padding:6px 18px 18px;margin:0 0 16px}legend{font-weight:700;font-size:14.5px;padding:0 6px}
+.btn{font:inherit;font-size:14.5px;font-weight:600;padding:10px 16px;border-radius:8px;border:1px solid var(--border-strong);background:#fff;cursor:pointer;color:var(--text)}
+.btn:hover{border-color:var(--accent);color:var(--accent)}.btn[disabled]{opacity:.5;cursor:default}
+.btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}.btn.pri:hover{background:var(--accent-hover);color:#fff}
+.btn.ok{background:var(--peace);border-color:var(--peace);color:#fff}.btn.danger{color:var(--alert);border-color:rgba(180,35,24,.35)}
+.btn.sm{font-size:13px;padding:6px 11px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.linkbtn{background:none;border:0;font:inherit;font-size:14px;color:var(--accent);text-decoration:underline;cursor:pointer;padding:0}
+.msg{margin-top:12px;font-size:14px;line-height:1.5;color:var(--muted)}.msg.err{color:var(--alert)}.msg.ok{color:var(--peace)}
+#pick{height:260px;border-radius:10px;border:1px solid var(--border);margin-top:8px}
+.item{border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px}
+.item-h{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:start}
+.item h3{font-size:15.5px;font-weight:700}.meta{font-size:13px;color:var(--muted);margin-top:3px;line-height:1.5}
+.desc{font-size:14px;line-height:1.55;margin-top:8px;color:#3a332f}
+.kv{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px 14px;margin-top:10px;font-size:13px}.kv span{color:var(--muted)}
+.tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 9px;border-radius:99px;white-space:nowrap}
+.t-att{background:rgba(194,122,44,.13);color:#8A5414}.t-val{background:rgba(46,125,79,.1);color:var(--peace)}.t-rej{background:rgba(180,35,24,.09);color:var(--alert)}.t-off{background:var(--tint);color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:8px;border-bottom:1px solid var(--border-strong)}td{padding:9px 8px;border-bottom:1px solid var(--border);vertical-align:top}
+.tbl{overflow-x:auto}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:14px 0}.stats div{background:var(--tint);border-radius:10px;padding:12px}.stats b{display:block;font-size:22px;font-weight:800}.stats span{font-size:12.5px;color:var(--muted)}
+@media (max-width:720px){.stats{grid-template-columns:repeat(2,1fr)}}
+.empty{color:var(--muted);padding:24px 0}
+.who{font-size:13.5px;color:var(--muted)}
+.filterbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+@media (max-width:600px){.who,.brand small{display:none}.top-in{gap:12px;padding:10px 16px}.wrap{padding:22px 16px 50px}.authbox{padding:20px}}.filterbar input{flex:1;min-width:200px}.filterbar select{width:auto}
+</style>
+</head>
+<body>
+<header class="top"><div class="top-in">
+  <a class="brand" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span><b>Synex</b> <small>Espace relais</small></span></a>
+  <a class="toplink" href="../tableau-de-bord/">Tableau de bord</a>
+  <span class="who" id="who" hidden></span>
+  <button class="linkbtn" id="logout" type="button" hidden>Se déconnecter</button>
+</div></header>
+
+<main class="wrap">
+  <p class="eyebrow">Espace relais</p>
+  <h1 id="title">Signaler un incident</h1>
+  <p class="lede" id="lede">Les relais de Synex saisissent ici les incidents observés dans leur zone. Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.</p>
+
+  <!-- Connexion -->
+  <section id="vAuth" class="authbox" hidden>
+    <div class="tabs" style="margin-top:0" id="authTabs"><button type="button" class="on" data-t="login">Connexion</button><button type="button" data-t="signup">Créer un compte relais</button></div>
+    <form id="fLogin">
+      <label for="lEmail">Adresse e-mail</label><input id="lEmail" type="email" autocomplete="email" required>
+      <label for="lPass">Mot de passe</label><input id="lPass" type="password" autocomplete="current-password" required>
+      <div class="row"><button class="btn pri" type="submit">Se connecter</button><button class="linkbtn" type="button" id="toReset">Mot de passe oublié</button></div>
+    </form>
+    <form id="fSignup" hidden>
+      <label for="sNom" class="req">Nom et prénom</label><input id="sNom" autocomplete="name" required>
+      <label for="sOrg">Organisation</label><input id="sOrg" autocomplete="organization">
+      <div class="grid"><div><label for="sProv">Province de suivi</label><select id="sProv"></select></div><div><label for="sTel">Téléphone</label><input id="sTel" type="tel" autocomplete="tel"></div></div>
+      <label for="sEmail" class="req">Adresse e-mail</label><input id="sEmail" type="email" autocomplete="email" required>
+      <label for="sPass" class="req">Mot de passe</label><input id="sPass" type="password" autocomplete="new-password" minlength="8" required>
+      <p class="hint">8 caractères au moins. Le compte est activé par l'administrateur de Synex après vérification.</p>
+      <div class="row"><button class="btn pri" type="submit">Demander un compte</button></div>
+    </form>
+    <form id="fReset" hidden>
+      <label for="rEmail">Adresse e-mail du compte</label><input id="rEmail" type="email" autocomplete="email" required>
+      <div class="row"><button class="btn pri" type="submit">Recevoir un lien de réinitialisation</button><button class="linkbtn" type="button" id="backLogin">Retour</button></div>
+    </form>
+    <form id="fNewPass" hidden>
+      <label for="nPass">Nouveau mot de passe</label><input id="nPass" type="password" autocomplete="new-password" minlength="8" required>
+      <div class="row"><button class="btn pri" type="submit">Enregistrer le mot de passe</button></div>
+    </form>
+    <p class="msg" id="authMsg" aria-live="polite"></p>
+  </section>
+
+  <!-- Compte en attente -->
+  <section id="vWait" class="authbox" hidden>
+    <h2 style="font-size:18px">Compte en attente d'activation</h2>
+    <p class="lede">Votre demande est enregistrée. L'administrateur de Synex active les comptes relais après vérification ; vous pourrez alors saisir des incidents avec ce même identifiant.</p>
+  </section>
+
+  <!-- Application -->
+  <section id="vApp" hidden>
+    <div class="tabs" id="appTabs">
+      <button type="button" data-t="saisie" class="on">Nouvelle saisie</button>
+      <button type="button" data-t="mes">Mes saisies</button>
+      <button type="button" data-t="valider" data-admin hidden>À valider <span class="badge" id="bVal" hidden></span></button>
+      <button type="button" data-t="relais" data-admin hidden>Relais <span class="badge" id="bRel" hidden></span></button>
+      <button type="button" data-t="import" data-admin hidden>Importer un fichier</button>
+      <button type="button" data-t="toutes" data-admin hidden>Toutes les saisies</button>
+    </div>
+
+    <div data-p="saisie">
+      <form id="fInc" novalidate>
+        <p class="msg" id="editNote" hidden></p>
+        <fieldset><legend>Quand et où</legend>
+          <div class="grid"><div><label for="iDate" class="req">Date de l'événement</label><input id="iDate" type="date" required></div><div><label for="iProv" class="req">Province</label><select id="iProv" required></select></div></div>
+          <div class="grid3"><div><label for="iDep">Département</label><input id="iDep" list="dlDep"></div><div><label for="iCom">Commune ou sous-préfecture</label><input id="iCom" list="dlCom"></div><div><label for="iLoc" class="req">Localité (village, quartier)</label><input id="iLoc" list="dlLoc" required></div></div>
+          <div class="grid"><div><label for="iLat">Latitude</label><input id="iLat" type="number" step="any" min="7" max="24" inputmode="decimal"></div><div><label for="iLon">Longitude</label><input id="iLon" type="number" step="any" min="13" max="24.5" inputmode="decimal"></div></div>
+          <div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="geo">Utiliser ma position</button><span class="hint" style="margin:0">ou cliquez sur la carte pour placer le lieu.</span></div>
+          <div id="pick"></div>
+        </fieldset>
+        <fieldset><legend>Ce qui s'est passé</legend>
+          <div class="grid"><div><label for="iEv" class="req">Type d'événement</label><select id="iEv" required></select></div><div><label for="iSev">Sous-type</label><input id="iSev" list="dlSev" placeholder="ex. Affrontement armé, Médiation"></div></div>
+          <div class="grid"><div><label for="iTh">Thématique</label><select id="iTh"></select></div><div><label for="iSth">Sous-thématique</label><input id="iSth" list="dlSth" placeholder="ex. Dévastation de champ"></div></div>
+          <div class="grid"><div><label for="iA1">Acteur 1</label><input id="iA1" list="dlAct" placeholder="ex. Eleveur"></div><div><label for="iA2">Acteur 2</label><input id="iA2" list="dlAct" placeholder="ex. Agriculteur"></div></div>
+          <label for="iDesc" class="req">Description</label><textarea id="iDesc" required placeholder="Le 12 mars 2026, dans le village de …, département de …, province de …, …"></textarea>
+          <p class="hint">Décrivez les faits : qui, quoi, où, quand, et le bilan connu. Évitez les noms des victimes.</p>
+          <label><input type="checkbox" id="iPast">Conflit lié au pastoralisme</label>
+        </fieldset>
+        <fieldset><legend>Bilan</legend>
+          <div class="grid4"><div><label for="iMo">Décès</label><input id="iMo" type="number" min="0" inputmode="numeric"></div><div><label for="iBl">Blessés</label><input id="iBl" type="number" min="0" inputmode="numeric"></div><div><label for="iKi">Personnes enlevées</label><input id="iKi" type="number" min="0" inputmode="numeric"></div><div><label for="iAr">Arrestations</label><input id="iAr" type="number" min="0" inputmode="numeric"></div></div>
+          <div class="grid4"><div><label for="iDe">Personnes déplacées</label><input id="iDe" type="number" min="0" inputmode="numeric"></div><div><label for="iDg">Biens détruits</label><input id="iDg" type="number" min="0" inputmode="numeric"></div><div><label for="iVs">Violences sexuelles</label><input id="iVs" type="number" min="0" inputmode="numeric"></div><div><label for="iNum">N° de conflit suivi</label><input id="iNum" placeholder="si connu"></div></div>
+        </fieldset>
+        <fieldset><legend>Source</legend>
+          <div class="grid"><div><label for="iSrc">Source</label><input id="iSrc" list="dlSrc" placeholder="ex. Observation directe, Tchad Infos"></div><div><label for="iUrl">Lien (facultatif)</label><input id="iUrl" type="url" placeholder="https://"></div></div>
+        </fieldset>
+        <div class="row"><button class="btn pri" type="submit" id="iSubmit">Envoyer pour validation</button><button class="btn" type="button" id="iClear">Vider le formulaire</button></div>
+        <p class="msg" id="incMsg" aria-live="polite"></p>
+        <p class="hint">Le formulaire est gardé sur cet appareil tant qu'il n'est pas envoyé, même sans connexion.</p>
+      </form>
+    </div>
+
+    <div data-p="mes" hidden><div id="mesList"></div></div>
+    <div data-p="valider" hidden><div id="valList"></div></div>
+    <div data-p="relais" hidden><div class="tbl"><table><thead><tr><th>Relais</th><th>Organisation et province</th><th>Inscrit le</th><th>Rôle</th><th>État</th><th></th></tr></thead><tbody id="relBody"></tbody></table></div></div>
+    <div data-p="import" hidden>
+      <p class="lede" style="margin-top:0">Importez un export CSV de la base du CRASH (séparateur point-virgule, même colonnes que le fichier source). Les lignes déjà présentes dans Synex sont reconnues et ignorées, ce qui permet de réimporter chaque nouvelle version du fichier.</p>
+      <label for="impFile">Fichier CSV</label><input id="impFile" type="file" accept=".csv,text/csv">
+      <label><input type="checkbox" id="impPub" checked>Publier directement les lignes importées (sinon, elles rejoignent la file « À valider »)</label>
+      <div id="impRes"></div>
+    </div>
+    <div data-p="toutes" hidden>
+      <div class="filterbar"><input type="search" id="tQ" placeholder="Rechercher"><select id="tSt"><option value="">Tous les statuts</option><option value="en_attente">En attente</option><option value="valide">Validées</option><option value="rejete">Rejetées</option></select></div>
+      <div id="tList"></div>
+    </div>
+  </section>
+</main>
+
+<datalist id="dlDep"></datalist><datalist id="dlCom"></datalist><datalist id="dlLoc"></datalist><datalist id="dlSev"></datalist><datalist id="dlSth"></datalist><datalist id="dlAct"></datalist><datalist id="dlSrc"></datalist>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+(function () {
+"use strict";
+var SUPABASE_URL = "https://rvsqkczcpqhodvyakppq.supabase.co";
+var SUPABASE_KEY = "sb_publishable_RfiP1dV4L1wAX_BV278CQg_jiI1-7aN";
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+var PROVINCES = ["Logone Oriental", "Mandoul", "Moyen Chari", "Barh El Gazel", "Batha", "Borkou", "Chari-Baguirmi", "Ennedi Est", "Ennedi Ouest", "Guéra", "Hadjer-Lamis", "Kanem", "Lac", "Logone Occidental", "Mayo-Kebbi Est", "Mayo-Kebbi Ouest", "N'Djaména", "Ouaddaï", "Salamat", "Sila", "Tandjilé", "Tibesti", "Wadi Fira"];
+var EVENTS = ["Affrontement", "Violence contre des civils", "Incident", "Criminalité", "Emeute", "Menaces", "Manifestation", "Déclaration", "Opération militaire ou policière", "Développement stratégique", "Changement", "Indéterminé"];
+var THEMES = ["Eleveur/agriculteur", "Communautaire", "Violence basée sur le genre", "Gouvernance", "Rébellion", "Banditisme", "Gestion des marchés", "Usage abusif de la force", "Prévention et résolution", "Foncier", "Politique", "Insécurité", "Indéterminé"];
+var FIELDS = { date_evenement: "iDate", province: "iProv", departement: "iDep", commune: "iCom", localite: "iLoc", latitude: "iLat", longitude: "iLon", evenement: "iEv", sous_evenement: "iSev", thematique: "iTh", sous_thematique: "iSth", acteur1: "iA1", acteur2: "iA2", description: "iDesc", morts: "iMo", blesses: "iBl", kidnappes: "iKi", arrestations: "iAr", deplaces: "iDe", degats: "iDg", violence_sexuelle: "iVs", numero_conflit: "iNum", source: "iSrc", url: "iUrl" };
+var NUMS = ["latitude", "longitude", "morts", "blesses", "kidnappes", "arrestations", "deplaces", "degats", "violence_sexuelle"];
+var DRAFT = "synex_brouillon_v1";
+var ME = null, PROFILE = null, editId = null, pickMap = null, pickMarker = null, PROFILS = {};
+var $ = function (id) { return document.getElementById(id); };
+var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+var fdate = function (iso) { if (!iso) return ""; var d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); };
+var say = function (id, t, cls) { var m = $(id); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); };
+var STAT = { en_attente: ["En attente", "t-att"], valide: ["Validée", "t-val"], rejete: ["Rejetée", "t-rej"] };
+function fill(id, list, first) { $(id).innerHTML = (first ? '<option value="">' + first + "</option>" : "") + list.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); }
+fill("sProv", PROVINCES, "Choisir"); fill("iProv", PROVINCES, "Choisir"); fill("iEv", EVENTS, "Choisir"); fill("iTh", THEMES, "Choisir");
+$("iDate").max = new Date().toISOString().slice(0, 10);
+
+/* ---------- Authentification ---------- */
+function showAuth(which) {
+  ["fLogin", "fSignup", "fReset", "fNewPass"].forEach(function (f) { $(f).hidden = f !== which; });
+  $("authTabs").hidden = which === "fReset" || which === "fNewPass";
+  Array.prototype.forEach.call($("authTabs").children, function (b) { b.classList.toggle("on", (b.dataset.t === "login" && which === "fLogin") || (b.dataset.t === "signup" && which === "fSignup")); });
+  say("authMsg", "");
+}
+$("authTabs").onclick = function (e) { var b = e.target.closest("button"); if (b) showAuth(b.dataset.t === "login" ? "fLogin" : "fSignup"); };
+$("toReset").onclick = function () { showAuth("fReset"); };
+$("backLogin").onclick = function () { showAuth("fLogin"); };
+var here = location.origin + location.pathname;
+$("fLogin").onsubmit = async function (e) {
+  e.preventDefault(); say("authMsg", "Connexion…");
+  var r = await sb.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lPass").value });
+  if (r.error) say("authMsg", r.error.message === "Invalid login credentials" ? "Adresse ou mot de passe incorrect." : /confirm/i.test(r.error.message) ? "Confirmez d'abord votre adresse avec le lien reçu par e-mail." : r.error.message, "err");
+};
+$("fSignup").onsubmit = async function (e) {
+  e.preventDefault(); say("authMsg", "Envoi de la demande…");
+  var r = await sb.auth.signUp({ email: $("sEmail").value.trim(), password: $("sPass").value, options: { emailRedirectTo: here, data: { nom: $("sNom").value.trim(), organisation: $("sOrg").value.trim(), province: $("sProv").value, telephone: $("sTel").value.trim() } } });
+  if (r.error) { say("authMsg", /already/i.test(r.error.message) ? "Un compte existe déjà avec cette adresse." : r.error.message, "err"); return; }
+  if (!r.data.session) say("authMsg", "Demande enregistrée. Ouvrez le lien de confirmation reçu par e-mail, puis attendez l'activation par l'administrateur.", "ok");
+};
+$("fReset").onsubmit = async function (e) {
+  e.preventDefault();
+  var r = await sb.auth.resetPasswordForEmail($("rEmail").value.trim(), { redirectTo: here });
+  say("authMsg", r.error ? r.error.message : "Si un compte existe pour cette adresse, un lien de réinitialisation vient d'être envoyé.", r.error ? "err" : "ok");
+};
+$("fNewPass").onsubmit = async function (e) {
+  e.preventDefault();
+  var r = await sb.auth.updateUser({ password: $("nPass").value });
+  say("authMsg", r.error ? r.error.message : "Mot de passe enregistré.", r.error ? "err" : "ok");
+  if (!r.error) setTimeout(function () { location.replace(here); }, 900);
+};
+$("logout").onclick = async function () { await sb.auth.signOut(); location.replace(here); };
+
+var recovering = false;
+sb.auth.onAuthStateChange(function (ev, session) {
+  if (ev === "PASSWORD_RECOVERY") { recovering = true; show("vAuth"); showAuth("fNewPass"); return; }
+  if (recovering) return;
+  if (ev === "INITIAL_SESSION" || ev === "SIGNED_IN" || ev === "SIGNED_OUT") setTimeout(function () { boot(session); }, 0);
+});
+
+function show(v) { ["vAuth", "vWait", "vApp"].forEach(function (x) { $(x).hidden = x !== v; }); }
+var booted = null;
+async function boot(session) {
+  var uid = session && session.user ? session.user.id : null;
+  if (booted === uid && uid) return; booted = uid;
+  if (!session) { ME = null; $("who").hidden = $("logout").hidden = true; show("vAuth"); showAuth("fLogin"); return; }
+  ME = session.user; $("who").hidden = $("logout").hidden = false; $("who").textContent = ME.email;
+  var p = await sb.from("profils").select("*").eq("id", ME.id).maybeSingle();
+  PROFILE = p.data;
+  if (!PROFILE || !PROFILE.actif) { show("vWait"); $("title").textContent = "Compte en attente"; return; }
+  var admin = PROFILE.role === "admin";
+  $("title").textContent = admin ? "Saisie et validation" : "Signaler un incident";
+  $("lede").textContent = admin ? "Vous administrez Synex : vous validez les saisies des relais, activez leurs comptes et importez les fichiers du CRASH." : "Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-admin]"), function (b) { b.hidden = !admin; });
+  show("vApp"); restoreDraft(); initPick(); loadLists(); if (admin) refreshCounts();
+}
+
+/* ---------- Onglets ---------- */
+$("appTabs").onclick = function (e) { var b = e.target.closest("button"); if (b) tab(b.dataset.t); };
+function tab(t) {
+  Array.prototype.forEach.call($("appTabs").children, function (b) { b.classList.toggle("on", b.dataset.t === t); });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-p]"), function (d) { d.hidden = d.dataset.p !== t; });
+  if (t === "saisie" && pickMap) setTimeout(function () { pickMap.invalidateSize(); }, 30);
+  if (t === "mes") loadMine(); if (t === "valider") loadQueue(); if (t === "relais") loadRelais(); if (t === "toutes") loadAll();
+}
+
+/* ---------- Formulaire ---------- */
+function formData() {
+  var o = {};
+  Object.keys(FIELDS).forEach(function (k) {
+    var v = $(FIELDS[k]).value.trim();
+    if (NUMS.indexOf(k) >= 0) o[k] = v === "" ? null : Number(v.replace(",", "."));
+    else o[k] = v === "" ? null : v;
+  });
+  if (o.morts != null) o.morts = Math.round(o.morts);
+  o.pastoral = $("iPast").checked ? true : null;
+  return o;
+}
+function setForm(o) {
+  Object.keys(FIELDS).forEach(function (k) { $(FIELDS[k]).value = o && o[k] != null ? o[k] : ""; });
+  $("iPast").checked = !!(o && o.pastoral);
+  movePin();
+}
+function checkForm(o) {
+  if (!o.date_evenement) return "Indiquez la date.";
+  if (o.date_evenement > new Date().toISOString().slice(0, 10)) return "La date ne peut pas être dans le futur.";
+  if (!o.province) return "Choisissez la province.";
+  if (!o.localite) return "Indiquez la localité.";
+  if (!o.evenement) return "Choisissez le type d'événement.";
+  if (!o.description || o.description.length < 30) return "La description doit compter au moins 30 caractères.";
+  if ((o.latitude == null) !== (o.longitude == null)) return "Renseignez la latitude et la longitude, ou aucune des deux.";
+  if (o.latitude != null && (o.latitude < 7 || o.latitude > 24 || o.longitude < 13 || o.longitude > 24.5)) return "Les coordonnées sont hors du Tchad.";
+  for (var i = 2; i < NUMS.length; i++) { var v = o[NUMS[i]]; if (v != null && (isNaN(v) || v < 0 || v !== Math.round(v))) return "Les bilans sont des nombres entiers positifs."; }
+  if (o.url && !/^https?:\/\//i.test(o.url)) return "Le lien doit commencer par http:// ou https://.";
+  return null;
+}
+function saveDraft() { if (editId) return; try { localStorage.setItem(DRAFT, JSON.stringify(formData())); } catch (e) {} }
+function restoreDraft() { try { var d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (d) setForm(d); } catch (e) {} }
+$("fInc").addEventListener("input", saveDraft);
+$("iClear").onclick = function () { editId = null; $("editNote").hidden = true; $("iSubmit").textContent = "Envoyer pour validation"; setForm(null); try { localStorage.removeItem(DRAFT); } catch (e) {} say("incMsg", ""); };
+$("fInc").onsubmit = async function (e) {
+  e.preventDefault();
+  var o = formData(), err = checkForm(o);
+  if (err) { say("incMsg", err, "err"); return; }
+  $("iSubmit").disabled = true; say("incMsg", "Envoi…");
+  var r = editId ? await sb.from("incidents").update(o).eq("id", editId).select("id").single() : await sb.from("incidents").insert(o).select("id").single();
+  $("iSubmit").disabled = false;
+  if (r.error) { say("incMsg", "Envoi impossible : " + r.error.message + ". Le formulaire reste enregistré sur cet appareil.", "err"); return; }
+  var wasEdit = editId; $("iClear").onclick();
+  say("incMsg", wasEdit ? "Modification enregistrée." : "Saisie envoyée. Elle apparaîtra dans le tableau de bord après validation.", "ok");
+  if (PROFILE.role === "admin") refreshCounts();
+};
+function editIncident(x, note) {
+  editId = x.id; setForm(x); tab("saisie");
+  $("editNote").hidden = false; $("editNote").textContent = note || "Modification de la saisie du " + fdate(x.date_evenement) + " (" + (x.localite || "") + ").";
+  $("iSubmit").textContent = "Enregistrer la modification"; window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+/* ---------- Carte de localisation ---------- */
+function initPick() {
+  if (pickMap || !window.L) return;
+  pickMap = L.map("pick").setView([8.9, 17.2], 7);
+  L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 17, attribution: "&copy; OpenStreetMap &copy; CARTO" }).addTo(pickMap);
+  pickMap.on("click", function (e) { $("iLat").value = e.latlng.lat.toFixed(5); $("iLon").value = e.latlng.lng.toFixed(5); movePin(); saveDraft(); });
+  movePin();
+}
+function movePin() {
+  if (!pickMap) return;
+  var la = parseFloat($("iLat").value), lo = parseFloat($("iLon").value);
+  if (isNaN(la) || isNaN(lo)) { if (pickMarker) { pickMap.removeLayer(pickMarker); pickMarker = null; } return; }
+  if (!pickMarker) pickMarker = L.marker([la, lo]).addTo(pickMap); else pickMarker.setLatLng([la, lo]);
+  pickMap.setView([la, lo], Math.max(pickMap.getZoom(), 10));
+}
+$("iLat").onchange = $("iLon").onchange = movePin;
+$("geo").onclick = function () {
+  if (!navigator.geolocation) { say("incMsg", "La géolocalisation n'est pas disponible sur cet appareil.", "err"); return; }
+  navigator.geolocation.getCurrentPosition(function (p) { $("iLat").value = p.coords.latitude.toFixed(5); $("iLon").value = p.coords.longitude.toFixed(5); movePin(); saveDraft(); }, function () { say("incMsg", "Position refusée ou indisponible.", "err"); }, { enableHighAccuracy: true, timeout: 15000 });
+};
+
+/* ---------- Listes de suggestions ---------- */
+async function loadLists() {
+  var r = await sb.from("incidents").select("departement,commune,localite,sous_evenement,sous_thematique,acteur1,acteur2,source").limit(5000);
+  if (r.error || !r.data) return;
+  var sets = { dlDep: ["departement"], dlCom: ["commune"], dlLoc: ["localite"], dlSev: ["sous_evenement"], dlSth: ["sous_thematique"], dlAct: ["acteur1", "acteur2"], dlSrc: ["source"] };
+  Object.keys(sets).forEach(function (id) {
+    var s = new Set(); r.data.forEach(function (x) { sets[id].forEach(function (k) { if (x[k]) s.add(x[k]); }); });
+    $(id).innerHTML = Array.from(s).sort(function (a, b) { return a.localeCompare(b, "fr"); }).map(function (v) { return '<option value="' + esc(v) + '">'; }).join("");
+  });
+}
+
+/* ---------- Fiches ---------- */
+function card(x, actions) {
+  var st = STAT[x.statut] || ["", ""], by = PROFILS[x.soumis_par];
+  var bil = [["Décès", x.morts], ["Blessés", x.blesses], ["Enlevés", x.kidnappes], ["Arrestations", x.arrestations], ["Déplacés", x.deplaces], ["Biens détruits", x.degats], ["Violences sexuelles", x.violence_sexuelle]].filter(function (b) { return b[1]; });
+  return '<article class="item" data-id="' + x.id + '"><div class="item-h"><div><h3>' + esc(x.evenement) + (x.sous_evenement ? " · " + esc(x.sous_evenement) : "") + '</h3><p class="meta">' + fdate(x.date_evenement) + " · " + esc([x.localite, x.commune, x.departement, x.province].filter(Boolean).join(", ")) + (x.latitude != null ? " · " + x.latitude.toFixed(4) + ", " + x.longitude.toFixed(4) : " · sans coordonnées") + '</p></div><span class="tag ' + st[1] + '">' + st[0] + "</span></div>" +
+    (x.description ? '<p class="desc">' + esc(x.description) + "</p>" : "") +
+    '<div class="kv">' + [["Thématique", [x.thematique, x.sous_thematique].filter(Boolean).join(" · ")], ["Acteurs", [x.acteur1, x.acteur2].filter(Boolean).join(" / ")], ["Source", x.source], ["Saisie", (x.origine === "import" ? "Import CRASH" : by ? (by.nom || by.email) : "Relais") + ", " + fdate(x.soumis_le)]].filter(function (k) { return k[1]; }).map(function (k) { return "<div><span>" + k[0] + "</span><br>" + esc(k[1]) + "</div>"; }).join("") + bil.map(function (b) { return "<div><span>" + b[0] + "</span><br>" + b[1] + "</div>"; }).join("") + "</div>" +
+    (x.url ? '<p class="meta"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">Ouvrir la source</a></p>' : "") +
+    (x.statut === "rejete" && x.motif_rejet ? '<p class="msg err">Motif du rejet : ' + esc(x.motif_rejet) + "</p>" : "") +
+    (actions ? '<div class="row">' + actions + "</div>" : "") + "</article>";
+}
+async function loadMine() {
+  $("mesList").innerHTML = '<p class="empty">Chargement…</p>';
+  var r = await sb.from("incidents").select("*").eq("soumis_par", ME.id).order("soumis_le", { ascending: false }).limit(500);
+  if (r.error) { $("mesList").innerHTML = '<p class="msg err">' + esc(r.error.message) + "</p>"; return; }
+  var rows = r.data;
+  $("mesList").innerHTML = rows.length ? rows.map(function (x) { return card(x, x.statut === "en_attente" ? '<button class="btn sm" data-a="edit">Modifier</button><button class="btn sm danger" data-a="del">Retirer</button>' : ""); }).join("") : '<p class="empty">Aucune saisie pour le moment.</p>';
+  bindCards($("mesList"), rows);
+}
+async function loadProfils() {
+  var r = await sb.from("profils").select("*").order("cree_le", { ascending: false });
+  PROFILS = {}; (r.data || []).forEach(function (p) { PROFILS[p.id] = p; });
+  return r.data || [];
+}
+async function loadQueue() {
+  $("valList").innerHTML = '<p class="empty">Chargement…</p>';
+  await loadProfils();
+  var r = await sb.from("incidents").select("*").eq("statut", "en_attente").order("soumis_le", { ascending: true }).limit(500);
+  var rows = r.data || [];
+  $("valList").innerHTML = rows.length ? rows.map(function (x) { return card(x, '<button class="btn sm ok" data-a="ok">Valider</button><button class="btn sm" data-a="edit">Corriger</button><button class="btn sm danger" data-a="rej">Rejeter</button>'); }).join("") : '<p class="empty">Aucune saisie en attente.</p>';
+  bindCards($("valList"), rows);
+}
+function bindCards(root, rows) {
+  root.onclick = async function (e) {
+    var b = e.target.closest("button[data-a]"); if (!b) return;
+    var el = b.closest(".item"), id = +el.dataset.id, x = rows.filter(function (r) { return r.id === id; })[0], a = b.dataset.a, r;
+    if (a === "edit") { editIncident(x); return; }
+    if (a === "del") { if (!confirm("Retirer cette saisie ?")) return; r = await sb.from("incidents").delete().eq("id", id); }
+    if (a === "ok") r = await sb.from("incidents").update({ statut: "valide", motif_rejet: null }).eq("id", id);
+    if (a === "pend") r = await sb.from("incidents").update({ statut: "en_attente" }).eq("id", id);
+    if (a === "rej") {
+      if (!el.querySelector(".motif")) { b.insertAdjacentHTML("afterend", '<input class="motif" placeholder="Motif du rejet, visible par le relais" style="flex:1;min-width:220px"><button class="btn sm danger" data-a="rej2">Confirmer le rejet</button>'); el.querySelector(".motif").focus(); }
+      return;
+    }
+    if (a === "rej2") { var m = el.querySelector(".motif").value.trim(); if (!m) { el.querySelector(".motif").focus(); return; } r = await sb.from("incidents").update({ statut: "rejete", motif_rejet: m }).eq("id", id); }
+    if (a === "rm") { if (!confirm("Supprimer définitivement cet événement ?")) return; r = await sb.from("incidents").delete().eq("id", id); }
+    if (r && r.error) { alertMsg(el, r.error.message); return; }
+    el.style.opacity = ".4"; el.querySelectorAll("button").forEach(function (x) { x.disabled = true; });
+    if (PROFILE.role === "admin") refreshCounts();
+  };
+}
+function alertMsg(el, t) { var p = el.querySelector(".msg.err.act"); if (!p) { el.insertAdjacentHTML("beforeend", '<p class="msg err act"></p>'); p = el.querySelector(".msg.err.act"); } p.textContent = t; }
+async function refreshCounts() {
+  var a = await sb.from("incidents").select("id", { count: "exact", head: true }).eq("statut", "en_attente");
+  var b = await sb.from("profils").select("id", { count: "exact", head: true }).eq("actif", false);
+  $("bVal").hidden = !a.count; $("bVal").textContent = a.count || "";
+  $("bRel").hidden = !b.count; $("bRel").textContent = b.count || "";
+}
+async function loadRelais() {
+  var list = await loadProfils();
+  $("relBody").innerHTML = list.map(function (p) {
+    var self = p.id === ME.id;
+    return "<tr><td><b>" + esc(p.nom || "Sans nom") + "</b><br><small>" + esc(p.email) + (p.telephone ? " · " + esc(p.telephone) : "") + "</small></td><td>" + esc([p.organisation, p.province].filter(Boolean).join(" · ")) + "</td><td>" + fdate(p.cree_le) + "</td><td>" + (p.role === "admin" ? "Administrateur" : "Relais") + '</td><td><span class="tag ' + (p.actif ? "t-val" : "t-att") + '">' + (p.actif ? "Actif" : "En attente") + "</span></td><td style=\"white-space:nowrap\">" +
+      (self ? "" : '<button class="btn sm ' + (p.actif ? "" : "ok") + '" data-p="' + p.id + '" data-a="act">' + (p.actif ? "Désactiver" : "Activer") + '</button> <button class="btn sm" data-p="' + p.id + '" data-a="role">' + (p.role === "admin" ? "Retirer l'administration" : "Nommer administrateur") + "</button>") + "</td></tr>";
+  }).join("") || '<tr><td colspan="6">Aucun compte.</td></tr>';
+}
+$("relBody").onclick = async function (e) {
+  var b = e.target.closest("button[data-a]"); if (!b) return;
+  var p = PROFILS[b.dataset.p], ch = b.dataset.a === "act" ? { actif: !p.actif } : { role: p.role === "admin" ? "relais" : "admin" };
+  if (b.dataset.a === "role" && ch.role === "admin" && !confirm("Donner à " + (p.nom || p.email) + " les droits d'administrateur (validation, comptes, import) ?")) return;
+  b.disabled = true;
+  var r = await sb.from("profils").update(ch).eq("id", p.id);
+  if (r.error) { alert(r.error.message); b.disabled = false; return; }
+  loadRelais(); refreshCounts();
+};
+async function loadAll() {
+  $("tList").innerHTML = '<p class="empty">Chargement…</p>';
+  await loadProfils();
+  var q = sb.from("incidents").select("*").order("date_evenement", { ascending: false }).limit(300);
+  if ($("tSt").value) q = q.eq("statut", $("tSt").value);
+  var s = $("tQ").value.trim().replace(/[%,()]/g, " ");
+  if (s) q = q.or("localite.ilike.%" + s + "%,description.ilike.%" + s + "%,acteur1.ilike.%" + s + "%,acteur2.ilike.%" + s + "%,departement.ilike.%" + s + "%");
+  var r = await q; var rows = r.data || [];
+  $("tList").innerHTML = (rows.length === 300 ? '<p class="hint">Les 300 événements les plus récents de la sélection sont affichés ; affinez la recherche.</p>' : "") + (rows.length ? rows.map(function (x) {
+    return card(x, '<button class="btn sm" data-a="edit">Corriger</button>' + (x.statut !== "valide" ? '<button class="btn sm ok" data-a="ok">Valider</button>' : '<button class="btn sm" data-a="pend">Remettre en attente</button>') + (x.statut !== "rejete" ? '<button class="btn sm danger" data-a="rej">Rejeter</button>' : "") + '<button class="btn sm danger" data-a="rm">Supprimer</button>');
+  }).join("") : '<p class="empty">Aucun événement.</p>');
+  bindCards($("tList"), rows);
+}
+var tq; $("tQ").oninput = function () { clearTimeout(tq); tq = setTimeout(loadAll, 350); }; $("tSt").onchange = loadAll;
+
+/* ---------- Import du fichier du CRASH ---------- */
+var MACROMAN = "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü", FIX = { 0x83: "É", 0x86: "", 0x88: "à", 0x8E: "é", 0x8F: "è", 0x90: "ê", 0x92: "'", 0x93: "“", 0x94: "”", 0x9C: "œ" };
+function decode(buf) {
+  var u = new Uint8Array(buf);
+  try { return new TextDecoder("utf-8", { fatal: true }).decode(u); } catch (e) {}
+  var out = [];
+  for (var i = 0; i < u.length; i++) { var b = u[i]; out.push(b < 0x80 ? String.fromCharCode(b) : b <= 0x9F ? (b in FIX ? FIX[b] : MACROMAN[b - 0x80]) : String.fromCharCode(b)); }
+  return out.join("");
+}
+function parseCsv(text) {
+  var first = text.split(/\r?\n/, 1)[0], sep = (first.match(/;/g) || []).length >= (first.match(/,/g) || []).length ? ";" : ",";
+  var rows = [], row = [], cell = "", q = false;
+  for (var i = 0; i < text.length; i++) {
+    var c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; continue; }
+    if (c === '"') q = true; else if (c === sep) { row.push(cell); cell = ""; } else if (c === "\n" || c === "\r") { if (c === "\r" && text[i + 1] === "\n") i++; row.push(cell); rows.push(row); row = []; cell = ""; } else cell += c;
+  }
+  if (cell || row.length) { row.push(cell); rows.push(row); }
+  return rows;
+}
+var key = function (s) { return String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]/g, ""); };
+var MOISN = { janv: 1, jan: 1, fevr: 2, fev: 2, feb: 2, mars: 3, mar: 3, avr: 4, apr: 4, mai: 5, may: 5, juin: 6, jun: 6, juil: 7, jul: 7, aout: 8, aug: 8, sept: 9, sep: 9, oct: 10, nov: 11, dec: 12 };
+function pdate(s) {
+  s = String(s || "").trim().toLowerCase().replace(/\./g, "");
+  var m = s.match(/^(\d{1,2})[-\/ ]([a-zéèûô]+)[-\/ ](\d{2,4})$/), y;
+  if (m) { var mo = MOISN[key(m[2])]; if (!mo) return null; y = +m[3]; if (y < 100) y += 2000; return y + "-" + String(mo).padStart(2, "0") + "-" + String(+m[1]).padStart(2, "0"); }
+  m = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{2,4})$/); if (m) { y = +m[3]; if (y < 100) y += 2000; return y + "-" + String(+m[2]).padStart(2, "0") + "-" + String(+m[1]).padStart(2, "0"); }
+  m = s.match(/^(\d{4})-(\d{2})-(\d{2})/); if (m) return m[0];
+  return null;
+}
+var NORM = { evenement: { "Changemement": "Changement", "Indtermin": "Indéterminé" }, thematique: { "communautaire": "Communautaire", "Prévention/résolution": "Prévention et résolution" }, source: { "Alwihada Info": "Alwihda Info", "Tchad Info": "Tchad Infos", "Tchadinfos": "Tchad Infos", "tchadinfos": "Tchad Infos", "ndjamenahebdo": "N'Djamena Hebdo" } };
+function txt(v) { v = String(v == null ? "" : v).replace(/\u00a0/g, " ").replace(/\s+/g, " ").trim().replace(/([a-zàâçéèêîôûù])È|È(?=[a-zàâçéèêîôûù])/g, function (m, p) { return (p || "") + "é"; }); return v || null; }
+function nrm(col, v) { v = txt(v); return v && NORM[col] && NORM[col][v] ? NORM[col][v] : v; }
+function int(v) { v = String(v == null ? "" : v).replace(/\u00a0/g, "").replace(",", ".").trim(); if (!v) return null; var n = Number(v); return isFinite(n) ? Math.round(n) : null; }
+function flt(v) { v = String(v == null ? "" : v).replace(",", ".").trim(); if (!v) return null; var n = Number(v); return isFinite(n) ? n : null; }
+function cap(v) { v = txt(v); return v ? v.charAt(0).toUpperCase() + v.slice(1) : null; }
+function convert(text) {
+  var rows = parseCsv(text), head = rows[0].map(key), H = {}; head.forEach(function (h, i) { if (h && !(h in H)) H[h] = i; });
+  var need = ["date", "evenement", "province", "notesdecrivantevenement"];
+  var miss = need.filter(function (n) { return !(n in H); }); if (miss.length) throw new Error("Colonnes absentes : " + miss.join(", "));
+  var t0 = H.pastoral, t1 = H.sequence != null ? H.sequence : head.length - 1, out = [], bad = [], shifted = 0;
+  for (var r = 1; r < rows.length; r++) {
+    var c = rows[r].slice(); while (c.length < head.length) c.push("");
+    var d0 = txt(c[H.date]); if (!d0) continue;
+    if (/^(evenement|total)/.test(key(d0))) break;
+    if (t0 != null && String(c[t0] || "").trim().length > 5) { for (var j = t1; j > t0; j--) c[j] = c[j - 1]; c[t0] = ""; shifted++; }
+    var g = function (k) { return H[k] == null ? "" : c[H[k]]; };
+    var d = pdate(d0); if (!d) { bad.push("ligne " + (r + 1) + " : " + d0); continue; }
+    var prov = txt(g("province")); if (!prov) { bad.push("ligne " + (r + 1) + " : province absente"); continue; }
+    var la = flt(g("latitude")), lo = flt(g("longitude")); if (la == null || lo == null || la < 7 || la > 24 || lo < 13 || lo > 24.5) { la = null; lo = null; }
+    var url = [g("url1"), g("url2"), g("url3")].map(function (u) { return String(u || "").trim().replace(/,$/, ""); }).filter(function (u) { return /^http/.test(u); })[0] || null;
+    out.push({ date_evenement: d, evenement: nrm("evenement", g("evenement")) || "Indéterminé", sous_evenement: txt(g("sousevenement")), thematique: nrm("thematique", g("thematique")), sous_thematique: txt(g("sousthematique")),
+      acteur1: cap(g("acteur1")), acteur2: cap(g("acteur2")), inter1: int(g("inter1")), inter2: int(g("inter2")), interaction: int(g("interaction")), province: prov, departement: txt(g("departement")), commune: txt(g("commune")), localite: txt(g("localite")),
+      latitude: la, longitude: lo, geoprecision: int(g("geoprecision")), source: nrm("source", g("source")), type_source: int(g("typedesource")), url: url, pastoral: String(g("pastoral")).trim() === "1" ? true : null, description: txt(g("notesdecrivantevenement")),
+      morts: int(g("morts")), blesses: int(g("blesses")), kidnappes: int(g("kidnappes")), arrestations: int(g("arrestation")), degats: int(g("degatsmateriels")), violence_sexuelle: int(g("violencesexuelle")), deplaces: int(g("personnesdeplacees")), numero_conflit: txt(g("numeroduconflit")), sequence: int(g("sequence")) });
+  }
+  return { rows: out, bad: bad, shifted: shifted };
+}
+var sig = function (x) { return [x.date_evenement, key(x.province), key(x.localite), key(x.evenement), key(x.description).slice(0, 80)].join("|"); };
+/* Doublon : même date, lieu, type et début de description, sous-type et bilan compatibles. */
+function same(a, b) {
+  if (a.sous_evenement && b.sous_evenement && key(a.sous_evenement) !== key(b.sous_evenement)) return false;
+  if (a.acteur2 && b.acteur2 && key(a.acteur2) !== key(b.acteur2)) return false;
+  return ["morts", "blesses", "arrestations", "kidnappes", "deplaces"].every(function (f) { return (a[f] || 0) === (b[f] || 0); });
+}
+function findTwin(index, x) { var l = index.get(sig(x)); return l ? l.filter(function (y) { return same(x, y); })[0] : null; }
+function addTo(index, x) { var s = sig(x); if (!index.has(s)) index.set(s, []); index.get(s).push(x); }
+window.synexConvert = convert; window.synexDecode = decode;
+$("impFile").onchange = async function () {
+  var f = this.files[0]; if (!f) return;
+  $("impRes").innerHTML = '<p class="empty">Lecture du fichier…</p>';
+  try {
+    var res = convert(decode(await f.arrayBuffer()));
+    this.value = "";
+    var have = new Map(), from = 0;
+    while (true) { var r = await sb.from("incidents").select("date_evenement,province,localite,evenement,description,sous_evenement,acteur2,morts,blesses,arrestations,kidnappes,deplaces").range(from, from + 999); if (r.error) throw r.error; r.data.forEach(function (x) { addTo(have, x); }); if (r.data.length < 1000) break; from += 1000; }
+    var inFile = new Map(), fresh = [], dupFile = 0, dupBase = 0;
+    res.rows.forEach(function (x) {
+      if (findTwin(have, x)) { dupBase++; return; }
+      var t = findTwin(inFile, x);
+      if (t) { dupFile++; Object.keys(x).forEach(function (k) { if (t[k] == null && x[k] != null) t[k] = x[k]; }); return; }
+      addTo(inFile, x); fresh.push(x);
+    });
+    $("impRes").innerHTML = '<div class="stats"><div><b>' + res.rows.length + "</b><span>événements lus</span></div><div><b>" + dupBase + "</b><span>déjà dans Synex</span></div><div><b>" + dupFile + "</b><span>doublons dans le fichier, fusionnés</span></div><div><b>" + fresh.length + "</b><span>nouveaux</span></div></div>" + (res.shifted ? '<p class="hint">' + res.shifted + " lignes dont les colonnes étaient décalées ont été remises en place.</p>" : "") +
+      (res.bad.length ? '<p class="msg err">Lignes écartées : ' + esc(res.bad.slice(0, 8).join(" ; ")) + (res.bad.length > 8 ? "…" : "") + "</p>" : "") +
+      (fresh.length ? '<div class="row"><button class="btn pri" id="impGo">Importer ' + fresh.length + " événement" + (fresh.length > 1 ? "s" : "") + '</button></div><p class="msg" id="impMsg"></p>' + fresh.slice(0, 3).map(function (x) { return card(Object.assign({ statut: $("impPub").checked ? "valide" : "en_attente", origine: "import" }, x)); }).join("") : '<p class="msg ok">Rien à importer : toutes les lignes sont déjà dans Synex.</p>');
+    if (fresh.length) $("impGo").onclick = async function () {
+      this.disabled = true; var st = $("impPub").checked ? "valide" : "en_attente", done = 0;
+      for (var i = 0; i < fresh.length; i += 200) {
+        var batch = fresh.slice(i, i + 200).map(function (x) { return Object.assign({}, x, { statut: st, origine: "import" }); });
+        var r2 = await sb.from("incidents").insert(batch);
+        if (r2.error) { say("impMsg", "Arrêt après " + done + " lignes : " + r2.error.message, "err"); return; }
+        done += batch.length; say("impMsg", done + " sur " + fresh.length + " importés…");
+      }
+      say("impMsg", done + " événements importés" + (st === "valide" ? " et publiés." : ", à valider dans l'onglet « À valider »."), "ok"); refreshCounts();
+    };
+  } catch (e) { $("impRes").innerHTML = '<p class="msg err">Fichier illisible : ' + esc(e.message || e) + "</p>"; }
+};
+})();
+</script>
+</body>
+</html>
