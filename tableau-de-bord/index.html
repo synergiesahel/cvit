@@ -5,12 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tableau de bord des conflits | Chad Conflict and Violence Tracker</title>
 <meta name="description" content="Tableau de bord du Chad Conflict and Violence Tracker : incidents de conflit du Tchad méridional collectés par le CRASH, foyers, saisonnalité, escalade, journal et export.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237A3B17'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='none' stroke='%23FFF8EF' stroke-width='2.2'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%230E2A47'/%3E%3Cg transform='translate%288 8%29'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='8' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='24' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='40' cy='24' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='24' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='8' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='24' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='40' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='56' cy='40' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='56' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='56' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='56' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='56' r='6' fill='%23FF6B4A'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
-:root{--bg:#fff;--tint:#F8F4F1;--border:#ECE6E1;--border-strong:#D9CFC8;--text:#1E1916;--muted:#6A615B;--accent:#7A3B17;--accent-hover:#5E2C10;--soft:rgba(122,59,23,.07);--alert:#B42318;--peace:#2E7D4F;--ocre:#C27A2C;--r:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--max:1180px}
+:root{--bg:#fff;--tint:#EEF1F5;--border:#E3E7EC;--border-strong:#CBD2DA;--text:#14202E;--muted:#4F5B69;--accent:#0E2A47;--accent-hover:#0A1E33;--soft:rgba(14,42,71,.07);--alert:#C8321F;--peace:#2E7D4F;--ocre:#C27A2C;--r:12px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--max:1180px}
 *{box-sizing:border-box}html,body{margin:0}body{font-family:var(--font);color:var(--text);background:var(--bg);font-size:15.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit}h1,h2,h3,p{margin:0}
 .top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--border)}
@@ -54,7 +54,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
 td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.n{font-family:var(--mono);text-align:right;white-space:nowrap}th.n{text-align:right}
 .tbl{overflow-x:auto}
 .tag{display:inline-block;font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--accent);margin:2px 4px 2px 0;white-space:nowrap}
-.tag.red{background:rgba(180,35,24,.08);color:var(--alert)}.tag.grn{background:rgba(46,125,79,.09);color:var(--peace)}.tag.grey{background:var(--tint);color:var(--muted)}
+.tag.red{background:rgba(200,50,31,.08);color:var(--alert)}.tag.grn{background:rgba(46,125,79,.09);color:var(--peace)}.tag.grey{background:var(--tint);color:var(--muted)}
 .params{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.params .f{min-width:150px;flex:0}
 .stats3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}.stats3 div{background:var(--tint);border-radius:10px;padding:12px}.stats3 b{font-size:22px;font-weight:800;display:block}.stats3 span{font-size:12.5px;color:var(--muted)}
 .journal-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.journal-tools input{flex:1;min-width:220px}
@@ -118,7 +118,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
     <div class="card-head"><div><h2>Carte des incidents et des foyers</h2><p class="sub">Chaque point est un événement géolocalisé ; les cercles délimitent les foyers détectés ci-dessous.</p></div>
     <div class="seg" id="segM"><button type="button" class="on" data-v="both">Événements et foyers</button><button type="button" data-v="pts">Événements</button><button type="button" data-v="fo">Foyers</button></div></div>
     <div id="map" role="region" aria-label="Carte des incidents"></div>
-    <div class="legend"><span><i style="background:var(--alert)"></i>Violence (affrontement, attaque, criminalité)</span><span><i style="background:var(--peace)"></i>Réponse (médiation, arbitrage, prévention)</span><span><i style="background:#3B5B8C"></i>Opération militaire ou policière</span><span><i style="background:#9A8F87"></i>Autre</span></div>
+    <div class="legend"><span><i style="background:var(--alert)"></i>Violence (affrontement, attaque, criminalité)</span><span><i style="background:var(--peace)"></i>Réponse (médiation, arbitrage, prévention)</span><span><i style="background:#3B5B8C"></i>Opération militaire ou policière</span><span><i style="background:#8A94A0"></i>Autre</span></div>
   </section>
 
   <section class="card">
@@ -187,7 +187,7 @@ var fmt = function (n) { return nf.format(Math.round(n || 0)); };
 var fdate = function (iso) { var p = iso.split("-"); return p[2] + " " + MOIS[+p[1] - 1] + " " + p[0]; };
 var sum = function (a, k) { return a.reduce(function (s, x) { return s + (x[k] || 0); }, 0); };
 var kind = function (e) { return VIOL.indexOf(e) >= 0 ? "v" : REP.indexOf(e) >= 0 ? "r" : OPS.indexOf(e) >= 0 ? "o" : "x"; };
-var COLOR = { v: "#B42318", r: "#2E7D4F", o: "#3B5B8C", x: "#9A8F87" };
+var COLOR = { v: "#C8321F", r: "#2E7D4F", o: "#3B5B8C", x: "#8A94A0" };
 function count(arr, f) { var m = new Map(); arr.forEach(function (x) { var k = f(x); if (k == null || k === "") return; m.set(k, (m.get(k) || 0) + 1); }); return Array.from(m.entries()).sort(function (a, b) { return b[1] - a[1]; }); }
 
 async function load() {
@@ -272,7 +272,7 @@ function lineChart(el, labels, series, h) {
   var max2 = Math.max(1, Math.max.apply(null, series.filter(function (s) { return s.right; }).map(function (s) { return Math.max.apply(null, s.v); })));
   var x = function (i) { return L + (labels.length < 2 ? w / 2 : i * w / (labels.length - 1)); };
   var g = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="Courbe de tendance">';
-  for (var t = 0; t <= 4; t++) { var yy = T + hh - t * hh / 4; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#ECE6E1"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + Math.round(max1 * t / 4) + '</text><text x="' + (W - R + 6) + '" y="' + (yy + 3) + '">' + Math.round(max2 * t / 4) + "</text>"; }
+  for (var t = 0; t <= 4; t++) { var yy = T + hh - t * hh / 4; g += '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E3E7EC"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + Math.round(max1 * t / 4) + '</text><text x="' + (W - R + 6) + '" y="' + (yy + 3) + '">' + Math.round(max2 * t / 4) + "</text>"; }
   var stepL = Math.ceil(labels.length / 9);
   labels.forEach(function (lb, i) { var last = labels.length - 1; if (i === last || (i % stepL === 0 && last - i >= stepL / 2)) g += '<text x="' + x(i) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(lb) + "</text>"; });
   series.forEach(function (s) {
@@ -287,9 +287,9 @@ function barChart(el, labels, values, opts) {
   opts = opts || {};
   var W = 560, H = opts.h || 200, L = 28, T = 10, B = 24, w = W - L - 8, hh = H - T - B, max = Math.max(1, Math.max.apply(null, values)), bw = w / labels.length;
   var g = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="' + esc(opts.aria || "Histogramme") + '">';
-  for (var t = 0; t <= 4; t++) { var yy = T + hh - t * hh / 4; g += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + yy + '" y2="' + yy + '" stroke="#ECE6E1"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + Math.round(max * t / 4) + "</text>"; }
+  for (var t = 0; t <= 4; t++) { var yy = T + hh - t * hh / 4; g += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E3E7EC"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + Math.round(max * t / 4) + "</text>"; }
   values.forEach(function (v, i) {
-    var bh = v / max * hh, xx = L + i * bw + bw * 0.18, col = opts.hi && opts.hi.indexOf(i) >= 0 ? "#B42318" : "#7A3B17";
+    var bh = v / max * hh, xx = L + i * bw + bw * 0.18, col = opts.hi && opts.hi.indexOf(i) >= 0 ? "#C8321F" : "#0E2A47";
     g += '<rect x="' + xx.toFixed(1) + '" y="' + (T + hh - bh).toFixed(1) + '" width="' + (bw * 0.64).toFixed(1) + '" height="' + bh.toFixed(1) + '" rx="3" fill="' + col + '"><title>' + esc(labels[i]) + " : " + v + "</title></rect>";
     g += '<text x="' + (xx + bw * 0.32).toFixed(1) + '" y="' + (H - 6) + '" text-anchor="middle">' + esc(labels[i]) + "</text>";
   });
@@ -317,7 +317,7 @@ function renderTrend() {
   var v = keys.map(function () { return 0; }), r = v.slice(), d = v.slice();
   SEL.forEach(function (x) { var i = idx[keyOf(x)], k = kind(x.evenement); if (k === "v") v[i]++; if (k === "r" || k === "o") r[i]++; d[i] += x.morts || 0; });
   var labels = keys.map(function (k) { return trendMode === "m" ? MOIS[+k.slice(5) - 1] + " " + k.slice(2, 4) : k; });
-  lineChart($("trend"), labels, [{ n: "violences", v: v, c: "#1E1916" }, { n: "réponses", v: r, c: "#2E7D4F" }, { n: "décès", v: d, c: "#B42318", right: true }]);
+  lineChart($("trend"), labels, [{ n: "violences", v: v, c: "#14202E" }, { n: "réponses", v: r, c: "#2E7D4F" }, { n: "décès", v: d, c: "#C8321F", right: true }]);
 }
 function renderThemes() {
   var c = count(SEL, function (x) { return x.thematique || "Non renseignée"; }).slice(0, 8), max = c.length ? c[0][1] : 1;
@@ -343,7 +343,7 @@ function renderMap(fo) {
       .bindPopup('<div class="pop"><b>' + esc(x.evenement) + "</b><br><small>" + fdate(x.date_evenement) + " · " + esc([x.localite, x.departement, x.province].filter(Boolean).join(", ")) + "</small>" + (x.morts ? "<br>" + x.morts + " décès" : "") + (x.description ? "<br>" + esc(x.description.slice(0, 220)) + (x.description.length > 220 ? "…" : "") : "") + "</div>").addTo(layerPts);
   });
   if (mapMode !== "pts") fo.list.forEach(function (f, i) {
-    L.circle([f.lat, f.lon], { radius: f.rad * 1000, color: f.actif ? "#B42318" : "#7A3B17", weight: 1.5, fillOpacity: .06, dashArray: f.actif ? null : "4 4" })
+    L.circle([f.lat, f.lon], { radius: f.rad * 1000, color: f.actif ? "#C8321F" : "#0E2A47", weight: 1.5, fillOpacity: .06, dashArray: f.actif ? null : "4 4" })
       .bindPopup('<div class="pop"><b>Foyer ' + (i + 1) + " : " + esc(f.nom) + "</b><br><small>" + esc(f.province) + "</small><br>" + f.n + " événements, " + f.morts + " décès<br>" + fdate(f.debut) + " au " + fdate(f.fin) + "</div>").addTo(layerFo);
     bounds.push([f.lat, f.lon]);
   });
