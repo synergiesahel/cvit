@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Espace relais | Synex</title>
+<title>Espace relais | Chad Conflict and Violence Tracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237A3B17'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='none' stroke='%23FFF8EF' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,7 +17,11 @@ a{color:inherit}h1,h2,h3,p{margin:0}[hidden]{display:none!important}
 .top-in{max-width:1080px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:18px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#FFF8EF;display:grid;place-items:center}.brand-mark svg{width:18px;height:18px}
-.brand b{font-weight:800;font-size:18px;letter-spacing:-.02em}.brand small{font-size:12px;color:var(--muted);font-weight:500}
+.brand-txt{display:flex;align-items:center;gap:12px}
+.brand b{font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.015em}
+.brand b span{display:block;white-space:nowrap}.brand small{font-size:12px;color:var(--muted);font-weight:500;padding-left:12px;border-left:1px solid var(--border);white-space:nowrap}
+@media (max-width:1000px){.brand small{display:none}}
+.nav a,.cta,.toplink{white-space:nowrap}
 .toplink{font-size:14px;font-weight:500;color:var(--muted);text-decoration:none}.toplink:hover{color:var(--text)}
 .wrap{max-width:1080px;margin:0 auto;padding:28px 24px 60px}
 .eyebrow{font-size:13.5px;font-weight:600;color:var(--accent);margin-bottom:8px}
@@ -66,7 +70,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <a class="brand" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span><b>Synex</b> <small>Espace relais</small></span></a>
+  <a class="brand" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span class="brand-txt"><b><span>Chad Conflict and</span> <span>Violence Tracker</span></b><small>Espace relais</small></span></a>
   <a class="toplink" href="../tableau-de-bord/">Tableau de bord</a>
   <span class="who" id="who" hidden></span>
   <button class="linkbtn" id="logout" type="button" hidden>Se déconnecter</button>
@@ -75,7 +79,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
 <main class="wrap">
   <p class="eyebrow">Espace relais</p>
   <h1 id="title">Signaler un incident</h1>
-  <p class="lede" id="lede">Les relais de Synex saisissent ici les incidents observés dans leur zone. Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.</p>
+  <p class="lede" id="lede">Les relais du Chad Conflict and Violence Tracker saisissent ici les incidents observés dans leur zone. Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.</p>
 
   <!-- Connexion -->
   <section id="vAuth" class="authbox" hidden>
@@ -91,7 +95,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
       <div class="grid"><div><label for="sProv">Province de suivi</label><select id="sProv"></select></div><div><label for="sTel">Téléphone</label><input id="sTel" type="tel" autocomplete="tel"></div></div>
       <label for="sEmail" class="req">Adresse e-mail</label><input id="sEmail" type="email" autocomplete="email" required>
       <label for="sPass" class="req">Mot de passe</label><input id="sPass" type="password" autocomplete="new-password" minlength="8" required>
-      <p class="hint">8 caractères au moins. Le compte est activé par l'administrateur de Synex après vérification.</p>
+      <p class="hint">8 caractères au moins. Le compte est activé par l'administrateur du Chad Conflict and Violence Tracker après vérification.</p>
       <div class="row"><button class="btn pri" type="submit">Demander un compte</button></div>
     </form>
     <form id="fReset" hidden>
@@ -108,7 +112,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
   <!-- Compte en attente -->
   <section id="vWait" class="authbox" hidden>
     <h2 style="font-size:18px">Compte en attente d'activation</h2>
-    <p class="lede">Votre demande est enregistrée. L'administrateur de Synex active les comptes relais après vérification ; vous pourrez alors saisir des incidents avec ce même identifiant.</p>
+    <p class="lede">Votre demande est enregistrée. L'administrateur du Chad Conflict and Violence Tracker active les comptes relais après vérification ; vous pourrez alors saisir des incidents avec ce même identifiant.</p>
   </section>
 
   <!-- Application -->
@@ -157,7 +161,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
     <div data-p="valider" hidden><div id="valList"></div></div>
     <div data-p="relais" hidden><div class="tbl"><table><thead><tr><th>Relais</th><th>Organisation et province</th><th>Inscrit le</th><th>Rôle</th><th>État</th><th></th></tr></thead><tbody id="relBody"></tbody></table></div></div>
     <div data-p="import" hidden>
-      <p class="lede" style="margin-top:0">Importez un export CSV de la base du CRASH (séparateur point-virgule, même colonnes que le fichier source). Les lignes déjà présentes dans Synex sont reconnues et ignorées, ce qui permet de réimporter chaque nouvelle version du fichier.</p>
+      <p class="lede" style="margin-top:0">Importez un export CSV de la base du CRASH (séparateur point-virgule, même colonnes que le fichier source). Les lignes déjà présentes dans la base sont reconnues et ignorées, ce qui permet de réimporter chaque nouvelle version du fichier.</p>
       <label for="impFile">Fichier CSV</label><input id="impFile" type="file" accept=".csv,text/csv">
       <label><input type="checkbox" id="impPub" checked>Publier directement les lignes importées (sinon, elles rejoignent la file « À valider »)</label>
       <div id="impRes"></div>
@@ -249,7 +253,7 @@ async function boot(session) {
   if (!PROFILE || !PROFILE.actif) { show("vWait"); $("title").textContent = "Compte en attente"; return; }
   var admin = PROFILE.role === "admin";
   $("title").textContent = admin ? "Saisie et validation" : "Signaler un incident";
-  $("lede").textContent = admin ? "Vous administrez Synex : vous validez les saisies des relais, activez leurs comptes et importez les fichiers du CRASH." : "Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.";
+  $("lede").textContent = admin ? "Vous administrez le Chad Conflict and Violence Tracker : vous validez les saisies des relais, activez leurs comptes et importez les fichiers du CRASH." : "Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.";
   Array.prototype.forEach.call(document.querySelectorAll("[data-admin]"), function (b) { b.hidden = !admin; });
   show("vApp"); restoreDraft(); initPick(); loadLists(); if (admin) refreshCounts();
 }
@@ -520,9 +524,9 @@ $("impFile").onchange = async function () {
       if (t) { dupFile++; Object.keys(x).forEach(function (k) { if (t[k] == null && x[k] != null) t[k] = x[k]; }); return; }
       addTo(inFile, x); fresh.push(x);
     });
-    $("impRes").innerHTML = '<div class="stats"><div><b>' + res.rows.length + "</b><span>événements lus</span></div><div><b>" + dupBase + "</b><span>déjà dans Synex</span></div><div><b>" + dupFile + "</b><span>doublons dans le fichier, fusionnés</span></div><div><b>" + fresh.length + "</b><span>nouveaux</span></div></div>" + (res.shifted ? '<p class="hint">' + res.shifted + " lignes dont les colonnes étaient décalées ont été remises en place.</p>" : "") +
+    $("impRes").innerHTML = '<div class="stats"><div><b>' + res.rows.length + "</b><span>événements lus</span></div><div><b>" + dupBase + "</b><span>déjà dans la base</span></div><div><b>" + dupFile + "</b><span>doublons dans le fichier, fusionnés</span></div><div><b>" + fresh.length + "</b><span>nouveaux</span></div></div>" + (res.shifted ? '<p class="hint">' + res.shifted + " lignes dont les colonnes étaient décalées ont été remises en place.</p>" : "") +
       (res.bad.length ? '<p class="msg err">Lignes écartées : ' + esc(res.bad.slice(0, 8).join(" ; ")) + (res.bad.length > 8 ? "…" : "") + "</p>" : "") +
-      (fresh.length ? '<div class="row"><button class="btn pri" id="impGo">Importer ' + fresh.length + " événement" + (fresh.length > 1 ? "s" : "") + '</button></div><p class="msg" id="impMsg"></p>' + fresh.slice(0, 3).map(function (x) { return card(Object.assign({ statut: $("impPub").checked ? "valide" : "en_attente", origine: "import" }, x)); }).join("") : '<p class="msg ok">Rien à importer : toutes les lignes sont déjà dans Synex.</p>');
+      (fresh.length ? '<div class="row"><button class="btn pri" id="impGo">Importer ' + fresh.length + " événement" + (fresh.length > 1 ? "s" : "") + '</button></div><p class="msg" id="impMsg"></p>' + fresh.slice(0, 3).map(function (x) { return card(Object.assign({ statut: $("impPub").checked ? "valide" : "en_attente", origine: "import" }, x)); }).join("") : '<p class="msg ok">Rien à importer : toutes les lignes sont déjà dans la base.</p>');
     if (fresh.length) $("impGo").onclick = async function () {
       this.disabled = true; var st = $("impPub").checked ? "valide" : "en_attente", done = 0;
       for (var i = 0; i < fresh.length; i += 200) {

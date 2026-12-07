@@ -1,7 +1,9 @@
-# Synex : veille des conflits et services VBG
+# Chad Conflict and Violence Tracker : veille des conflits et services VBG
 
-Vitrine de Synex, publiée sur https://www.synex.synergiesahel.org par GitHub Pages (branche `main`, dossier racine).
+Plateforme de Synergie Sahel, anciennement nommée Synex, publiée sur https://www.synex.synergiesahel.org par GitHub Pages (branche `main`, dossier racine), sans étape de construction.
 
-- Site en un seul fichier, `index.html`, sans étape de construction.
-- Le tableau de bord complet reste hébergé sur https://tableau-bord-conflits-tchad.vercel.app/.
-- Les chiffres de la page Aperçu (378 événements, 135 localités, 50 acteurs, 383 décès, bilans par province) reprennent ceux du tableau de bord : les mettre à jour ensemble.
+- `index.html` : vitrine en un seul fichier.
+- `tableau-de-bord/` : tableau de bord public. Il lit les événements validés de la base Supabase (projet `synex`, organisation Ikabo).
+- `relais/` : espace des relais, qui saisissent les incidents, et de l'administrateur, qui valide les saisies, active les comptes et importe le fichier du CRASH.
+- Une saisie de relais n'apparaît dans le tableau de bord qu'après validation par l'administrateur.
+- Les chiffres de la page Aperçu (378 événements, 135 localités, 50 acteurs, 383 décès, bilans par province) viennent de l'ancien tableau de bord : les mettre à jour à partir du nouveau une fois le fichier du CRASH importé.

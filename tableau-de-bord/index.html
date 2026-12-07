@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tableau de bord des conflits | Synex</title>
-<meta name="description" content="Tableau de bord Synex : incidents de conflit du Tchad méridional collectés par le CRASH, foyers, saisonnalité, escalade, journal et export.">
+<title>Tableau de bord des conflits | Chad Conflict and Violence Tracker</title>
+<meta name="description" content="Tableau de bord du Chad Conflict and Violence Tracker : incidents de conflit du Tchad méridional collectés par le CRASH, foyers, saisonnalité, escalade, journal et export.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%237A3B17'/%3E%3Ccircle cx='12' cy='12' r='3.2' fill='none' stroke='%23FFF8EF' stroke-width='2.2'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -17,7 +17,11 @@ a{color:inherit}h1,h2,h3,p{margin:0}
 .top-in{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand-mark{width:30px;height:30px;border-radius:8px;background:var(--accent);color:#FFF8EF;display:grid;place-items:center}.brand-mark svg{width:18px;height:18px}
-.brand b{font-weight:800;font-size:18px;letter-spacing:-.02em}.brand small{font-size:12px;color:var(--muted);font-weight:500}
+.brand-txt{display:flex;align-items:center;gap:12px}
+.brand b{font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.015em}
+.brand b span{display:block;white-space:nowrap}.brand small{font-size:12px;color:var(--muted);font-weight:500;padding-left:12px;border-left:1px solid var(--border);white-space:nowrap}
+@media (max-width:1000px){.brand small{display:none}}
+.nav a,.cta,.toplink{white-space:nowrap}
 .nav{display:flex;gap:18px;font-size:14px;font-weight:500;color:var(--muted)}.nav a{text-decoration:none}.nav a:hover{color:var(--text)}
 .cta{font-size:14px;font-weight:600;text-decoration:none;padding:9px 16px;border-radius:999px;border:1px solid var(--accent);color:var(--accent)}.cta:hover{background:var(--accent);color:#fff}
 @media (max-width:860px){.nav{display:none}}
@@ -59,14 +63,14 @@ td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.
 .note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
 .loading{padding:60px 0;text-align:center;color:var(--muted)}
 footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;font-size:13px;color:var(--muted);line-height:1.7}
-/* Affichage intégré dans la vitrine Synex */
+/* Affichage intégré dans la vitrine */
 .embed .top,.embed .intro .eyebrow,.embed .intro h1{display:none}
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embed");</script>
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <a class="brand" target="_top" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span><b>Synex</b> <small>Synergie Sahel</small></span></a>
+  <a class="brand" target="_top" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span class="brand-txt"><b><span>Chad Conflict and</span> <span>Violence Tracker</span></b><small>Synergie Sahel</small></span></a>
   <nav class="nav"><a target="_top" href="../#/apercu">Aperçu</a><a target="_top" href="../#/veille">Veille</a><a target="_top" href="../#/prise-en-charge">Prise en charge</a><a target="_top" href="../#/prevention">Prévention</a><a target="_top" href="../#/news">News</a></nav>
   <a class="cta" target="_top" href="../relais/">Espace relais</a>
 </div></header>
@@ -159,7 +163,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   </div>
   <p class="loading" id="loading">Chargement des données validées…</p>
 
-  <footer>Données collectées par le CRASH (Centre de recherches en anthropologie et sciences humaines, N'Djaména) et par les relais de Synex, validées par l'administrateur avant publication. Visualisation : Synergie Sahel. Les relais saisissent les nouveaux incidents depuis l'<a target="_top" href="../relais/">espace relais</a>.</footer>
+  <footer>Données collectées par le CRASH (Centre de recherches en anthropologie et sciences humaines, N'Djaména) et par les relais du Chad Conflict and Violence Tracker, validées par l'administrateur avant publication. Visualisation : Synergie Sahel. Les relais saisissent les nouveaux incidents depuis l'<a target="_top" href="../relais/">espace relais</a>.</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -419,7 +423,7 @@ function exportCsv() {
   var cell = function (v) { v = v == null ? "" : String(v); return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
   var lines = [cols.map(function (c) { return c[1]; }).join(";")].concat(journalRows().map(function (x) { return cols.map(function (c) { var v = x[c[0]]; return cell(typeof v === "number" && c[0].indexOf("itude") > 0 ? String(v).replace(".", ",") : v); }).join(";"); }));
   var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" }), a = document.createElement("a");
-  a.href = URL.createObjectURL(blob); a.download = "synex_incidents_" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  a.href = URL.createObjectURL(blob); a.download = "chad_conflict_violence_tracker_" + new Date().toISOString().slice(0, 10) + ".csv"; document.body.appendChild(a); a.click(); a.remove();
 }
 
 $("segT").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; trendMode = b.dataset.v; Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle("on", c === b); }); renderTrend(); };

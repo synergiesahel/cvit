@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Synex · Le conflit, lisible avant la crise</title>
-<meta name="description" content="Synex, veille des conflits et services VBG du Tchad méridional. Chaque incident géolocalisé au village, qualifié par ses acteurs, rapporté à la population qui le subit.">
+<title>Chad Conflict and Violence Tracker · Le conflit, lisible avant la crise</title>
+<meta name="description" content="Chad Conflict and Violence Tracker, veille des conflits et services VBG du Tchad méridional. Chaque incident géolocalisé au village, qualifié par ses acteurs, rapporté à la population qui le subit.">
 <meta name="theme-color" content="#F5EFE6">
 <link rel="canonical" href="https://www.synex.synergiesahel.org/">
-<meta property="og:title" content="Synex · Le conflit, lisible avant la crise">
+<meta property="og:title" content="Chad Conflict and Violence Tracker · Le conflit, lisible avant la crise">
 <meta property="og:description" content="Veille des conflits et services VBG du Tchad méridional : données collectées par le CRASH, visualisation par Synergie Sahel.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://www.synex.synergiesahel.org/">
@@ -53,8 +53,10 @@ img,svg{max-width:100%}
 .brand{display:flex;align-items:center;gap:10px;margin-right:auto;padding-block:8px;margin-block:-8px}
 .brand-mark{display:inline-flex;color:var(--accent);flex:none}
 .brand-mark svg{width:26px;height:26px;display:block}
-.brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em;white-space:nowrap}
+.brand-name{font-weight:800;font-size:15px;line-height:1.15;letter-spacing:-.015em}
+.brand-name span{display:block;white-space:nowrap}
 .brand-sub{font-size:12.5px;color:var(--text-muted);margin-left:4px;padding-left:12px;border-left:1px solid var(--border-strong);white-space:nowrap}
+@media (max-width:1180px){.brand-sub{display:none}}
 .nav{display:flex;align-items:center;gap:2px;font-size:14.5px;flex-wrap:wrap}
 .nav-link{border-radius:var(--r-pill);padding:8px 14px;color:var(--text-muted);transition:color .15s var(--ease),background .15s var(--ease)}
 .nav-link:hover{color:var(--text);background:var(--tint)}
@@ -62,6 +64,7 @@ img,svg{max-width:100%}
 .nav-link .ext{font-size:11px;margin-left:3px;color:var(--accent)}
 .nav-cta{margin-left:8px;display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 20px;border-radius:var(--r-pill);background:var(--accent);color:#fff;font-weight:600;font-size:14.5px;transition:background .15s var(--ease)}
 .nav-cta:hover,.nav-cta[aria-current="page"]{background:var(--accent-hover)}
+@media (max-width:1000px){.nav-cta{order:2}.nav{order:3;width:100%;margin-left:-14px}}
 /* Ouverture */
 .hero{padding:clamp(56px,8vw,112px) 0 clamp(44px,6vw,80px)}
 .hero-inner{max-width:var(--page-max);margin:0 auto;padding-inline:var(--gutter)}
@@ -247,9 +250,9 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <a class="skip-link" href="#contenu">Aller au contenu</a>
 <header class="site-header">
 <div class="header-inner">
-<a class="brand" href="#/apercu" aria-label="Synex, accueil">
+<a class="brand" href="#/apercu" aria-label="Chad Conflict and Violence Tracker, accueil">
 <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span>
-<span class="brand-name">Synex</span>
+<span class="brand-name"><span>Chad Conflict and</span> <span>Violence Tracker</span></span>
 <span class="brand-sub">Synergie Sahel</span>
 </a>
 <nav class="nav" aria-label="Navigation principale">
@@ -359,7 +362,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <a class="row row--lead has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.1-7-11a7 7 0 0 1 14 0c0 4.9-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><div><div class="row-title">Le CISM le plus proche</div><div class="row-desc">Localisation, horaires, numéro du point focal, gratuité des soins. Confidentialité, sécurité, respect et non discrimination garantis à l'accueil.</div></div><span class="arrow-circle" aria-hidden="true">&#8594;</span></a>
 </section>
 <section class="sec pb-lg">
-<p class="section-lede mw" style="--mw:58ch">Autour du guichet unique, Synex cartographie chaque structure relais et sa fonctionnalité réelle, comme pour les autres formes de conflit.</p>
+<p class="section-lede mw" style="--mw:58ch">Autour du guichet unique, le Chad Conflict and Violence Tracker cartographie chaque structure relais et sa fonctionnalité réelle, comme pour les autres formes de conflit.</p>
 <div class="rows">
 <a class="row row--compact has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.3a4.2 4.2 0 0 1 7.5 2.5C19.5 15.4 12 20 12 20z"/><path d="M12 10.2v4.6M9.7 12.5h4.6"/></svg><div><div class="row-title">Soins de santé</div><div class="row-desc">Gestion clinique des cas de viol, prophylaxie post exposition, contraception d'urgence, certificat médical.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
 <a class="row row--compact has-ico" href="#/tableau-de-bord"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 4v16M7 20h10M5 7h14M5 7l-2.6 6.2a2.6 2.6 0 0 0 5.2 0zM19 7l-2.6 6.2a2.6 2.6 0 0 0 5.2 0z"/></svg><div><div class="row-title">Aide juridique et judiciaire</div><div class="row-desc">Consultation, accompagnement devant les tribunaux, médiation, assistance à la comparution.</div></div><span class="row-arrow" aria-hidden="true">&#8594;</span></a>
@@ -391,7 +394,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <div class="contact"><div><div class="contact-name">Personne de confiance</div><div class="contact-desc">Un proche identifié avec la survivante dans son plan de sécurité</div></div><div class="contact-value contact-value--muted">à renseigner</div></div>
 </div>
 </div>
-<p class="note">Les numéros seront publiés après validation par les autorités provinciales et les points focaux du répertoire de référence. Aucune donnée nominative de survivante ne figure dans Synex.</p>
+<p class="note">Les numéros seront publiés après validation par les autorités provinciales et les points focaux du répertoire de référence. Aucune donnée nominative de survivante ne figure dans le Chad Conflict and Violence Tracker.</p>
 </section>
 </div>
 
@@ -399,7 +402,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page pb-md">
 <h1 class="page-title page-title-anchor mw" style="--mw:16ch" tabindex="-1">Avant l'incident, la norme.</h1>
-<p class="page-lede mw" style="--mw:54ch">La prévention se mesure aussi. Synex suit ce qui protège en amont : information visible et traduite, points focaux communautaires, codes de conduite signés, analyse des zones à risque.</p>
+<p class="page-lede mw" style="--mw:54ch">La prévention se mesure aussi. Le Chad Conflict and Violence Tracker suit ce qui protège en amont : information visible et traduite, points focaux communautaires, codes de conduite signés, analyse des zones à risque.</p>
 </section>
 <section class="sec pb-xl">
 <div class="steps">
@@ -482,14 +485,14 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/960px-Canton_Nassian.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1920px-Canton_Nassian.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4000" height="3000" alt="Piste de terre rouge sous les arbres dans le canton de Nassian" style="object-position:50% 60%" loading="lazy" decoding="async"><figcaption>Piste dans le canton de Nassian. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Canton_Nassian.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page pb-md">
 <h1 class="page-title page-title-anchor mw" style="--mw:15ch" tabindex="-1">Nous contacter.</h1>
-<p class="page-lede mw" style="--mw:54ch">Une question sur les données de veille, une province à couvrir ou un partenariat autour de Synex : écrivez à l'équipe de Synergie Sahel.</p>
+<p class="page-lede mw" style="--mw:54ch">Une question sur les données de veille, une province à couvrir ou un partenariat autour du Chad Conflict and Violence Tracker : écrivez à l'équipe de Synergie Sahel.</p>
 </section>
 <section class="sec pb-xxl">
 <div class="split">
 <div>
 <h2 class="split-title">Un courriel suffit.</h2>
 <p class="split-lede">Décrivez votre besoin en quelques lignes. Nous revenons vers vous sous 48 heures.</p>
-<p class="contact-cta"><a class="btn btn-primary" href="mailto:salamat@synergiesahel.org?subject=Synex">Écrire à l'équipe <span class="arrow" aria-hidden="true">&#8594;</span></a></p>
+<p class="contact-cta"><a class="btn btn-primary" href="mailto:salamat@synergiesahel.org?subject=Chad%20Conflict%20and%20Violence%20Tracker">Écrire à l'équipe <span class="arrow" aria-hidden="true">&#8594;</span></a></p>
 </div>
 <div class="contacts">
 <div class="contact"><div><div class="contact-name">Courriel</div><div class="contact-desc"><a href="mailto:salamat@synergiesahel.org">salamat@synergiesahel.org</a></div></div></div>
@@ -511,7 +514,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </section>
 <footer class="site-footer">
 <div class="footer-inner">
-<span>Synex · Veille des conflits et services VBG</span>
+<span>Chad Conflict and Violence Tracker · Veille des conflits et services VBG</span>
 <span>Données collectées par le <a href="https://www.facebook.com/crash.tchad/" target="_blank" rel="noopener">CRASH</a></span>
 <span><a href="/relais/">Espace relais</a></span>
 <span><a href="#/contact">Nous contacter</a></span>
@@ -522,7 +525,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 (function () {
 "use strict";
 var DEFAUT = "apercu";
-var TITRES = { "apercu": "Synex · Le conflit, lisible avant la crise", "veille": "Veille · Synex", "prise-en-charge": "Prise en charge · Synex", "prevention": "Prévention · Synex", "news": "News · Synex", "tableau-de-bord": "Tableau de bord · Synex", "contact": "Nous contacter · Synex" };
+var TITRES = { "apercu": "Chad Conflict and Violence Tracker · Le conflit, lisible avant la crise", "veille": "Veille · Chad Conflict and Violence Tracker", "prise-en-charge": "Prise en charge · Chad Conflict and Violence Tracker", "prevention": "Prévention · Chad Conflict and Violence Tracker", "news": "News · Chad Conflict and Violence Tracker", "tableau-de-bord": "Tableau de bord · Chad Conflict and Violence Tracker", "contact": "Nous contacter · Chad Conflict and Violence Tracker" };
 var pages = {}, liens = {}, courante = null, anim = null;
 document.querySelectorAll("[data-route]").forEach(function (el) { pages[el.getAttribute("data-route")] = el; });
 document.querySelectorAll("[data-nav]").forEach(function (el) { liens[el.getAttribute("data-nav")] = el; });
