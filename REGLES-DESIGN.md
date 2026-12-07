@@ -6,7 +6,7 @@ Document de référence : « Règles de conception du site C-VIT : éviter les t
 - Aucun dégradé, halo, ombre portée, fondu en masque ni flou d'arrière-plan.
 - Aucune animation d'apparition ni compteur animé ; survol limité à la couleur ou au soulignement.
 - Palette fermée : marine #0E2A47, paliers #3D5878, #C9D3DF, #EBEFF4, encre #14202E, acier #4F5B69, vermillon #C8321F réservé aux incidents.
-- Titres informatifs, sans point final ni mot mis en valeur pour l'effet ; interlettrage minimal de −0,02 em.
+- Titres d'action de type conseil : une phrase qui énonce le constat de la section, chiffrée, sans point final ni mot mis en valeur pour l'effet ; interlettrage minimal de −0,02 em.
 - Pas de rangée de trois tuiles égales : chiffres clés en paliers (classe `tiers`) ou dans une phrase.
 - Blocs coupés photo et aplat (classe `splitblock`) : un seul lien, jamais deux blocs foncés à la suite.
 - Un seul appel à l'action par écran ; chaque chiffre porte sa source et sa période.
