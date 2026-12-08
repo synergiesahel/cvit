@@ -67,11 +67,18 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
 .filterbar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 @media (max-width:600px){.who,.brand small{display:none}.top-in{gap:12px;padding:10px 16px}.wrap{padding:22px 16px 50px}.authbox{padding:20px}}.filterbar input{flex:1;min-width:200px}.filterbar select{width:auto}
 *,*::before,*::after{animation:none!important}
+.lg-mark svg{width:32px;height:32px;display:block}
+.lg-txt{display:flex;flex-direction:column;gap:3px}
+.lg-word{display:inline-flex;align-items:center;gap:8px;font-size:19px;line-height:1;color:#0E2A47;white-space:nowrap}
+.lg-word b{font-weight:800;letter-spacing:-.02em}.lg-word i{width:1px;height:17px;background:#CBD2DA}.lg-word span{font-weight:400}
+.lg-txt small{font-size:11.5px;font-weight:500;color:#4F5B69;white-space:nowrap;padding:0;border:0;display:block}
+.brand--w .lg-word{color:#fff}.brand--w .lg-word i{background:#5E7491}.brand--w .lg-txt small{color:#C9D3DF}
+.brand{gap:12px}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <a class="brand" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span class="brand-txt"><b><span>Chad Conflict and</span> <span>Violence Tracker</span></b><small>Espace relais</small></span></a>
+  <a class="brand" href="../#/apercu" aria-label="C-VIT Chad, Conflict and Violence Tracker, accueil"><span class="lg-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#C9D3DF"/><circle cx="24" cy="8" r="6.4" fill="#8A94A0"/><circle cx="40" cy="8" r="6.4" fill="#0E2A47"/><circle cx="56" cy="8" r="6.4" fill="#8A94A0"/><circle cx="8" cy="24" r="6.4" fill="#8A94A0"/><circle cx="24" cy="24" r="6.4" fill="#C8321F"/><circle cx="40" cy="24" r="6.4" fill="#0E2A47"/><circle cx="56" cy="24" r="6.4" fill="#C9D3DF"/><circle cx="8" cy="40" r="6.4" fill="#0E2A47"/><circle cx="24" cy="40" r="6.4" fill="#0E2A47"/><circle cx="40" cy="40" r="6.4" fill="#C8321F"/><circle cx="56" cy="40" r="6.4" fill="#8A94A0"/><circle cx="8" cy="56" r="6.4" fill="#C9D3DF"/><circle cx="24" cy="56" r="6.4" fill="#8A94A0"/><circle cx="40" cy="56" r="6.4" fill="#0E2A47"/><circle cx="56" cy="56" r="6.4" fill="#C8321F"/></svg></span><span class="lg-txt"><span class="lg-word"><b>C-VIT</b><i></i><span>Chad</span></span><small>Conflict and Violence Tracker</small></span></a>
   <a class="toplink" href="../tableau-de-bord/">Tableau de bord</a>
   <span class="who" id="who" hidden></span>
   <button class="linkbtn" id="logout" type="button" hidden>Se déconnecter</button>

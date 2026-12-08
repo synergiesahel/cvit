@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>
 :root{--bg:#fff;--tint:#EEF1F5;--border:#E3E7EC;--border-strong:#CBD2DA;--text:#14202E;--muted:#4F5B69;--accent:#0E2A47;--accent-hover:#0A1E33;--soft:rgba(14,42,71,.07);--alert:#C8321F;--peace:#2E7D4F;--ocre:#C27A2C;--r:3px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--max:1180px}
-*{box-sizing:border-box}html,body{margin:0}body{font-family:var(--font);color:var(--text);background:var(--bg);font-size:15.5px;-webkit-font-smoothing:antialiased}
+*{box-sizing:border-box}html,body{margin:0}body{overflow-x:clip}body{font-family:var(--font);color:var(--text);background:var(--bg);font-size:15.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit}h1,h2,h3,p{margin:0}
 .top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border)}
 .top-in{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
@@ -62,7 +62,7 @@ td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.
 .pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:13px;color:var(--muted)}
 .note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
 .loading{padding:60px 0;text-align:center;color:var(--muted)}
-footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;font-size:13px;color:var(--muted);line-height:1.7}
+
 /* Affichage intégré dans la vitrine */
 .embed .top,.embed .intro .eyebrow,.embed .intro h1{display:none}
 *,*::before,*::after{animation:none!important}
@@ -80,23 +80,59 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
 .btn.rep:hover{background:var(--accent-hover);color:#fff}
 .btn.rep[disabled]{opacity:.6;cursor:default}
 .filters .count{order:9}.btn.rep{order:10}
+.lg-mark svg{width:32px;height:32px;display:block}
+.lg-txt{display:flex;flex-direction:column;gap:3px}
+.lg-word{display:inline-flex;align-items:center;gap:8px;font-size:19px;line-height:1;color:#0E2A47;white-space:nowrap}
+.lg-word b{font-weight:800;letter-spacing:-.02em}.lg-word i{width:1px;height:17px;background:#CBD2DA}.lg-word span{font-weight:400}
+.lg-txt small{font-size:11.5px;font-weight:500;color:#4F5B69;white-space:nowrap;padding:0;border:0;display:block}
+.brand--w .lg-word{color:#fff}.brand--w .lg-word i{background:#5E7491}.brand--w .lg-txt small{color:#C9D3DF}
+/* Charte C-VIT : aplats de couleur */
+.brand{gap:12px}
+.hero{position:relative;background:#0E2A47;color:#fff;box-shadow:0 0 0 100vmax #0E2A47;clip-path:inset(0 -100vmax);padding:44px 0 40px;margin-bottom:0}
+.hero .eyebrow{color:#C9D3DF;font-weight:600}.hero h1{color:#fff}.hero .lede{color:#C9D3DF}
+.covband{margin-inline:calc(50% - 50vw);background:#C9D3DF;overflow:hidden}
+.covband-in{max-width:var(--max);margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1fr 1fr}
+.cb{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding:20px 24px 20px 0}
+.cb--now{background:#3D5878;color:#fff;box-shadow:0 0 0 100vmax #3D5878;clip-path:inset(0 0 0 -100vmax)}
+.cb--next{color:#0E2A47;padding-left:24px}
+.cb span{font-size:13px;font-weight:600;opacity:.85}.cb b{font-size:24px;font-weight:800;letter-spacing:-.02em}.cb small{font-size:13px;opacity:.85}
+.filters{top:63px}
+.band{background:#EBEFF4;box-shadow:0 0 0 100vmax #EBEFF4;clip-path:inset(0 -100vmax);padding:28px 0 12px;margin:0 0 24px}
+.band .card{background:#fff;border-color:#DDE3EA}
+.band--dark{background:#0E2A47;box-shadow:0 0 0 100vmax #0E2A47;padding:36px 0 20px;margin-bottom:0}
+.band--dark .card{border-color:#0E2A47}
+.kpis.band{display:grid;grid-template-columns:repeat(6,1fr);gap:0;padding:26px 0;margin-top:0}
+.kpis.band .kpi{border:0;border-left:1px solid #C9D3DF;border-radius:0;padding:4px 20px}
+.kpis.band .kpi:first-child{border-left:0;padding-left:0}
+.kpis.band .kpi b{color:#0E2A47;font-size:34px}.kpis.band .kpi.alert b{color:#C8321F}
+@media (max-width:900px){.kpis.band{grid-template-columns:repeat(3,1fr);row-gap:18px}.kpis.band .kpi:nth-child(4){border-left:0;padding-left:0}}
+@media (max-width:520px){.kpis.band{grid-template-columns:repeat(2,1fr)}.kpis.band .kpi{border-left:0;padding-left:0}}
+.foot{background:#0E2A47;color:#C9D3DF;margin-top:0}
+.foot-in{max-width:var(--max);margin:0 auto;padding:36px 24px 44px;display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:start;font-size:13px;line-height:1.7}
+.foot-in a{color:#fff}.foot-in .brand{margin:0}
+@media (max-width:760px){.foot-in{grid-template-columns:1fr;gap:18px}.covband{grid-template-columns:1fr}.covband-in{grid-template-columns:1fr}.cb--next{padding-left:0}.cb--now{clip-path:inset(0 -100vmax)}}
+.embed .hero,.embed .covband,.embed .foot{display:none}
+.embed .filters{top:0}
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embed");</script>
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <a class="brand" target="_top" href="../#/apercu"><span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3.4M12 18.1v3.4M2.5 12h3.4M18.1 12h3.4"/></svg></span><span class="brand-txt"><b><span>Chad Conflict and</span> <span>Violence Tracker</span></b><small>Synergie Sahel</small></span></a>
-  <nav class="nav"><a target="_top" href="../#/apercu">Aperçu</a><a target="_top" href="../#/veille">Veille</a><a target="_top" href="../#/prise-en-charge">Prise en charge</a><a target="_top" href="../#/prevention">Prévention</a><a target="_top" href="../#/news">News</a></nav>
+  <a class="brand" target="_top" href="../#/apercu" aria-label="C-VIT Chad, Conflict and Violence Tracker, accueil"><span class="lg-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#C9D3DF"/><circle cx="24" cy="8" r="6.4" fill="#8A94A0"/><circle cx="40" cy="8" r="6.4" fill="#0E2A47"/><circle cx="56" cy="8" r="6.4" fill="#8A94A0"/><circle cx="8" cy="24" r="6.4" fill="#8A94A0"/><circle cx="24" cy="24" r="6.4" fill="#C8321F"/><circle cx="40" cy="24" r="6.4" fill="#0E2A47"/><circle cx="56" cy="24" r="6.4" fill="#C9D3DF"/><circle cx="8" cy="40" r="6.4" fill="#0E2A47"/><circle cx="24" cy="40" r="6.4" fill="#0E2A47"/><circle cx="40" cy="40" r="6.4" fill="#C8321F"/><circle cx="56" cy="40" r="6.4" fill="#8A94A0"/><circle cx="8" cy="56" r="6.4" fill="#C9D3DF"/><circle cx="24" cy="56" r="6.4" fill="#8A94A0"/><circle cx="40" cy="56" r="6.4" fill="#0E2A47"/><circle cx="56" cy="56" r="6.4" fill="#C8321F"/></svg></span><span class="lg-txt"><span class="lg-word"><b>C-VIT</b><i></i><span>Chad</span></span><small>Conflict and Violence Tracker</small></span></a>
+  <nav class="nav"><a target="_top" href="../#/apercu">Aperçu</a><a target="_top" href="../#/veille">Veille</a><a target="_top" href="../#/impact">Impact</a><a target="_top" href="../#/prise-en-charge">Prise en charge</a><a target="_top" href="../#/radios">Radios</a><a target="_top" href="../#/contact">Contact</a></nav>
   <a class="cta" target="_top" href="../relais/">Espace relais</a>
 </div></header>
 
 <main class="wrap">
-  <section class="intro">
+  <section class="intro hero">
     <p class="eyebrow">Tableau de bord</p>
     <h1>Les conflits au Tchad, événement par événement</h1>
     <p class="lede" id="lede">Incidents collectés par le CRASH et par le réseau de relais, publiés après validation. Chargement des données…</p>
-    <p class="cov">Données actuelles : Logone Oriental, Mandoul et Moyen-Chari. À partir de 2027 : les 23 provinces du pays.</p>
   </section>
+  <section class="covband" aria-label="Couverture des données"><div class="covband-in">
+    <div class="cb cb--now"><span>Données actuelles</span><b>3 provinces</b><small>Logone Oriental, Mandoul et Moyen-Chari</small></div>
+    <div class="cb cb--next"><span>À partir de 2027</span><b>23 provinces</b><small>L'ensemble du pays, mêmes indicateurs</small></div>
+  </div></section>
 
   <section class="filters" aria-label="Filtres">
     <div class="f"><label for="fAn">Année</label><select id="fAn"></select></div>
@@ -109,7 +145,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   </section>
 
   <div id="app" hidden>
-  <section class="kpis" aria-label="Indicateurs">
+  <section class="kpis band" aria-label="Indicateurs">
     <div class="kpi"><b id="kEv">0</b><span>événements</span></div>
     <div class="kpi"><b id="kLo">0</b><span>localités touchées</span></div>
     <div class="kpi alert"><b id="kMo">0</b><span>décès</span></div>
@@ -131,12 +167,14 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
     </section>
   </div>
 
+  <div class="band band--map">
   <section class="card" data-exp="map">
     <div class="card-head"><div><h2>Carte des incidents et des foyers</h2><p class="sub">Chaque point est un événement géolocalisé ; les cercles délimitent les foyers détectés ci-dessous.</p></div>
     <div class="seg" id="segM"><button type="button" class="on" data-v="both">Événements et foyers</button><button type="button" data-v="pts">Événements</button><button type="button" data-v="fo">Foyers</button></div></div>
     <div id="map" role="region" aria-label="Carte des incidents"></div>
     <div class="legend"><span><i style="background:var(--alert)"></i>Violence (affrontement, attaque, criminalité)</span><span><i style="background:var(--peace)"></i>Réponse (médiation, arbitrage, prévention)</span><span><i style="background:#3B5B8C"></i>Opération militaire ou policière</span><span><i style="background:#8A94A0"></i>Autre</span></div>
   </section>
+  </div>
 
   <section class="card" data-exp="foyers">
     <div class="card-head"><div><h2>Foyers de conflit</h2><p class="sub">Regroupement géographique des événements (méthode DBSCAN) : un foyer réunit au moins le nombre d'événements indiqué, chacun à moins du rayon choisi d'un autre événement du foyer. Les événements isolés n'appartiennent à aucun foyer.</p></div>
@@ -147,6 +185,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
     <p class="note">Profils : « meurtrier » au-delà d'un décès par événement ou de 20 décès ; « récurrent » quand le foyer est actif sur au moins trois années distinctes ; « médiation suivie » quand les réponses (médiation, arbitrage, prévention) dépassent 40 % des événements ; « actif » quand le dernier événement date de moins de six mois avant la donnée la plus récente.</p>
   </section>
 
+  <div class="band">
   <div class="grid2">
     <section class="card" data-exp="season">
       <div class="card-head"><div><h2>Saisonnalité des violences</h2><p class="sub">Événements violents par mois de l'année, toutes années de la sélection confondues.</p></div></div>
@@ -158,6 +197,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
       <div class="stats3" id="escStats"></div>
       <div id="escChart"></div>
     </section>
+  </div>
   </div>
 
   <div class="grid2">
@@ -171,6 +211,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
     </section>
   </div>
 
+  <div class="band band--dark">
   <section class="card" data-exp="journal">
     <div class="card-head"><div><h2>Journal des événements</h2><p class="sub">Chaque événement avec sa source. L'export reprend la sélection et la recherche en cours.</p></div></div>
     <div class="journal-tools"><input type="search" id="q" placeholder="Rechercher une localité, un acteur, un mot de la description"></div>
@@ -178,10 +219,11 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
     <div class="pager"><button class="btn" id="prev" type="button">Précédent</button><span id="page"></span><button class="btn" id="next" type="button">Suivant</button></div>
   </section>
   </div>
+  </div>
   <p class="loading" id="loading">Chargement des données validées…</p>
 
-  <footer>Données collectées par le CRASH (Centre de recherches en anthropologie et sciences humaines, N'Djaména) et par les relais du Chad Conflict and Violence Tracker, validées par l'administrateur avant publication. Visualisation : Synergie Sahel. Les relais saisissent les nouveaux incidents depuis l'<a target="_top" href="../relais/">espace relais</a>.</footer>
 </main>
+<footer class="foot"><div class="foot-in"><a class="brand brand--w" target="_top" href="../#/apercu" aria-label="C-VIT Chad, Conflict and Violence Tracker, accueil"><span class="lg-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#5E7491"/><circle cx="24" cy="8" r="6.4" fill="#A3B1C2"/><circle cx="40" cy="8" r="6.4" fill="#FFFFFF"/><circle cx="56" cy="8" r="6.4" fill="#A3B1C2"/><circle cx="8" cy="24" r="6.4" fill="#A3B1C2"/><circle cx="24" cy="24" r="6.4" fill="#FF6B4A"/><circle cx="40" cy="24" r="6.4" fill="#FFFFFF"/><circle cx="56" cy="24" r="6.4" fill="#5E7491"/><circle cx="8" cy="40" r="6.4" fill="#FFFFFF"/><circle cx="24" cy="40" r="6.4" fill="#FFFFFF"/><circle cx="40" cy="40" r="6.4" fill="#FF6B4A"/><circle cx="56" cy="40" r="6.4" fill="#A3B1C2"/><circle cx="8" cy="56" r="6.4" fill="#5E7491"/><circle cx="24" cy="56" r="6.4" fill="#A3B1C2"/><circle cx="40" cy="56" r="6.4" fill="#FFFFFF"/><circle cx="56" cy="56" r="6.4" fill="#FF6B4A"/></svg></span><span class="lg-txt"><span class="lg-word"><b>C-VIT</b><i></i><span>Chad</span></span><small>Conflict and Violence Tracker</small></span></a><p>Données collectées par le CRASH (Centre de recherches en anthropologie et sciences humaines, N'Djaména) et par les relais du Chad Conflict and Violence Tracker, validées par l'administrateur avant publication. Visualisation : Synergie Sahel. Les relais saisissent les nouveaux incidents depuis l'<a target="_top" href="../relais/">espace relais</a>.</p></div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
