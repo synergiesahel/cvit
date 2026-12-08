@@ -132,10 +132,11 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   </div>
 
   <section class="card" data-exp="map">
-    <div class="card-head"><div><h2>Carte des incidents et des foyers</h2><p class="sub">Chaque point est un événement géolocalisé ; les cercles délimitent les foyers détectés ci-dessous.</p></div>
+    <div class="card-head"><div><h2>Carte des incidents et des foyers</h2><p class="sub">Chaque point est un événement géolocalisé ; les cercles délimitent les foyers détectés ci-dessous ; les districts sanitaires sont teintés selon le nombre d'événements géolocalisés.</p></div>
     <div class="seg" id="segM"><button type="button" class="on" data-v="both">Événements et foyers</button><button type="button" data-v="pts">Événements</button><button type="button" data-v="fo">Foyers</button></div></div>
     <div id="map" role="region" aria-label="Carte des incidents"></div>
-    <div class="legend"><span><i style="background:var(--alert)"></i>Violence (affrontement, attaque, criminalité)</span><span><i style="background:var(--peace)"></i>Réponse (médiation, arbitrage, prévention)</span><span><i style="background:#3B5B8C"></i>Opération militaire ou policière</span><span><i style="background:#8A94A0"></i>Autre</span></div>
+    <div class="legend"><span><i style="background:var(--alert)"></i>Violence (affrontement, attaque, criminalité)</span><span><i style="background:var(--peace)"></i>Réponse (médiation, arbitrage, prévention)</span><span><i style="background:#3B5B8C"></i>Opération militaire ou policière</span><span><i style="background:#8A94A0"></i>Autre</span><span><i style="background:rgba(200,50,31,.3);border:1px solid #9AA6B2"></i>District sanitaire touché</span></div>
+    <p class="sub" id="dsTop" style="margin-top:8px"></p>
   </section>
 
   <section class="card" data-exp="foyers">
@@ -196,7 +197,7 @@ var REP = ["Développement stratégique"];
 var OPS = ["Opération militaire ou policière"];
 var MOIS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
 var MOIS_L = ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"];
-var ALL = [], SEL = [], F = { an: "", pr: "", ev: "", th: "" }, trendMode = "m", mapMode = "both", page = 0, PER = 15, map, layerPts, layerFo, firstFit = true;
+var ALL = [], SEL = [], F = { an: "", pr: "", ev: "", th: "" }, trendMode = "m", mapMode = "both", page = 0, PER = 15, map, layerPts, layerFo, layerDs, DS = null, firstFit = true;
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
 var nf = new Intl.NumberFormat("fr-FR");
@@ -347,21 +348,51 @@ function renderThemes() {
     b.onclick = go; b.onkeydown = function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); go(); } };
   });
 }
+/* ---------- Districts sanitaires (limites du ministère de la Santé publique) ---------- */
+function bboxOf(c, b) { if (typeof c[0] === "number") { b[0] = Math.min(b[0], c[0]); b[1] = Math.min(b[1], c[1]); b[2] = Math.max(b[2], c[0]); b[3] = Math.max(b[3], c[1]); } else c.forEach(function (d) { bboxOf(d, b); }); return b; }
+function inRing(x, y, r) { var ins = false; for (var i = 0, j = r.length - 1; i < r.length; j = i++) { var xi = r[i][0], yi = r[i][1], xj = r[j][0], yj = r[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) ins = !ins; } return ins; }
+function inPoly(x, y, p) { if (!inRing(x, y, p[0])) return false; for (var k = 1; k < p.length; k++) if (inRing(x, y, p[k])) return false; return true; }
+function dsOf(x) {
+  if (!DS || x.latitude == null || x.longitude == null) return null;
+  if (x._ds !== undefined) return x._ds;
+  var lo = x.longitude, la = x.latitude, hit = null;
+  DS.features.some(function (f) { var b = f._b; if (lo < b[0] || lo > b[2] || la < b[1] || la > b[3]) return false; var g = f.geometry; if ((g.type === "Polygon" ? [g.coordinates] : g.coordinates).some(function (p) { return inPoly(lo, la, p); })) { hit = f; return true; } return false; });
+  return (x._ds = hit);
+}
+function renderDistricts() {
+  if (!DS || !layerDs) return;
+  layerDs.clearLayers();
+  var st = new Map();
+  SEL.forEach(function (x) { var f = dsOf(x); if (!f) return; var s = st.get(f) || { n: 0, m: 0 }; s.n++; s.m += x.morts || 0; st.set(f, s); });
+  var max = 1; st.forEach(function (s) { max = Math.max(max, s.n); });
+  L.geoJSON(DS, {
+    style: function (f) { var s = st.get(f); return { color: "#9AA6B2", weight: .6, fillColor: "#C8321F", fillOpacity: s ? .08 + .37 * Math.sqrt(s.n / max) : 0 }; },
+    onEachFeature: function (f, l) { var s = st.get(f); l.bindTooltip("<b>District sanitaire de " + esc(f.properties.ds) + "</b><br>" + esc(f.properties.prov) + (s ? " · " + s.n + " événement" + (s.n > 1 ? "s" : "") + " géolocalisé" + (s.n > 1 ? "s" : "") + ", " + s.m + " décès" : " · aucun événement géolocalisé"), { sticky: true }); }
+  }).addTo(layerDs);
+  var top = Array.from(st.entries()).sort(function (a, b) { return b[1].n - a[1].n || b[1].m - a[1].m; }).slice(0, 5);
+  $("dsTop").textContent = top.length ? "Districts sanitaires les plus touchés dans la sélection : " + top.map(function (e) { return e[0].properties.ds + " (" + e[1].n + ")"; }).join(", ") + "." : "";
+}
+fetch("districts-sanitaires.json").then(function (r) { return r.json(); }).then(function (g) {
+  g.features.forEach(function (f) { f._b = bboxOf(f.geometry.coordinates, [180, 90, -180, -90]); });
+  DS = g; if (map) renderMap(foyers(SEL));
+}).catch(function (e) { console.error(e); });
+
 function renderMap(fo) {
   if (!map) {
     map = L.map("map", { scrollWheelZoom: false }).setView([8.9, 17.2], 7);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Fond de carte &copy; Esri, HERE, Garmin, &copy; contributeurs OpenStreetMap" }).addTo(map);
     L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
-    layerPts = L.layerGroup().addTo(map); layerFo = L.layerGroup().addTo(map);
+    layerDs = L.layerGroup().addTo(map); layerPts = L.layerGroup().addTo(map); layerFo = L.layerGroup().addTo(map);
+    map.attributionControl.addAttribution("Districts sanitaires : ministère de la Santé publique du Tchad");
   }
-  layerPts.clearLayers(); layerFo.clearLayers();
+  layerPts.clearLayers(); layerFo.clearLayers(); renderDistricts();
   var bounds = [];
   if (mapMode !== "fo") SEL.forEach(function (x) {
     if (x.latitude == null) return;
     bounds.push([x.latitude, x.longitude]);
     var k = kind(x.evenement);
     L.circleMarker([x.latitude, x.longitude], { radius: x.morts ? Math.min(4 + Math.sqrt(x.morts) * 2, 14) : 4, color: "#fff", weight: 1, fillColor: COLOR[k], fillOpacity: .85 })
-      .bindPopup('<div class="pop"><b>' + esc(x.evenement) + "</b><br><small>" + fdate(x.date_evenement) + " · " + esc([x.localite, x.departement, x.province].filter(Boolean).join(", ")) + "</small>" + (x.morts ? "<br>" + x.morts + " décès" : "") + (x.description ? "<br>" + esc(x.description.slice(0, 220)) + (x.description.length > 220 ? "…" : "") : "") + "</div>").addTo(layerPts);
+      .bindPopup('<div class="pop"><b>' + esc(x.evenement) + "</b><br><small>" + fdate(x.date_evenement) + " · " + esc([x.localite, x.departement, x.province].filter(Boolean).join(", ")) + (dsOf(x) ? "<br>District sanitaire de " + esc(dsOf(x).properties.ds) : "") + "</small>" + (x.morts ? "<br>" + x.morts + " décès" : "") + (x.description ? "<br>" + esc(x.description.slice(0, 220)) + (x.description.length > 220 ? "…" : "") : "") + "</div>").addTo(layerPts);
   });
   if (mapMode !== "pts") fo.list.forEach(function (f, i) {
     L.circle([f.lat, f.lon], { radius: f.rad * 1000, color: f.actif ? "#C8321F" : "#0E2A47", weight: 1.5, fillOpacity: .06, dashArray: f.actif ? null : "4 4" })
