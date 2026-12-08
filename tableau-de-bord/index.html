@@ -67,6 +67,19 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
 .embed .top,.embed .intro .eyebrow,.embed .intro h1{display:none}
 *,*::before,*::after{animation:none!important}
 .cov{margin-top:10px;font-size:14px;color:var(--muted)}
+/* Exports */
+.head-tools{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
+.xp{position:relative}
+.xp-btn{width:32px;height:32px;display:grid;place-items:center;border:1px solid var(--border-strong);border-radius:3px;background:#fff;color:var(--muted);cursor:pointer}
+.xp-btn:hover,.xp-btn[aria-expanded="true"]{border-color:var(--accent);color:var(--accent)}
+.xp-menu{position:absolute;right:0;top:38px;z-index:950;min-width:200px;background:#fff;border:1px solid var(--border-strong);border-top:3px solid var(--accent);padding:4px 0}
+.xp-menu button{display:flex;justify-content:space-between;align-items:baseline;gap:16px;width:100%;font:inherit;font-size:13.5px;background:none;border:0;padding:9px 14px;cursor:pointer;color:var(--text);text-align:left}
+.xp-menu button small{font-family:var(--mono);font-size:11.5px;color:var(--muted)}
+.xp-menu button:hover,.xp-menu button:focus-visible{background:var(--tint);color:var(--accent);outline:none}
+.btn.rep{display:inline-flex;align-items:center;gap:8px;margin-left:auto;background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.rep:hover{background:var(--accent-hover);color:#fff}
+.btn.rep[disabled]{opacity:.6;cursor:default}
+.filters .count{order:9}.btn.rep{order:10}
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embed");</script>
 </head>
@@ -92,6 +105,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
     <div class="f"><label for="fTh">Thématique</label><select id="fTh"></select></div>
     <button class="btn" id="reset" type="button">Réinitialiser</button>
     <span class="count" id="count"></span>
+    <button class="btn rep" id="rep" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12.5h5M10 16h5"/></svg>Note de situation</button>
   </section>
 
   <div id="app" hidden>
@@ -105,26 +119,26 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   </section>
 
   <div class="grid2">
-    <section class="card">
+    <section class="card" data-exp="trend">
       <div class="card-head"><div><h2>Courbe de tendance</h2><p class="sub">Violences, réponses (médiation, arbitrage, opérations) et décès.</p></div>
       <div class="seg" id="segT"><button type="button" class="on" data-v="m">Mois</button><button type="button" data-v="a">Année</button></div></div>
       <div id="trend"></div>
       <div class="legend"><span><i style="background:var(--text)"></i>Violences</span><span><i style="background:var(--peace)"></i>Réponses</span><span><i style="background:var(--alert)"></i>Décès</span></div>
     </section>
-    <section class="card">
+    <section class="card" data-exp="themes">
       <div class="card-head"><div><h2>Thématiques dominantes</h2><p class="sub">Une thématique choisie filtre tout le tableau.</p></div></div>
       <div class="bars" id="themes"></div>
     </section>
   </div>
 
-  <section class="card">
+  <section class="card" data-exp="map">
     <div class="card-head"><div><h2>Carte des incidents et des foyers</h2><p class="sub">Chaque point est un événement géolocalisé ; les cercles délimitent les foyers détectés ci-dessous.</p></div>
     <div class="seg" id="segM"><button type="button" class="on" data-v="both">Événements et foyers</button><button type="button" data-v="pts">Événements</button><button type="button" data-v="fo">Foyers</button></div></div>
     <div id="map" role="region" aria-label="Carte des incidents"></div>
     <div class="legend"><span><i style="background:var(--alert)"></i>Violence (affrontement, attaque, criminalité)</span><span><i style="background:var(--peace)"></i>Réponse (médiation, arbitrage, prévention)</span><span><i style="background:#3B5B8C"></i>Opération militaire ou policière</span><span><i style="background:#8A94A0"></i>Autre</span></div>
   </section>
 
-  <section class="card">
+  <section class="card" data-exp="foyers">
     <div class="card-head"><div><h2>Foyers de conflit</h2><p class="sub">Regroupement géographique des événements (méthode DBSCAN) : un foyer réunit au moins le nombre d'événements indiqué, chacun à moins du rayon choisi d'un autre événement du foyer. Les événements isolés n'appartiennent à aucun foyer.</p></div>
     <div class="params"><div class="f"><label for="pR">Rayon</label><select id="pR"><option value="10">10 km</option><option value="15" selected>15 km</option><option value="20">20 km</option><option value="25">25 km</option></select></div>
     <div class="f"><label for="pM">Minimum</label><select id="pM"><option value="4">4 événements</option><option value="5" selected>5 événements</option><option value="6">6 événements</option><option value="8">8 événements</option></select></div></div></div>
@@ -134,12 +148,12 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   </section>
 
   <div class="grid2">
-    <section class="card">
+    <section class="card" data-exp="season">
       <div class="card-head"><div><h2>Saisonnalité des violences</h2><p class="sub">Événements violents par mois de l'année, toutes années de la sélection confondues.</p></div></div>
       <div id="season"></div>
       <p class="note" id="seasonNote"></p>
     </section>
-    <section class="card">
+    <section class="card" data-exp="esc">
       <div class="card-head"><div><h2>Escalade et réponse</h2><p class="sub">Conflits suivis par un numéro de séquence : délai entre le premier événement et la première réponse.</p></div></div>
       <div class="stats3" id="escStats"></div>
       <div id="escChart"></div>
@@ -147,19 +161,19 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   </div>
 
   <div class="grid2">
-    <section class="card">
+    <section class="card" data-exp="provinces">
       <div class="card-head"><div><h2>Gravité par province</h2><p class="sub">Volume, part des violences et bilan humain.</p></div></div>
       <div class="tbl"><table><thead><tr><th>Province</th><th class="n">Événements</th><th class="n">Violences</th><th class="n">Décès</th><th class="n">Blessés</th><th class="n">Décès par violence</th></tr></thead><tbody id="prBody"></tbody></table></div>
     </section>
-    <section class="card">
+    <section class="card" data-exp="dyads">
       <div class="card-head"><div><h2>Dyades d'acteurs</h2><p class="sub">Paires d'acteurs opposés dans les affrontements et les violences contre des civils.</p></div></div>
       <div class="tbl"><table><thead><tr><th>Acteur 1</th><th>Acteur 2</th><th class="n">Événements</th><th class="n">Décès</th></tr></thead><tbody id="dyBody"></tbody></table></div>
     </section>
   </div>
 
-  <section class="card">
-    <div class="card-head"><div><h2>Journal des événements</h2><p class="sub">Chaque événement avec sa source ; l'export reprend la sélection en cours.</p></div></div>
-    <div class="journal-tools"><input type="search" id="q" placeholder="Rechercher une localité, un acteur, un mot de la description"><button class="btn pri" id="exp" type="button">Exporter la sélection (CSV)</button></div>
+  <section class="card" data-exp="journal">
+    <div class="card-head"><div><h2>Journal des événements</h2><p class="sub">Chaque événement avec sa source. L'export reprend la sélection et la recherche en cours.</p></div></div>
+    <div class="journal-tools"><input type="search" id="q" placeholder="Rechercher une localité, un acteur, un mot de la description"></div>
     <div class="tbl"><table><thead><tr><th>Date</th><th>Lieu</th><th>Événement</th><th>Acteurs</th><th class="n">Décès</th><th class="n">Blessés</th></tr></thead><tbody id="jBody"></tbody></table></div>
     <div class="pager"><button class="btn" id="prev" type="button">Précédent</button><span id="page"></span><button class="btn" id="next" type="button">Suivant</button></div>
   </section>
@@ -270,6 +284,7 @@ function foyers(data) {
 
 /* ---------- Graphiques (SVG) ---------- */
 function lineChart(el, labels, series, h) {
+  DATA_OF[el.id] = { head: ["Période"].concat(series.map(function (s) { return s.n; })), rows: labels.map(function (l, i) { return [l].concat(series.map(function (s) { return s.v[i]; })); }) };
   var W = 640, H = h || 230, L = 34, R = 34, T = 12, B = 26, w = W - L - R, hh = H - T - B;
   var max1 = Math.max(1, Math.max.apply(null, series.filter(function (s) { return !s.right; }).map(function (s) { return Math.max.apply(null, s.v); })));
   var max2 = Math.max(1, Math.max.apply(null, series.filter(function (s) { return s.right; }).map(function (s) { return Math.max.apply(null, s.v); })));
@@ -288,6 +303,7 @@ function lineChart(el, labels, series, h) {
 }
 function barChart(el, labels, values, opts) {
   opts = opts || {};
+  DATA_OF[el.id] = { head: [opts.col || "Libellé", opts.val || "Événements"], rows: labels.map(function (l, i) { return [l, values[i]]; }) };
   var W = 560, H = opts.h || 200, L = 28, T = 10, B = 24, w = W - L - 8, hh = H - T - B, max = Math.max(1, Math.max.apply(null, values)), bw = w / labels.length;
   var g = '<svg viewBox="0 0 ' + W + " " + H + '" width="100%" role="img" aria-label="' + esc(opts.aria || "Histogramme") + '">';
   for (var t = 0; t <= 4; t++) { var yy = T + hh - t * hh / 4; g += '<line x1="' + L + '" x2="' + (W - 8) + '" y1="' + yy + '" y2="' + yy + '" stroke="#E3E7EC"/><text x="' + (L - 6) + '" y="' + (yy + 3) + '" text-anchor="end">' + Math.round(max * t / 4) + "</text>"; }
@@ -324,6 +340,7 @@ function renderTrend() {
 }
 function renderThemes() {
   var c = count(SEL, function (x) { return x.thematique || "Non renseignée"; }).slice(0, 8), max = c.length ? c[0][1] : 1;
+  DATA_OF.themes = { head: ["Thématique", "Événements"], rows: c.map(function (e) { return [e[0], e[1]]; }) };
   $("themes").innerHTML = c.map(function (e) { return '<div class="bar' + (F.th === e[0] ? " on" : "") + '" data-t="' + esc(e[0]) + '" role="button" tabindex="0"><div class="bar-top"><span>' + esc(e[0]) + "</span><b>" + e[1] + '</b></div><div class="bar-track"><div class="bar-fill" style="width:' + (e[1] / max * 100).toFixed(1) + '%"></div></div></div>'; }).join("") || '<p class="note">Aucune donnée.</p>';
   Array.prototype.forEach.call($("themes").querySelectorAll(".bar"), function (b) {
     var go = function () { var t = b.getAttribute("data-t"); if (t === "Non renseignée") return; F.th = F.th === t ? "" : t; $("fTh").value = F.th; update(); };
@@ -367,7 +384,7 @@ function renderSeason() {
   var v = new Array(12).fill(0);
   SEL.forEach(function (x) { if (kind(x.evenement) === "v") v[+x.date_evenement.slice(5, 7) - 1]++; });
   var tot = v.reduce(function (a, b) { return a + b; }, 0), order = v.map(function (n, i) { return [n, i]; }).sort(function (a, b) { return b[0] - a[0]; }), hi = order.slice(0, 2).filter(function (o) { return o[0] > 0; }).map(function (o) { return o[1]; });
-  barChart($("season"), MOIS, v, { hi: hi, aria: "Violences par mois" });
+  barChart($("season"), MOIS, v, { hi: hi, aria: "Violences par mois", col: "Mois", val: "Violences" });
   $("seasonNote").textContent = tot ? "Les deux mois les plus chargés, " + hi.map(function (i) { return MOIS_L[i]; }).join(" et ") + ", concentrent " + Math.round(hi.reduce(function (s, i) { return s + v[i]; }, 0) / tot * 100) + " % des " + tot + " violences de la sélection." : "Aucune violence dans la sélection.";
 }
 function renderEsc() {
@@ -388,7 +405,7 @@ function renderEsc() {
   $("escStats").innerHTML = "<div><b>" + total + "</b><span>conflits suivis</span></div><div><b>" + (total ? Math.round(lags.length / total * 100) : 0) + " %</b><span>ont reçu une réponse</span></div><div><b>" + (med == null ? "–" : med + " j") + "</b><span>délai médian avant réponse</span></div>";
   var bins = ["même jour", "1 j", "2 à 7 j", "8 à 30 j", "plus de 30 j"], vb = [0, 0, 0, 0, 0];
   lags.forEach(function (l) { vb[l === 0 ? 0 : l === 1 ? 1 : l <= 7 ? 2 : l <= 30 ? 3 : 4]++; });
-  barChart($("escChart"), bins, vb, { h: 170, aria: "Délai avant réponse" });
+  barChart($("escChart"), bins, vb, { h: 170, aria: "Délai avant réponse", col: "Délai avant réponse", val: "Conflits" });
   if (repris) $("escChart").insertAdjacentHTML("beforeend", '<p class="note">' + repris + " conflit" + (repris > 1 ? "s ont" : " a") + " connu de nouvelles violences après la première réponse.</p>");
 }
 function renderProvinces() {
@@ -435,7 +452,188 @@ $("pR").onchange = $("pM").onchange = function () { var fo = foyers(SEL); render
 $("q").oninput = function () { page = 0; renderJournal(); };
 $("prev").onclick = function () { page--; renderJournal(); };
 $("next").onclick = function () { page++; renderJournal(); };
-$("exp").onclick = exportCsv;
+
+/* ---------- Exports : images, données, rapport ---------- */
+var DATA_OF = {};
+var ICO_DL = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7.5 10.5 12 15l4.5-4.5M5 19.5h14"/></svg>';
+var MARK = '<g>' + [[8,8,.25,0],[24,8,.55,0],[40,8,1,0],[56,8,.55,0],[8,24,.55,0],[24,24,1,1],[40,24,1,0],[56,24,.25,0],[8,40,1,0],[24,40,1,0],[40,40,1,1],[56,40,.55,0],[8,56,.25,0],[24,56,.55,0],[40,56,1,0],[56,56,1,1]].map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="6" fill="' + (d[3] ? "#C8321F" : "#0E2A47") + '"' + (d[2] < 1 ? ' opacity="' + d[2] + '"' : "") + "/>"; }).join("") + "</g>";
+var today = function () { return new Date().toISOString().slice(0, 10); };
+var todayL = function () { var d = new Date(); return d.getDate() + " " + MOIS_L[d.getMonth()] + " " + d.getFullYear(); };
+function selText() {
+  return [F.an ? "année " + F.an : "toutes les années", F.pr ? F.pr : "toutes les provinces", F.ev ? F.ev : "tous les types d'événement", F.th ? "thématique " + F.th : "toutes les thématiques"].join(" · ");
+}
+function save(blob, name) { var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000); }
+function csvOf(head, rows) {
+  var cell = function (v) { v = v == null ? "" : typeof v === "number" ? String(v).replace(".", ",") : String(v); return /[";\n\r]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; };
+  return "﻿" + [head].concat(rows).map(function (r) { return r.map(cell).join(";"); }).join("\r\n");
+}
+var xlsxReady = null;
+function loadXlsx() {
+  if (window.XLSX) return Promise.resolve();
+  if (!xlsxReady) xlsxReady = new Promise(function (ok, ko) { var s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"; s.onload = ok; s.onerror = ko; document.head.appendChild(s); });
+  return xlsxReady;
+}
+function xlsxOf(title, head, rows, name) {
+  return loadXlsx().then(function () {
+    var meta = [[title], ["Sélection : " + selText()], ["Source : CRASH, visualisation Synergie Sahel, Chad Conflict and Violence Tracker. Export du " + todayL() + "."], []];
+    var ws = XLSX.utils.aoa_to_sheet(meta.concat([head]).concat(rows));
+    ws["!cols"] = head.map(function (h, i) { var w = rows.slice(0, 200).reduce(function (m, r) { return Math.max(m, String(r[i] == null ? "" : r[i]).length); }, String(h).length); return { wch: Math.min(Math.max(w + 2, 10), 60) }; });
+    var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Données"); XLSX.writeFile(wb, name);
+  });
+}
+function tableData(tbl) {
+  var head = Array.prototype.map.call(tbl.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+  var rows = Array.prototype.filter.call(tbl.querySelectorAll("tbody tr"), function (tr) { return tr.children.length === head.length; }).map(function (tr) {
+    return Array.prototype.map.call(tr.children, function (td) { var tg = td.querySelectorAll(".tag"); var t = (tg.length && !td.querySelector("b") ? Array.prototype.map.call(tg, function (s) { return s.textContent; }).join(", ") : td.innerText).replace(/\s+/g, " ").trim(); var n = t.replace(/ | |\s/g, "").replace(",", "."); return /^-?\d+(\.\d+)?$/.test(n) ? +n : t; });
+  });
+  return { head: head, rows: rows };
+}
+function themesSvg() {
+  var d = DATA_OF.themes; if (!d || !d.rows.length) return "";
+  var W = 640, rowH = 34, H = d.rows.length * rowH + 6, max = d.rows[0][1], L = 0;
+  var g = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="100%">';
+  d.rows.forEach(function (r, i) {
+    var y = i * rowH;
+    g += '<text x="0" y="' + (y + 13) + '" style="font-family:Plus Jakarta Sans,Arial,sans-serif;font-size:13px;fill:#14202E">' + esc(r[0]) + "</text>";
+    g += '<text x="' + W + '" y="' + (y + 13) + '" text-anchor="end">' + r[1] + "</text>";
+    g += '<rect x="0" y="' + (y + 19) + '" width="' + W + '" height="7" fill="#EEF1F5"/><rect x="0" y="' + (y + 19) + '" width="' + (r[1] / max * W).toFixed(1) + '" height="7" fill="#0E2A47"/>';
+  });
+  return g + "</svg>";
+}
+function legendSvg(card, y) {
+  var items = Array.prototype.map.call(card.querySelectorAll(".legend span"), function (s) { var i = s.querySelector("i"); return { c: i ? getComputedStyle(i).backgroundColor : "#0E2A47", t: s.textContent.trim() }; });
+  if (!items.length) return { svg: "", h: 0 };
+  var x = 0, g = "";
+  items.forEach(function (it) { g += '<circle cx="' + (x + 5) + '" cy="' + (y + 5) + '" r="5" fill="' + it.c + '"/><text x="' + (x + 16) + '" y="' + (y + 9.5) + '" class="lg">' + esc(it.t) + "</text>"; x += 30 + it.t.length * 7.6; });
+  return { svg: g, h: 26 };
+}
+/* Image mise en page : en-tête, sélection, graphique, légende, source */
+function composeSvg(card, inner) {
+  var W = 1200, P = 56, title = card.querySelector("h2").textContent, sub = (card.querySelector(".sub") || { textContent: "" }).textContent;
+  var vb = inner.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) || [0, 640, 230], cw = W - 2 * P, ch = Math.round(cw * +vb[2] / +vb[1]);
+  var subLines = wrap(sub, 120), chartY = 150 + subLines.length * 22, lgY = chartY + ch + 22, lg = legendSvg(card, lgY), H = lgY + lg.h + 66;
+  var chart = inner.replace(/<svg[^>]*>/, '<svg x="' + P + '" y="' + chartY + '" width="' + cw + '" height="' + ch + '" viewBox="0 0 ' + vb[1] + " " + vb[2] + '">');
+  return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' +
+    '<style>text{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:10.5px;fill:#4F5B69}.t{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:800;font-size:30px;fill:#0E2A47;letter-spacing:-.4px}.s,.lg,.f,.b{font-family:"Plus Jakarta Sans",Arial,sans-serif}.s{font-size:15px;fill:#4F5B69}.lg{font-size:13px;fill:#4F5B69}.f{font-size:12.5px;fill:#4F5B69}.b{font-size:13px;font-weight:700;fill:#0E2A47}</style>' +
+    '<rect width="' + W + '" height="' + H + '" fill="#fff"/><rect width="' + W + '" height="8" fill="#0E2A47"/>' +
+    '<g transform="translate(' + P + ',34) scale(.34)">' + MARK + '</g><text x="' + (P + 32) + '" y="50" class="b">Chad Conflict and Violence Tracker</text>' +
+    '<text x="' + P + '" y="108" class="t">' + esc(title) + "</text>" +
+    subLines.map(function (l, i) { return '<text x="' + P + '" y="' + (136 + i * 22) + '" class="s">' + esc(l) + "</text>"; }).join("") +
+    chart + '<g transform="translate(' + P + ',0)">' + lg.svg + "</g>" +
+    '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + (H - 44) + '" y2="' + (H - 44) + '" stroke="#E3E7EC"/>' +
+    '<text x="' + P + '" y="' + (H - 20) + '" class="f">Sélection : ' + esc(selText()) + "</text>" +
+    '<text x="' + (W - P) + '" y="' + (H - 20) + '" class="f" text-anchor="end">Source : CRASH · visualisation Synergie Sahel · ' + todayL() + "</text></svg>";
+}
+function wrap(s, n) { var w = String(s || "").split(" "), out = [], cur = ""; w.forEach(function (x) { if ((cur + " " + x).trim().length > n) { out.push(cur.trim()); cur = x; } else cur += " " + x; }); if (cur.trim()) out.push(cur.trim()); return out.slice(0, 2); }
+function svgToPng(svg, name) {
+  var m = svg.match(/width="(\d+)" height="(\d+)"/), W = +m[1], H = +m[2], img = new Image(), k = 2;
+  img.onload = function () { var c = document.createElement("canvas"); c.width = W * k; c.height = H * k; var x = c.getContext("2d"); x.scale(k, k); x.drawImage(img, 0, 0, W, H); c.toBlob(function (b) { save(b, name); }, "image/png"); };
+  img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+var EXPORTS = {
+  trend: { label: "courbe_tendance", img: function () { return $("trend").innerHTML; }, data: function () { return DATA_OF.trend; } },
+  themes: { label: "thematiques", img: themesSvg, data: function () { return DATA_OF.themes; } },
+  map: { label: "carte", data: function () { return { head: ["date", "province", "localité", "latitude", "longitude", "événement", "décès"], rows: SEL.filter(function (x) { return x.latitude != null; }).map(function (x) { return [x.date_evenement, x.province, x.localite || x.commune || "", x.latitude, x.longitude, x.evenement, x.morts || 0]; }) }; }, dataLabel: "Points géolocalisés" },
+  foyers: { label: "foyers", table: "foBody" },
+  season: { label: "saisonnalite", img: function () { return $("season").innerHTML; }, data: function () { return DATA_OF.season; } },
+  esc: { label: "escalade_reponse", img: function () { var s = $("escChart").querySelector("svg"); return s ? s.outerHTML : ""; }, data: function () { return DATA_OF.escChart; } },
+  provinces: { label: "gravite_provinces", table: "prBody" },
+  dyads: { label: "dyades_acteurs", table: "dyBody" },
+  journal: { label: "journal", data: function () { return journalFull(); }, dataLabel: "Journal" }
+};
+function journalFull() {
+  var cols = [["date_evenement", "date"], ["province", "province"], ["departement", "département"], ["commune", "commune"], ["localite", "localité"], ["latitude", "latitude"], ["longitude", "longitude"], ["evenement", "événement"], ["sous_evenement", "sous-événement"], ["thematique", "thématique"], ["sous_thematique", "sous-thématique"], ["acteur1", "acteur 1"], ["acteur2", "acteur 2"], ["morts", "morts"], ["blesses", "blessés"], ["kidnappes", "enlevés"], ["deplaces", "déplacés"], ["source", "source"], ["url", "lien"], ["description", "description"]];
+  return { head: cols.map(function (c) { return c[1]; }), rows: journalRows().map(function (x) { return cols.map(function (c) { return x[c[0]]; }); }) };
+}
+function dataFor(key) { var e = EXPORTS[key]; if (e.table) return tableData($(e.table).closest("table")); return e.data(); }
+function runExport(key, fmtx, card) {
+  var e = EXPORTS[key], base = "cvit_" + e.label + "_" + today(), title = card.querySelector("h2").textContent;
+  if (fmtx === "png" || fmtx === "svg") {
+    var inner = e.img(); if (!inner) return;
+    if (inner.indexOf("xmlns") < 0) inner = inner.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+    var svg = composeSvg(card, inner);
+    if (fmtx === "svg") save(new Blob([svg], { type: "image/svg+xml" }), base + ".svg"); else svgToPng(svg, base + ".png");
+    return;
+  }
+  var d = dataFor(key); if (!d) return;
+  if (fmtx === "csv") save(new Blob([csvOf(d.head, d.rows)], { type: "text/csv;charset=utf-8" }), base + ".csv");
+  if (fmtx === "xlsx") xlsxOf(title, d.head, d.rows, base + ".xlsx").catch(function () { save(new Blob([csvOf(d.head, d.rows)], { type: "text/csv;charset=utf-8" }), base + ".csv"); });
+}
+function setupExports() {
+  Array.prototype.forEach.call(document.querySelectorAll(".card[data-exp]"), function (card) {
+    var key = card.getAttribute("data-exp"), e = EXPORTS[key], head = card.querySelector(".card-head");
+    var items = [];
+    if (e.img) items.push(["png", "Image PNG"], ["svg", "Image SVG"]);
+    items.push(["xlsx", (e.dataLabel || (e.table ? "Tableau" : "Données")) + " Excel"], ["csv", (e.dataLabel || (e.table ? "Tableau" : "Données")) + " CSV"]);
+    var box = document.createElement("div"); box.className = "xp";
+    box.innerHTML = '<button type="button" class="xp-btn" aria-haspopup="true" aria-expanded="false" aria-label="Exporter : ' + esc(card.querySelector("h2").textContent) + '">' + ICO_DL + "</button>" +
+      '<div class="xp-menu" role="menu" hidden>' + items.map(function (it) { return '<button type="button" role="menuitem" data-f="' + it[0] + '"><span>' + it[1] + '</span><small>.' + it[0] + "</small></button>"; }).join("") + "</div>";
+    var tools = head.querySelector(".seg, .params"); if (tools) { var w = document.createElement("div"); w.className = "head-tools"; tools.parentNode.insertBefore(w, tools); w.appendChild(tools); w.appendChild(box); } else head.appendChild(box);
+    var btn = box.querySelector(".xp-btn"), menu = box.querySelector(".xp-menu");
+    var close = function () { menu.hidden = true; btn.setAttribute("aria-expanded", "false"); };
+    btn.onclick = function (ev) { ev.stopPropagation(); var open = menu.hidden; document.querySelectorAll(".xp-menu").forEach(function (m) { m.hidden = true; }); menu.hidden = !open; btn.setAttribute("aria-expanded", String(open)); if (open) menu.querySelector("button").focus(); };
+    menu.onclick = function (ev) { var b = ev.target.closest("button"); if (!b) return; close(); runExport(key, b.getAttribute("data-f"), card); };
+    menu.onkeydown = function (ev) { if (ev.key === "Escape") { close(); btn.focus(); } };
+  });
+  document.addEventListener("click", function () { document.querySelectorAll(".xp-menu").forEach(function (m) { m.hidden = true; }); });
+}
+
+/* ---------- Rapport : note de situation imprimable en PDF ---------- */
+function plur(n, s, p) { return fmt(n) + " " + (n > 1 ? p : s); }
+function reportHtml() {
+  var morts = sum(SEL, "morts"), fo = foyers(SEL), first = SEL.length ? SEL[0].date_evenement : null, last = SEL.length ? SEL[SEL.length - 1].date_evenement : null;
+  var provs = count(SEL, function (x) { return x.province; }), dprov = {}; SEL.forEach(function (x) { dprov[x.province] = (dprov[x.province] || 0) + (x.morts || 0); });
+  var th = count(SEL, function (x) { return x.thematique; }), dth = {}; SEL.forEach(function (x) { dth[x.thematique] = (dth[x.thematique] || 0) + (x.morts || 0); });
+  var viol = SEL.filter(function (x) { return kind(x.evenement) === "v"; }).length, rep = SEL.filter(function (x) { return kind(x.evenement) === "r"; }).length;
+  var pct = function (a, b) { return b ? Math.round(a / b * 100) : 0; };
+  var lecture = [];
+  if (SEL.length) lecture.push(plur(SEL.length, "événement", "événements") + " et " + plur(morts, "décès", "décès") + " sont recensés du " + fdate(first) + " au " + fdate(last) + ".");
+  if (provs.length > 1) lecture.push("Le " + provs[0][0] + " réunit " + pct(provs[0][1], SEL.length) + " % des événements et " + pct(dprov[provs[0][0]], morts) + " % des décès.");
+  if (th.length) lecture.push("La thématique « " + th[0][0] + " » compte " + pct(th[0][1], SEL.length) + " % des événements et " + pct(dth[th[0][0]] || 0, morts) + " % des décès.");
+  lecture.push("On compte " + plur(rep, "réponse de paix", "réponses de paix") + " (médiations, arbitrages, campagnes) pour " + plur(viol, "violence", "violences") + ".");
+  var sn = $("seasonNote").textContent; if (sn && SEL.length) lecture.push(sn);
+  lecture.push(plur(fo.list.length, "foyer est détecté", "foyers sont détectés") + ", dont " + fo.list.filter(function (f) { return f.actif; }).length + " actifs dans les six derniers mois de données.");
+  var kpi = [["Événements", fmt(SEL.length)], ["Décès", fmt(morts)], ["Blessés", fmt(sum(SEL, "blesses"))], ["Personnes déplacées", fmt(sum(SEL, "deplaces"))], ["Localités touchées", $("kLo").textContent], ["Foyers actifs", $("kFo").textContent]];
+  var tbl = function (id, max) { var d = tableData($(id).closest("table")); return '<table><thead><tr>' + d.head.map(function (h) { return "<th>" + esc(h) + "</th>"; }).join("") + "</tr></thead><tbody>" + d.rows.slice(0, max || 99).map(function (r) { return "<tr>" + r.map(function (c) { return typeof c === "number" ? '<td class="n">' + (c % 1 ? String(c).replace(".", ",") : fmt(c)) + "</td>" : "<td>" + esc(c) + "</td>"; }).join("") + "</tr>"; }).join("") + "</tbody></table>"; };
+  var fig = function (n, t, svg, note) { return '<figure><figcaption><b>Figure ' + n + "</b> " + esc(t) + "</figcaption>" + svg + (note ? '<p class="fn">' + esc(note) + "</p>" : "") + "</figure>"; };
+  var trendSvg = $("trend").innerHTML, seasonSvg = $("season").innerHTML, escSvg = ($("escChart").querySelector("svg") || { outerHTML: "" }).outerHTML;
+  return '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>C-VIT_note_de_situation_' + today() + '</title>' +
+  '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet"><style>' +
+  '@page{size:A4;margin:16mm 16mm 18mm;@bottom-left{content:"Chad Conflict and Violence Tracker · note de situation du ' + todayL() + '";font:8.5pt "Plus Jakarta Sans",Arial,sans-serif;color:#4F5B69}@bottom-right{content:counter(page) " / " counter(pages);font:8.5pt "Plus Jakarta Sans",Arial,sans-serif;color:#4F5B69}}' +
+  '@page :first{margin-top:0}*{box-sizing:border-box}body{margin:0;font-family:"Plus Jakarta Sans",Arial,sans-serif;color:#14202E;font-size:10pt;line-height:1.5;-webkit-print-color-adjust:exact;print-color-adjust:exact}' +
+  '.cover{background:#0E2A47;color:#fff;margin:0 -16mm 0;padding:16mm 16mm 12mm}.cover .mk{display:flex;align-items:center;gap:10px;font-weight:700;font-size:10pt}.cover .mk svg{width:22px;height:22px;background:#fff;padding:3px}' +
+  '.cover h1{font-size:26pt;line-height:1.08;letter-spacing:-.02em;margin:14mm 0 5mm;font-weight:800;max-width:15em}.cover p{margin:0;color:#C9D3DF;font-size:10.5pt}' +
+  '.band{display:grid;grid-template-columns:repeat(6,1fr);background:#C9D3DF;margin:0 -16mm;padding:6mm 16mm}.band div{padding-right:3mm}.band b{display:block;font-size:17pt;font-weight:800;color:#0E2A47;letter-spacing:-.02em;line-height:1.1}.band span{font-size:8.5pt;color:#26313D}' +
+  'h2{font-size:13pt;font-weight:800;color:#0E2A47;letter-spacing:-.01em;margin:9mm 0 3mm;break-after:avoid}ul.lect{margin:0;padding:0;list-style:none}ul.lect li{padding:2.2mm 0;border-top:1px solid #E3E7EC}ul.lect li:last-child{border-bottom:1px solid #E3E7EC}' +
+  'figure{margin:0 0 6mm;break-inside:avoid}figcaption{font-size:9.5pt;margin-bottom:2mm}figcaption b{color:#0E2A47;margin-right:4px}figure svg{width:100%;height:auto}svg text{font-family:"Geist Mono",monospace;font-size:10.5px;fill:#4F5B69}.fn{font-size:8.5pt;color:#4F5B69;margin:1mm 0 0}' +
+  '.two{display:grid;grid-template-columns:1fr 1fr;gap:8mm}table{width:100%;border-collapse:collapse;font-size:8.8pt;break-inside:auto}th{text-align:left;font-weight:600;color:#4F5B69;border-bottom:1.2px solid #0E2A47;padding:1.6mm 2mm}td{padding:1.6mm 2mm;border-bottom:1px solid #E3E7EC;vertical-align:top}td.n{text-align:right;font-family:"Geist Mono",monospace}tr{break-inside:avoid}' +
+  '.meth{background:#EBEFF4;padding:5mm 6mm;margin-top:8mm;font-size:9pt;color:#26313D;break-inside:avoid}.meth b{color:#0E2A47}' +
+  '</style></head><body>' +
+  '<section class="cover"><div class="mk"><svg viewBox="0 0 64 64">' + MARK + '</svg>Chad Conflict and Violence Tracker</div><h1>Note de situation sur les conflits au Tchad</h1><p>Sélection : ' + esc(selText()) + "</p><p>Données du " + (first ? fdate(first) + " au " + fdate(last) : "–") + " · document produit le " + todayL() + "</p></section>" +
+  '<section class="band">' + kpi.map(function (k) { return "<div><b>" + k[1] + "</b><span>" + k[0] + "</span></div>"; }).join("") + "</section>" +
+  "<h2>Ce que montrent les données</h2><ul class=\"lect\">" + lecture.map(function (l) { return "<li>" + esc(l) + "</li>"; }).join("") + "</ul>" +
+  "<h2>Évolution</h2>" + fig(1, "Violences, réponses et décès (" + (trendMode === "m" ? "par mois" : "par année") + ")", trendSvg, "Courbe noire : violences · verte : réponses · rouge : décès (échelle de droite).") +
+  '<div class="two">' + fig(2, "Saisonnalité des violences", seasonSvg) + fig(3, "Délai entre le premier événement et la première réponse", escSvg) + "</div>" +
+  "<h2>Thématiques</h2>" + fig(4, "Thématiques dominantes, en nombre d'événements", themesSvg()) +
+  "<h2>Gravité par province</h2>" + tbl("prBody") +
+  "<h2>Foyers de conflit</h2>" + tbl("foBody", 12) +
+  "<h2>Dyades d'acteurs</h2>" + tbl("dyBody") +
+  '<div class="meth"><b>Méthode et sources.</b> Événements collectés par le CRASH (Centre de recherches en anthropologie et sciences humaines, N\'Djaména) et par les relais du Chad Conflict and Violence Tracker, validés par l\'administrateur avant publication ; visualisation Synergie Sahel. Les foyers sont détectés par regroupement géographique (DBSCAN, rayon ' + $("pR").value + " km, minimum " + $("pM").value + " événements). Les données actuelles couvrent le Logone Oriental, le Mandoul et le Moyen-Chari ; la couverture s'étend aux 23 provinces à partir de 2027. Données partielles : les chiffres décrivent les événements rapportés. Tableau de bord en ligne : cvit.synergiesahel.org.</div>" +
+  "</body></html>";
+}
+function printReport() {
+  if (!SEL.length) return;
+  var b = $("rep"); b.disabled = true; var old = b.innerHTML; b.textContent = "Préparation…";
+  var f = document.createElement("iframe"); f.setAttribute("aria-hidden", "true"); f.style.cssText = "position:fixed;right:0;bottom:0;width:0;height:0;border:0";
+  document.body.appendChild(f);
+  f.onload = function () {
+    var w = f.contentWindow, go = function () { w.focus(); w.print(); b.disabled = false; b.innerHTML = old; setTimeout(function () { f.remove(); }, 60000); };
+    (w.document.fonts && w.document.fonts.ready ? w.document.fonts.ready : Promise.resolve()).then(function () { setTimeout(go, 150); });
+  };
+  f.srcdoc = reportHtml();
+}
+$("rep").onclick = printReport;
+setupExports();
 
 load().then(function (rows) {
   ALL = rows.filter(function (x) { return x.date_evenement; });
