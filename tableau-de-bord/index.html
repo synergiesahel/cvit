@@ -13,7 +13,7 @@
 :root{--bg:#fff;--tint:#EEF1F5;--border:#E3E7EC;--border-strong:#CBD2DA;--text:#14202E;--muted:#4F5B69;--accent:#0E2A47;--accent-hover:#0A1E33;--soft:rgba(14,42,71,.07);--alert:#C8321F;--peace:#2E7D4F;--ocre:#C27A2C;--r:3px;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace;--max:1180px}
 *{box-sizing:border-box}html,body{margin:0}body{font-family:var(--font);color:var(--text);background:var(--bg);font-size:15.5px;-webkit-font-smoothing:antialiased}
 a{color:inherit}h1,h2,h3,p{margin:0}
-.top{position:sticky;top:0;z-index:1000;background:rgba(255,255,255,.94);border-bottom:1px solid var(--border)}
+.top{position:sticky;top:0;z-index:1000;background:#fff;border-bottom:1px solid var(--border)}
 .top-in{max-width:var(--max);margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:22px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
 .brand-mark{width:30px;height:30px;border-radius:3px;background:var(--accent);color:#FFF8EF;display:grid;place-items:center}.brand-mark svg{width:18px;height:18px}
@@ -350,7 +350,8 @@ function renderThemes() {
 function renderMap(fo) {
   if (!map) {
     map = L.map("map", { scrollWheelZoom: false }).setView([8.9, 17.2], 7);
-    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", { maxZoom: 16, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>' }).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16, attribution: "Fond de carte &copy; Esri, HERE, Garmin, &copy; contributeurs OpenStreetMap" }).addTo(map);
+    L.tileLayer("https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}", { maxZoom: 16 }).addTo(map);
     layerPts = L.layerGroup().addTo(map); layerFo = L.layerGroup().addTo(map);
   }
   layerPts.clearLayers(); layerFo.clearLayers();
