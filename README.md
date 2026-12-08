@@ -8,7 +8,9 @@ Plateforme de Synergie Sahel, anciennement nommée Synex, publiée sur https://w
 - Une saisie de relais n'apparaît dans le tableau de bord qu'après validation par l'administrateur.
 - Les chiffres de la page Aperçu (378 événements, 135 localités, 50 acteurs, 383 décès, bilans par province) viennent de l'ancien tableau de bord : les mettre à jour à partir du nouveau une fois le fichier du CRASH importé.
 
-## Couverture
+## Couverture et collecte
 
-- Données actuelles : Logone Oriental, Mandoul et Moyen-Chari (mai 2021 à février 2026).
-- À partir de 2027 : les 23 provinces du Tchad. Mettre à jour la page Impact, le bloc de couverture du tableau de bord et les paliers de l'Aperçu quand les données nationales arrivent.
+- Le site est national : il présente la veille sur les 23 provinces du Tchad.
+- À partir du 1er janvier 2027 : données collectées par le C-VIT, par son réseau de relais, avec validation par l'administrateur.
+- Série historique : Logone Oriental, Mandoul et Moyen-Chari (mai 2021 à février 2026), collectée par le CRASH.
+- Les analyses de la page Impact et les chiffres de l'Aperçu portent encore sur la série historique : les étendre aux 23 provinces quand les données de 2027 sont validées.

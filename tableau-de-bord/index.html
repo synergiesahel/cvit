@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tableau de bord des conflits | Chad Conflict and Violence Tracker</title>
-<meta name="description" content="Tableau de bord du Chad Conflict and Violence Tracker : incidents de conflit au Tchad collectés par le CRASH, trois provinces dans les données actuelles et tout le pays à partir de 2027, foyers, saisonnalité, escalade, journal et export.">
+<meta name="description" content="Tableau de bord du Chad Conflict and Violence Tracker : incidents de conflit dans les 23 provinces du Tchad, collectés par le C-VIT à partir du 1er janvier 2027, avec la série historique du CRASH sur trois provinces de 2021 à 2026, foyers, saisonnalité, escalade, journal et export.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%230E2A47'/%3E%3Cg transform='translate%288 8%29'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='8' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='24' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='40' cy='24' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='24' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='8' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='24' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='40' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='56' cy='40' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='56' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='56' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='56' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='56' r='6' fill='%23FF6B4A'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -94,8 +94,8 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   <section class="intro">
     <p class="eyebrow">Tableau de bord</p>
     <h1>Les conflits au Tchad, événement par événement</h1>
-    <p class="lede" id="lede">Incidents collectés par le CRASH et par le réseau de relais, publiés après validation. Chargement des données…</p>
-    <p class="cov">Données actuelles : Logone Oriental, Mandoul et Moyen-Chari. À partir de 2027 : les 23 provinces du pays.</p>
+    <p class="lede" id="lede">Incidents collectés par le C-VIT à partir du 1er janvier 2027 et par le CRASH de 2021 à 2026, publiés après validation. Chargement des données…</p>
+    <p class="cov">Couverture : les 23 provinces à partir du 1er janvier 2027. Série historique de 2021 à 2026 : Logone Oriental, Mandoul et Moyen-Chari.</p>
   </section>
 
   <section class="filters" aria-label="Filtres">
@@ -180,7 +180,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
   </div>
   <p class="loading" id="loading">Chargement des données validées…</p>
 
-  <footer>Données collectées par le CRASH (Centre de recherches en anthropologie et sciences humaines, N'Djaména) et par les relais du Chad Conflict and Violence Tracker, validées par l'administrateur avant publication. Visualisation : Synergie Sahel. Les relais saisissent les nouveaux incidents depuis l'<a target="_top" href="../relais/">espace relais</a>.</footer>
+  <footer>Données collectées par le C-VIT (Chad Conflict and Violence Tracker) et ses relais à partir du 1er janvier 2027, et par le CRASH (Centre de recherches en anthropologie et sciences humaines, N'Djaména) de 2021 à 2026, validées par l'administrateur avant publication. Visualisation : Synergie Sahel. Les relais saisissent les nouveaux incidents depuis l'<a target="_top" href="../relais/">espace relais</a>.</footer>
 </main>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -476,7 +476,7 @@ function loadXlsx() {
 }
 function xlsxOf(title, head, rows, name) {
   return loadXlsx().then(function () {
-    var meta = [[title], ["Sélection : " + selText()], ["Source : CRASH, visualisation Synergie Sahel, Chad Conflict and Violence Tracker. Export du " + todayL() + "."], []];
+    var meta = [[title], ["Sélection : " + selText()], ["Source : C-VIT à partir du 1er janvier 2027, CRASH de 2021 à 2026 ; visualisation Synergie Sahel, Chad Conflict and Violence Tracker. Export du " + todayL() + "."], []];
     var ws = XLSX.utils.aoa_to_sheet(meta.concat([head]).concat(rows));
     ws["!cols"] = head.map(function (h, i) { var w = rows.slice(0, 200).reduce(function (m, r) { return Math.max(m, String(r[i] == null ? "" : r[i]).length); }, String(h).length); return { wch: Math.min(Math.max(w + 2, 10), 60) }; });
     var wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Données"); XLSX.writeFile(wb, name);
@@ -523,7 +523,7 @@ function composeSvg(card, inner) {
     chart + '<g transform="translate(' + P + ',0)">' + lg.svg + "</g>" +
     '<line x1="' + P + '" x2="' + (W - P) + '" y1="' + (H - 44) + '" y2="' + (H - 44) + '" stroke="#E3E7EC"/>' +
     '<text x="' + P + '" y="' + (H - 20) + '" class="f">Sélection : ' + esc(selText()) + "</text>" +
-    '<text x="' + (W - P) + '" y="' + (H - 20) + '" class="f" text-anchor="end">Source : CRASH · visualisation Synergie Sahel · ' + todayL() + "</text></svg>";
+    '<text x="' + (W - P) + '" y="' + (H - 20) + '" class="f" text-anchor="end">Source : C-VIT et CRASH · visualisation Synergie Sahel · ' + todayL() + "</text></svg>";
 }
 function wrap(s, n) { var w = String(s || "").split(" "), out = [], cur = ""; w.forEach(function (x) { if ((cur + " " + x).trim().length > n) { out.push(cur.trim()); cur = x; } else cur += " " + x; }); if (cur.trim()) out.push(cur.trim()); return out.slice(0, 2); }
 function svgToPng(svg, name) {
@@ -619,7 +619,7 @@ function reportHtml() {
   "<h2>Gravité par province</h2>" + tbl("prBody") +
   "<h2>Foyers de conflit</h2>" + tbl("foBody", 12) +
   "<h2>Dyades d'acteurs</h2>" + tbl("dyBody") +
-  '<div class="meth"><b>Méthode et sources.</b> Événements collectés par le CRASH (Centre de recherches en anthropologie et sciences humaines, N\'Djaména) et par les relais du Chad Conflict and Violence Tracker, validés par l\'administrateur avant publication ; visualisation Synergie Sahel. Les foyers sont détectés par regroupement géographique (DBSCAN, rayon ' + $("pR").value + " km, minimum " + $("pM").value + " événements). Les données actuelles couvrent le Logone Oriental, le Mandoul et le Moyen-Chari ; la couverture s'étend aux 23 provinces à partir de 2027. Données partielles : les chiffres décrivent les événements rapportés. Tableau de bord en ligne : cvit.synergiesahel.org.</div>" +
+  '<div class="meth"><b>Méthode et sources.</b> Événements collectés par le C-VIT (Chad Conflict and Violence Tracker) et ses relais à partir du 1er janvier 2027, et par le CRASH (Centre de recherches en anthropologie et sciences humaines, N\'Djaména) de 2021 à 2026, validés par l\'administrateur avant publication ; visualisation Synergie Sahel. Les foyers sont détectés par regroupement géographique (DBSCAN, rayon ' + $("pR").value + " km, minimum " + $("pM").value + " événements). La couverture porte sur les 23 provinces à partir du 1er janvier 2027 ; la série historique, de 2021 à 2026, couvre le Logone Oriental, le Mandoul et le Moyen-Chari. Données partielles : les chiffres décrivent les événements rapportés. Tableau de bord en ligne : cvit.synergiesahel.org.</div>" +
   "</body></html>";
 }
 function printReport() {
@@ -639,7 +639,7 @@ setupExports();
 load().then(function (rows) {
   ALL = rows.filter(function (x) { return x.date_evenement; });
   var last = ALL.length ? ALL[ALL.length - 1].date_evenement : null;
-  $("lede").textContent = "Incidents collectés par le CRASH et par le réseau de relais, publiés après validation par l'administrateur. " + fmt(ALL.length) + " événements" + (last ? ", du " + fdate(ALL[0].date_evenement) + " au " + fdate(last) : "") + ".";
+  $("lede").textContent = "Incidents collectés par le C-VIT à partir du 1er janvier 2027 et par le CRASH de 2021 à 2026, publiés après validation par l'administrateur. " + fmt(ALL.length) + " événements" + (last ? ", du " + fdate(ALL[0].date_evenement) + " au " + fdate(last) : "") + ".";
   $("loading").hidden = true; $("app").hidden = false;
   initFilters(); update(); setTimeout(function () { map.invalidateSize(); }, 50);
 }).catch(function (e) {
