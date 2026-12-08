@@ -60,6 +60,8 @@ td{padding:9px 10px;border-bottom:1px solid var(--border);vertical-align:top}td.
 .journal-tools{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}.journal-tools input{flex:1;min-width:220px}
 .desc{color:var(--muted);font-size:13px;line-height:1.5;margin-top:4px;max-width:70ch}
 .pager{display:flex;gap:8px;align-items:center;justify-content:flex-end;margin-top:12px;font-size:13px;color:var(--muted)}
+.ia p.t{font-size:15px;line-height:1.65;max-width:78ch;margin-top:10px}
+.ia p.t:first-child{margin-top:0}
 .note{font-size:12.5px;color:var(--muted);line-height:1.6;margin-top:10px}
 .loading{padding:60px 0;text-align:center;color:var(--muted)}
 
@@ -155,22 +157,28 @@ body{overflow-x:clip}
     <div class="kpi"><b id="kFo">0</b><span>foyers actifs</span></div>
   </section>
 
+  <section class="card ia" id="ia" hidden>
+    <div class="card-head"><div><h2>Analyse par IA</h2><p class="sub">Un texte court, rédigé par Claude (Anthropic) à partir des seuls chiffres des filtres choisis. À relire avant tout usage externe.</p></div>
+    <button class="btn" id="iaBtn" type="button">Rédiger l'analyse</button></div>
+    <div id="iaOut" aria-live="polite"></div>
+  </section>
+
   <div class="grid2">
     <section class="card" data-exp="trend">
-      <div class="card-head"><div><h2>Courbe de tendance</h2><p class="sub">Violences, réponses (médiation, arbitrage, opérations) et décès.</p></div>
+      <div class="card-head"><div><h2>Évolution dans le temps</h2><p class="sub">Nombre de violences, de réponses (médiation, arbitrage, intervention des forces de l'ordre) et de décès, par mois ou par année.</p></div>
       <div class="seg" id="segT"><button type="button" class="on" data-v="m">Mois</button><button type="button" data-v="a">Année</button></div></div>
       <div id="trend"></div>
       <div class="legend"><span><i style="background:var(--text)"></i>Violences</span><span><i style="background:var(--peace)"></i>Réponses</span><span><i style="background:var(--alert)"></i>Décès</span></div>
     </section>
     <section class="card" data-exp="themes">
-      <div class="card-head"><div><h2>Thématiques dominantes</h2><p class="sub">Une thématique choisie filtre tout le tableau.</p></div></div>
+      <div class="card-head"><div><h2>Thématiques les plus fréquentes</h2><p class="sub">Cliquez sur une thématique pour ne garder que ses événements dans tout le tableau de bord.</p></div></div>
       <div class="bars" id="themes"></div>
     </section>
   </div>
 
   <div class="band band--map">
   <section class="card" data-exp="map">
-    <div class="card-head"><div><h2>Carte des incidents et des foyers</h2><p class="sub">Un affichage à la fois : intensité par district sanitaire, événements un par un ou foyers détectés ci-dessous.</p></div>
+    <div class="card-head"><div><h2>Carte des événements</h2><p class="sub">Trois vues au choix : le nombre d'événements par district sanitaire, chaque événement à son emplacement, ou les foyers décrits plus bas.</p></div>
     <div class="seg" id="segM"><button type="button" class="on" data-v="ds">Districts sanitaires</button><button type="button" data-v="pts">Événements</button><button type="button" data-v="fo">Foyers</button></div></div>
     <div id="map" role="region" aria-label="Carte des incidents"></div>
     <div class="legend" id="mapLeg"></div>
@@ -179,23 +187,23 @@ body{overflow-x:clip}
   </div>
 
   <section class="card" data-exp="foyers">
-    <div class="card-head"><div><h2>Foyers de conflit</h2><p class="sub">Regroupement géographique des événements (méthode DBSCAN) : un foyer réunit au moins le nombre d'événements indiqué, chacun à moins du rayon choisi d'un autre événement du foyer. Les événements isolés n'appartiennent à aucun foyer.</p></div>
-    <div class="params"><div class="f"><label for="pR">Rayon</label><select id="pR"><option value="10">10 km</option><option value="15" selected>15 km</option><option value="20">20 km</option><option value="25">25 km</option></select></div>
-    <div class="f"><label for="pM">Minimum</label><select id="pM"><option value="4">4 événements</option><option value="5" selected>5 événements</option><option value="6">6 événements</option><option value="8">8 événements</option></select></div></div></div>
+    <div class="card-head"><div><h2>Foyers de conflit</h2><p class="sub">Un foyer est une zone où plusieurs événements ont eu lieu près les uns des autres. Deux réglages : la distance maximale entre deux événements voisins et le nombre d'événements à partir duquel on parle de foyer.</p></div>
+    <div class="params"><div class="f"><label for="pR">Distance entre voisins</label><select id="pR"><option value="10">10 km</option><option value="15" selected>15 km</option><option value="20">20 km</option><option value="25">25 km</option></select></div>
+    <div class="f"><label for="pM">À partir de</label><select id="pM"><option value="4">4 événements</option><option value="5" selected>5 événements</option><option value="6">6 événements</option><option value="8">8 événements</option></select></div></div></div>
     <div class="stats3" id="foStats"></div>
     <div class="tbl"><table><thead><tr><th>Foyer</th><th>Province</th><th class="n">Événements</th><th class="n">Décès</th><th>Période</th><th>Thématique dominante</th><th>Profil</th></tr></thead><tbody id="foBody"></tbody></table></div>
-    <p class="note">Profils : « meurtrier » au-delà d'un décès par événement ou de 20 décès ; « récurrent » quand le foyer est actif sur au moins trois années distinctes ; « médiation suivie » quand les réponses (médiation, arbitrage, prévention) dépassent 40 % des événements ; « actif » quand le dernier événement date de moins de six mois avant la donnée la plus récente.</p>
+    <p class="note">Comment lire les profils. Meurtrier : plus d'un décès par événement en moyenne, ou plus de 20 décès au total. Récurrent : des événements sur au moins trois années différentes. Médiation suivie : plus de 4 événements sur 10 sont des médiations, des arbitrages ou des actions de prévention. Actif : le dernier événement a moins de six mois par rapport aux données les plus récentes. Ponctuel : aucun de ces cas.</p>
   </section>
 
   <div class="band">
   <div class="grid2">
     <section class="card" data-exp="season">
-      <div class="card-head"><div><h2>Saisonnalité des violences</h2><p class="sub">Événements violents par mois de l'année, toutes années de la sélection confondues.</p></div></div>
+      <div class="card-head"><div><h2>Les mois où les violences sont les plus nombreuses</h2><p class="sub">Nombre de violences pour chaque mois de l'année, toutes années additionnées.</p></div></div>
       <div id="season"></div>
       <p class="note" id="seasonNote"></p>
     </section>
     <section class="card" data-exp="esc">
-      <div class="card-head"><div><h2>Escalade et réponse</h2><p class="sub">Conflits suivis par un numéro de séquence : délai entre le premier événement et la première réponse.</p></div></div>
+      <div class="card-head"><div><h2>Temps de réponse après le début d'un conflit</h2><p class="sub">Pour chaque conflit suivi d'un événement à l'autre : nombre de jours entre le premier événement et la première réponse (médiation, arbitrage ou intervention des forces de l'ordre).</p></div></div>
       <div class="stats3" id="escStats"></div>
       <div id="escChart"></div>
     </section>
@@ -204,18 +212,18 @@ body{overflow-x:clip}
 
   <div class="grid2">
     <section class="card" data-exp="provinces">
-      <div class="card-head"><div><h2>Gravité par province</h2><p class="sub">Volume, part des violences et bilan humain.</p></div></div>
+      <div class="card-head"><div><h2>Bilan par province</h2><p class="sub">Nombre d'événements, de violences, de décès et de blessés dans chaque province.</p></div></div>
       <div class="tbl"><table><thead><tr><th>Province</th><th class="n">Événements</th><th class="n">Violences</th><th class="n">Décès</th><th class="n">Blessés</th><th class="n">Décès par violence</th></tr></thead><tbody id="prBody"></tbody></table></div>
     </section>
     <section class="card" data-exp="dyads">
-      <div class="card-head"><div><h2>Dyades d'acteurs</h2><p class="sub">Paires d'acteurs opposés dans les affrontements et les violences contre des civils.</p></div></div>
+      <div class="card-head"><div><h2>Qui affronte qui</h2><p class="sub">Les acteurs le plus souvent opposés dans les affrontements et les violences contre des civils.</p></div></div>
       <div class="tbl"><table><thead><tr><th>Acteur 1</th><th>Acteur 2</th><th class="n">Événements</th><th class="n">Décès</th></tr></thead><tbody id="dyBody"></tbody></table></div>
     </section>
   </div>
 
   <div class="band band--dark">
   <section class="card" data-exp="journal">
-    <div class="card-head"><div><h2>Journal des événements</h2><p class="sub">Chaque événement avec sa source. L'export reprend la sélection et la recherche en cours.</p></div></div>
+    <div class="card-head"><div><h2>Liste des événements</h2><p class="sub">Chaque événement avec sa source. Le fichier exporté contient les événements filtrés et recherchés ici.</p></div></div>
     <div class="journal-tools"><input type="search" id="q" placeholder="Rechercher une localité, un acteur, un mot de la description"></div>
     <div class="tbl"><table><thead><tr><th>Date</th><th>Lieu</th><th>Événement</th><th>Acteurs</th><th class="n">Décès</th><th class="n">Blessés</th></tr></thead><tbody id="jBody"></tbody></table></div>
     <div class="pager"><button class="btn" id="prev" type="button">Précédent</button><span id="page"></span><button class="btn" id="next" type="button">Suivant</button></div>
@@ -360,7 +368,24 @@ function barChart(el, labels, values, opts) {
 }
 
 /* ---------- Rendu ---------- */
+/* ---------- Analyse par IA : la clé reste dans la fonction Supabase « analyse-ia » ---------- */
+var IA_URL = SUPABASE_URL + "/functions/v1/analyse-ia", IA_H = { apikey: SUPABASE_KEY, Authorization: "Bearer " + SUPABASE_KEY, "Content-Type": "application/json" };
+function iaMsg(t) { var p = document.createElement("p"); p.className = "note"; p.textContent = t; $("iaOut").replaceChildren(p); }
+function iaReset() { if ($("iaOut").childNodes.length) iaMsg("Les filtres ont changé. Relancez l'analyse pour la nouvelle sélection."); }
+function iaInit() {
+  fetch(IA_URL, { headers: IA_H }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) { if (j.actif) $("ia").hidden = false; }).catch(function () {});
+  $("iaBtn").onclick = function () {
+    var b = this; b.disabled = true; iaMsg("Rédaction en cours…");
+    fetch(IA_URL, { method: "POST", headers: IA_H, body: JSON.stringify(F) }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j.texte) { iaMsg(j.erreur || "L'analyse n'a pas pu être rédigée."); return; }
+      var out = j.texte.split(/\n+/).filter(function (x) { return x.trim(); }).map(function (x) { var p = document.createElement("p"); p.className = "t"; p.textContent = x.trim(); return p; });
+      var n = document.createElement("p"); n.className = "note"; n.textContent = "Analyse rédigée par un modèle d'IA sur " + fmt(j.evenements) + " événements, pour : " + selText() + ". Elle peut contenir des erreurs : vérifiez chaque chiffre dans le tableau de bord.";
+      out.push(n); $("iaOut").replaceChildren.apply($("iaOut"), out);
+    }).catch(function () { iaMsg("L'analyse n'a pas pu être rédigée. Réessayez dans quelques instants."); }).then(function () { b.disabled = false; });
+  };
+}
 function update() {
+  iaReset();
   SEL = filtered(); page = 0;
   $("count").textContent = fmt(SEL.length) + " événement" + (SEL.length > 1 ? "s" : "") + " sur " + fmt(ALL.length);
   var fo = foyers(SEL);
@@ -477,7 +502,7 @@ function renderMap(fo) {
 }
 function renderFoyers(fo) {
   var actifs = fo.list.filter(function (f) { return f.actif; }).length, inF = fo.list.reduce(function (s, f) { return s + f.n; }, 0);
-  $("foStats").innerHTML = "<div><b>" + fo.list.length + "</b><span>foyers détectés, dont " + actifs + " actifs</span></div><div><b>" + (fo.geo ? Math.round(inF / fo.geo * 100) : 0) + " %</b><span>des événements géolocalisés sont dans un foyer</span></div><div><b>" + fo.isoles + "</b><span>événements isolés</span></div>";
+  $("foStats").innerHTML = "<div><b>" + fo.list.length + "</b><span>" + (fo.list.length > 1 ? "foyers détectés" : "foyer détecté") + ", dont " + actifs + (actifs > 1 ? " actifs" : " actif") + "</span></div><div><b>" + (fo.geo ? Math.round(inF / fo.geo * 100) : 0) + " %</b><span>des événements placés sur la carte font partie d'un foyer</span></div><div><b>" + fo.isoles + "</b><span>événements hors de tout foyer</span></div>";
   $("foBody").innerHTML = fo.list.map(function (f, i) {
     return "<tr><td><b>" + (i + 1) + ". " + esc(f.nom) + "</b></td><td>" + esc(f.province) + '</td><td class="n">' + f.n + '</td><td class="n">' + fmt(f.morts) + "</td><td>" + f.debut.slice(0, 7).split("-").reverse().join("/") + " à " + f.fin.slice(0, 7).split("-").reverse().join("/") + "</td><td>" + esc(f.theme) + "</td><td>" + (f.tags.map(function (t) { return '<span class="tag ' + t[1] + '">' + t[0] + "</span>"; }).join("") || '<span class="tag grey">ponctuel</span>') + "</td></tr>";
   }).join("") || '<tr><td colspan="7">Aucun foyer avec ces paramètres.</td></tr>';
@@ -487,7 +512,7 @@ function renderSeason() {
   SEL.forEach(function (x) { if (kind(x.evenement) === "v") v[+x.date_evenement.slice(5, 7) - 1]++; });
   var tot = v.reduce(function (a, b) { return a + b; }, 0), order = v.map(function (n, i) { return [n, i]; }).sort(function (a, b) { return b[0] - a[0]; }), hi = order.slice(0, 2).filter(function (o) { return o[0] > 0; }).map(function (o) { return o[1]; });
   barChart($("season"), MOIS, v, { hi: hi, aria: "Violences par mois", col: "Mois", val: "Violences" });
-  $("seasonNote").textContent = tot ? "Les deux mois les plus chargés, " + hi.map(function (i) { return MOIS_L[i]; }).join(" et ") + ", concentrent " + Math.round(hi.reduce(function (s, i) { return s + v[i]; }, 0) / tot * 100) + " % des " + tot + " violences de la sélection." : "Aucune violence dans la sélection.";
+  $("seasonNote").textContent = tot ? "Les mois les plus violents sont " + hi.map(function (i) { return MOIS_L[i]; }).join(" et ") + " : " + Math.round(hi.reduce(function (s, i) { return s + v[i]; }, 0) / tot * 100) + " % des " + tot + " violences affichées." : "Aucune violence avec les filtres choisis.";
 }
 function renderEsc() {
   var groups = new Map();
@@ -504,11 +529,11 @@ function renderEsc() {
   });
   lags.sort(function (a, b) { return a - b; });
   var med = lags.length ? lags[Math.floor(lags.length / 2)] : null;
-  $("escStats").innerHTML = "<div><b>" + total + "</b><span>conflits suivis</span></div><div><b>" + (total ? Math.round(lags.length / total * 100) : 0) + " %</b><span>ont reçu une réponse</span></div><div><b>" + (med == null ? "–" : med + " j") + "</b><span>délai médian avant réponse</span></div>";
-  var bins = ["même jour", "1 j", "2 à 7 j", "8 à 30 j", "plus de 30 j"], vb = [0, 0, 0, 0, 0];
+  $("escStats").innerHTML = "<div><b>" + total + "</b><span>conflits suivis d'un événement à l'autre</span></div><div><b>" + (total ? Math.round(lags.length / total * 100) : 0) + " %</b><span>des conflits ont reçu une réponse</span></div><div><b>" + (med == null ? "Sans objet" : med === 0 ? "Le jour même" : med + (med > 1 ? " jours" : " jour")) + "</b><span>délai habituel avant la première réponse</span></div>";
+  var bins = ["le jour même", "le lendemain", "2 à 7 jours", "8 à 30 jours", "plus de 30 jours"], vb = [0, 0, 0, 0, 0];
   lags.forEach(function (l) { vb[l === 0 ? 0 : l === 1 ? 1 : l <= 7 ? 2 : l <= 30 ? 3 : 4]++; });
-  barChart($("escChart"), bins, vb, { h: 170, aria: "Délai avant réponse", col: "Délai avant réponse", val: "Conflits" });
-  if (repris) $("escChart").insertAdjacentHTML("beforeend", '<p class="note">' + repris + " conflit" + (repris > 1 ? "s ont" : " a") + " connu de nouvelles violences après la première réponse.</p>");
+  barChart($("escChart"), bins, vb, { h: 170, aria: "Nombre de conflits selon le délai avant la première réponse", col: "Délai avant la première réponse", val: "Conflits" });
+  if (repris) $("escChart").insertAdjacentHTML("beforeend", '<p class="note">' + (repris > 1 ? "Dans " + repris + " conflits" : "Dans 1 conflit") + ", les violences ont repris malgré cette première réponse.</p>");
 }
 function renderProvinces() {
   var by = new Map();
@@ -717,9 +742,9 @@ function reportHtml() {
   "<h2>Évolution</h2>" + fig(1, "Violences, réponses et décès (" + (trendMode === "m" ? "par mois" : "par année") + ")", trendSvg, "Courbe noire : violences · verte : réponses · rouge : décès (échelle de droite).") +
   '<div class="two">' + fig(2, "Saisonnalité des violences", seasonSvg) + fig(3, "Délai entre le premier événement et la première réponse", escSvg) + "</div>" +
   "<h2>Thématiques</h2>" + fig(4, "Thématiques dominantes, en nombre d'événements", themesSvg()) +
-  "<h2>Gravité par province</h2>" + tbl("prBody") +
+  "<h2>Bilan par province</h2>" + tbl("prBody") +
   "<h2>Foyers de conflit</h2>" + tbl("foBody", 12) +
-  "<h2>Dyades d'acteurs</h2>" + tbl("dyBody") +
+  "<h2>Qui affronte qui</h2>" + tbl("dyBody") +
   '<div class="meth"><b>Méthode et sources.</b> Événements collectés par le C-VIT (Chad Conflict and Violence Tracker) et ses relais à partir du 1er janvier 2027, et par le CRASH (Centre de recherches en anthropologie et sciences humaines, N\'Djaména) de 2021 à 2026, validés par l\'administrateur avant publication ; visualisation Synergie Sahel. Les foyers sont détectés par regroupement géographique (DBSCAN, rayon ' + $("pR").value + " km, minimum " + $("pM").value + " événements). La couverture porte sur les 23 provinces à partir du 1er janvier 2027 ; la série historique, de 2021 à 2026, couvre le Logone Oriental, le Mandoul et le Moyen-Chari. Données partielles : les chiffres décrivent les événements rapportés. Tableau de bord en ligne : cvit.synergiesahel.org.</div>" +
   "</body></html>";
 }
@@ -742,7 +767,7 @@ load().then(function (rows) {
   var last = ALL.length ? ALL[ALL.length - 1].date_evenement : null;
   $("lede").textContent = "Incidents collectés par le C-VIT à partir du 1er janvier 2027 et par le CRASH de 2021 à 2026, publiés après validation par l'administrateur. " + fmt(ALL.length) + " événements" + (last ? ", du " + fdate(ALL[0].date_evenement) + " au " + fdate(last) : "") + ".";
   $("loading").hidden = true; $("app").hidden = false;
-  initFilters(); update(); setTimeout(function () { map.invalidateSize(); }, 50);
+  initFilters(); iaInit(); update(); setTimeout(function () { map.invalidateSize(); }, 50);
 }).catch(function (e) {
   console.error(e);
   $("loading").textContent = "Les données n'ont pas pu être chargées. Réessayez dans quelques instants.";
