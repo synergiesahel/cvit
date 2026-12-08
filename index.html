@@ -425,7 +425,24 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 .brand-mark circle{animation:dotin .5s var(--ease) both;transform-box:fill-box;transform-origin:center}
 .brand-mark circle:nth-child(4n+2){animation-delay:.06s}.brand-mark circle:nth-child(4n+3){animation-delay:.12s}.brand-mark circle:nth-child(4n){animation-delay:.18s}
 @keyframes dotin{from{opacity:0;transform:scale(.3)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.js-motion .rv,.js-motion .rv *{opacity:1!important;transform:none!important;clip-path:none!important}}
+/* Titres qui montent mot à mot, trait du bloc de transition qui se trace */
+.tw{display:inline-block;overflow:hidden;vertical-align:top;padding:.1em 0 .12em;margin:-.1em 0 -.12em}
+.tw>span{display:inline-block;transform:translateY(110%);transition:transform .9s cubic-bezier(.2,.7,.2,1);transition-delay:calc(var(--d,0s) + var(--i) * 45ms)}
+.page.go .hero-title .tw>span,.page.go .page-title .tw>span,.splitblock.in .splitblock-title .tw>span{transform:none}
+.page-title.tws,.hero-title.tws{animation:none}
+.page-title.tws{--d:.5s}.hero-title.tws{--d:.1s}.splitblock-title.tws{--d:.45s}
+.js-motion .splitblock.rv .splitblock-kicker::after{transform:scaleX(0);transform-origin:left center;transition:transform .9s var(--ease) .7s}
+.js-motion .splitblock.rv.in .splitblock-kicker::after{transform:none}
+/* Passage d'une page à l'autre : fondu court, la photo du bloc de transition devient l'en-tête de la page d'arrivée */
+.site-header{view-transition-name:entete}
+::view-transition-old(root){animation:vt-sort .3s cubic-bezier(.4,0,.2,1) both}
+::view-transition-new(root){animation:vt-entre .7s cubic-bezier(.2,.7,.2,1) both}
+@keyframes vt-sort{to{opacity:0}}
+@keyframes vt-entre{from{opacity:0;transform:translateY(22px)}}
+::view-transition-group(photo){animation-duration:.95s;animation-timing-function:cubic-bezier(.3,.6,.2,1)}
+::view-transition-old(photo),::view-transition-new(photo){width:100%;height:100%;object-fit:cover}
+.vt-photo .sec.pt-page.ovl{animation-delay:.55s}
+@media (prefers-reduced-motion:reduce){.js-motion .rv,.js-motion .rv *{opacity:1!important;transform:none!important;clip-path:none!important}.tw>span{transform:none!important}::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 /* En-têtes de page : photo pleine largeur et aplat marine posé dessus */
 .ban-sec{max-width:none;padding-inline:0;padding-top:0}
 .ban{position:relative}
@@ -586,11 +603,11 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <p class="quote">« Ce qui commence à Toura ne s'arrête pas à Toura. »</p>
 </section>
 <section class="splitblock splitblock--rev">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
-<a class="splitblock-color" href="#/impact">
-<span class="splitblock-kicker">Impact</span>
-<span class="splitblock-title">Dans le Sud, trois décès rapportés sur quatre sont liés aux conflits agropastoraux</span>
-<span class="splitblock-link">Lire les analyses</span>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/960px-Les_troupeaux_%28Tchad%294.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1920px-Les_troupeaux_%28Tchad%294.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4080" height="3060" alt="Troupeau de bœufs au pâturage sur un sol sec" style="object-position:50% 38%" loading="lazy" decoding="async"><figcaption>Troupeau au pâturage, Tchad. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Les_troupeaux_%28Tchad%294.jpg" target="_blank" rel="noopener">Abdeldjelil Souleyman</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<a class="splitblock-color" href="#/veille">
+<span class="splitblock-kicker">Veille</span>
+<span class="splitblock-title">Chaque incident est qualifié, puis rapporté à la population</span>
+<span class="splitblock-link">Voir la veille</span>
 </a>
 </section>
 </div>
@@ -621,7 +638,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <p class="note">Seuils indicatifs, calculés sur la sélection courante. Les données de veille étant partielles, l'indice compare des territoires entre eux, il ne mesure pas un niveau absolu de violence.</p>
 </section>
 <section class="splitblock splitblock--t2">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/960px-La_ville_de_Moundou.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1920px-La_ville_de_Moundou.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4128" height="3096" alt="Toits et arbres de la ville de Moundou vus d'en haut" loading="lazy" decoding="async"><figcaption>Moundou vue d'en haut. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:La_ville_de_Moundou.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/impact">
 <span class="splitblock-kicker">Impact</span>
 <span class="splitblock-title">Où et quand les décès rapportés se concentrent</span>
@@ -675,7 +692,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <p class="note">Les numéros seront publiés après validation par les autorités provinciales et les points focaux du répertoire de référence. Aucune donnée nominative de survivante ne figure dans le Chad Conflict and Violence Tracker.</p>
 </section>
 <section class="splitblock splitblock--rev splitblock--t3">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/prevention">
 <span class="splitblock-kicker">Prévention</span>
 <span class="splitblock-title">La prévention suivie avec les mêmes indicateurs que les incidents</span>
@@ -702,7 +719,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <a class="link-arrow" href="#/news">Les campagnes en cours <span class="arrow" aria-hidden="true">&#8594;</span></a>
 </section>
 <section class="splitblock splitblock--t2">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/960px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1920px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="5184" height="3456" alt="Bâtiment ancien en briques ombragé par un arbre, à Mongo, au Guéra" loading="lazy" decoding="async"><figcaption>Mongo, au Guéra, ville de la Radio communautaire de Mongo. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Anciennes_habitations_dans_la_ville_de_Mongo.jpg" target="_blank" rel="noopener">Fatakaya</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/960px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1920px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="5184" height="3456" alt="Bâtiment ancien en briques ombragé par un arbre, à Mongo, au Guéra" style="object-position:50% 58%" loading="lazy" decoding="async"><figcaption>Mongo, au Guéra, ville de la Radio communautaire de Mongo. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Anciennes_habitations_dans_la_ville_de_Mongo.jpg" target="_blank" rel="noopener">Fatakaya</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/radios">
 <span class="splitblock-kicker">Radios relais</span>
 <span class="splitblock-title">33 radios communautaires portent les messages de prévention dans les langues locales</span>
@@ -738,7 +755,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <p class="note">Sélection mise à jour le 6 décembre 2026 à partir des articles de Tchadinfos, Alwihda Info, Le Pays, de l'UNFPA Tchad et d'Amnesty International. Chaque titre ouvre l'article d'origine.</p>
 </section>
 <section class="splitblock splitblock--rev">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/960px-ISS025-E-11641_-_View_of_Chad.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1920px-ISS025-E-11641_-_View_of_Chad.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4288" height="2929" alt="Méandres d'un fleuve du Tchad photographiés depuis l'orbite" loading="lazy" decoding="async"><figcaption>Le Tchad vu de la Station spatiale internationale. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:ISS025-E-11641_-_View_of_Chad.jpg" target="_blank" rel="noopener">NASA</a>, domaine public, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/960px-Canton_Nassian.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1920px-Canton_Nassian.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4000" height="3000" alt="Piste de terre rouge sous les arbres dans le canton de Nassian" style="object-position:50% 60%" loading="lazy" decoding="async"><figcaption>Piste dans le canton de Nassian. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Canton_Nassian.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/contact">
 <span class="splitblock-kicker">Contact</span>
 <span class="splitblock-title">Le C-VIT collecte dans les 23 provinces à partir du 1er janvier 2027</span>
@@ -782,7 +799,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 </section>
 <section class="splitblock">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/960px-ISS025-E-11641_-_View_of_Chad.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1920px-ISS025-E-11641_-_View_of_Chad.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4288" height="2929" alt="Méandres d'un fleuve du Tchad photographiés depuis l'orbite" loading="lazy" decoding="async"><figcaption>Le Tchad vu de la Station spatiale internationale. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:ISS025-E-11641_-_View_of_Chad.jpg" target="_blank" rel="noopener">NASA</a>, domaine public, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/960px-ISS025-E-11641_-_View_of_Chad.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1920px-ISS025-E-11641_-_View_of_Chad.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4288" height="2929" alt="Méandres d'un fleuve du Tchad photographiés depuis l'orbite" style="object-position:50% 50%" loading="lazy" decoding="async"><figcaption>Le Tchad vu de la Station spatiale internationale. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:ISS025-E-11641_-_View_of_Chad.jpg" target="_blank" rel="noopener">NASA</a>, domaine public, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/tableau-de-bord">
 <span class="splitblock-kicker">Tableau de bord</span>
 <span class="splitblock-title">Chaque chiffre de cette page se vérifie dans le tableau de bord</span>
@@ -828,11 +845,11 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </a>
 </section>
 <section class="splitblock splitblock--rev splitblock--t3">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/960px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1920px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="5184" height="3456" alt="Bâtiment ancien en briques ombragé par un arbre, à Mongo, au Guéra" loading="lazy" decoding="async"><figcaption>Mongo, au Guéra, ville de la Radio communautaire de Mongo. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Anciennes_habitations_dans_la_ville_de_Mongo.jpg" target="_blank" rel="noopener">Fatakaya</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
-<a class="splitblock-color" href="#/radios">
-<span class="splitblock-kicker">Radios relais</span>
-<span class="splitblock-title">33 radios communautaires relaient la veille dans 19 provinces</span>
-<span class="splitblock-link">Voir la carte</span>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/960px-H%C3%B4pital_provincial_de_Doba.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1920px-H%C3%B4pital_provincial_de_Doba.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4000" height="3000" alt="Portail d'entrée de l'hôpital provincial de Doba" style="object-position:50% 28%" loading="lazy" decoding="async"><figcaption>Entrée de l'hôpital provincial de Doba. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:H%C3%B4pital_provincial_de_Doba.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<a class="splitblock-color" href="#/prise-en-charge">
+<span class="splitblock-kicker">Prise en charge</span>
+<span class="splitblock-title">Un guichet unique pour ne raconter son histoire qu'une fois</span>
+<span class="splitblock-link">Voir la prise en charge</span>
 </a>
 </section>
 </div>
@@ -867,11 +884,11 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <p class="tbl-src">Source : liste des radios communautaires et associatives transmise à Synergie Sahel. Position des points au centre de chaque ville.</p>
 </section>
 <section class="splitblock splitblock--t2">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/960px-Canton_Nassian.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1920px-Canton_Nassian.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4000" height="3000" alt="Piste de terre rouge sous les arbres dans le canton de Nassian" loading="lazy" decoding="async"><figcaption>Piste dans le canton de Nassian. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Canton_Nassian.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
-<a class="splitblock-color" href="#/contact">
-<span class="splitblock-kicker">Contact</span>
-<span class="splitblock-title">Une radio peut rejoindre le réseau des relais en écrivant à l'équipe</span>
-<span class="splitblock-link">Rejoindre le réseau</span>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/960px-La_ville_de_Moundou.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1920px-La_ville_de_Moundou.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4128" height="3096" alt="Toits et arbres de la ville de Moundou vus d'en haut" style="object-position:50% 45%" loading="lazy" decoding="async"><figcaption>Moundou vue d'en haut. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:La_ville_de_Moundou.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<a class="splitblock-color" href="#/news">
+<span class="splitblock-kicker">News</span>
+<span class="splitblock-title">Incidents, médiations et accords : l'actualité de la veille</span>
+<span class="splitblock-link">Lire l'actualité</span>
 </a>
 </section>
 </div>
@@ -896,7 +913,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </section>
 <section class="keyband" aria-label="Engagements de l'équipe"><div class="kb kb--t1"><span class="kb-num">48 heures</span><span class="kb-txt">pour une réponse de l'équipe</span></div><div class="kb kb--t3"><span class="kb-num">23 provinces</span><span class="kb-txt">couvertes par la veille à partir de 2027</span></div></section>
 <section class="splitblock splitblock--rev splitblock--t3">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/960px-Les_troupeaux_%28Tchad%294.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1920px-Les_troupeaux_%28Tchad%294.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4080" height="3060" alt="Troupeau de bœufs au pâturage sur un sol sec" loading="lazy" decoding="async"><figcaption>Troupeau au pâturage, Tchad. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Les_troupeaux_%28Tchad%294.jpg" target="_blank" rel="noopener">Abdeldjelil Souleyman</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/impact">
 <span class="splitblock-kicker">Impact</span>
 <span class="splitblock-title">Dans le Sud, trois décès rapportés sur quatre sont liés aux conflits agropastoraux</span>
@@ -959,8 +976,28 @@ function affiche(r, haut) {
   if (haut) { window.scrollTo(0, 0); var t = pages[r].querySelector(".page-title-anchor"); if (t) t.focus({ preventScroll: true }); }
   compteurs(pages[r]);
 }
-window.addEventListener("hashchange", function () { affiche(route(), true); });
-affiche(route(), false);
+var vtReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, vtSrc = null;
+function relance(r) { var pg = pages[r]; pg.classList.remove("go"); void pg.offsetWidth; pg.classList.add("go"); }
+/* Un clic sur un bloc de transition retient sa photo : elle deviendra l'en-tête de la page d'arrivée */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a.splitblock-color[href^='#/']");
+  vtSrc = a ? a.parentNode.querySelector(".splitblock-photo") : null;
+}, true);
+window.addEventListener("hashchange", function () {
+  var r = route();
+  if (r === courante) return;
+  if (!document.startViewTransition || vtReduce) { affiche(r, true); relance(r); vtSrc = null; return; }
+  var src = vtSrc, root = document.documentElement; vtSrc = null;
+  var cible = src && pages[r].querySelector(".ban-sec:not(.ban-strip) .ban");
+  if (cible) src.style.viewTransitionName = "photo"; else src = null;
+  var t = document.startViewTransition(function () {
+    if (src) { src.style.viewTransitionName = ""; cible.style.viewTransitionName = "photo"; root.classList.add("vt-photo"); }
+    affiche(r, true); relance(r);
+  });
+  var fin = function () { if (cible) cible.style.viewTransitionName = ""; root.classList.remove("vt-photo"); };
+  t.finished.then(fin, fin);
+});
+affiche(route(), false); relance(courante);
 
 var box = document.getElementById("carte"), tip = document.getElementById("carte-tip");
 if (box) {
@@ -1064,6 +1101,23 @@ lignes.forEach(function (l) {
     else start();
     document.addEventListener("visibilitychange", function () { document.hidden ? stop() : start(); });
   }
+  /* Titres découpés en mots : chaque mot monte derrière un cache */
+  if (!reduce) Array.prototype.forEach.call(document.querySelectorAll(".hero-title, .page-title, .splitblock-title"), function (el) {
+    var i = 0, nodes = [], w = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null), n;
+    while ((n = w.nextNode())) nodes.push(n);
+    nodes.forEach(function (tn) {
+      var f = document.createDocumentFragment();
+      tn.nodeValue.split(/( +)/).forEach(function (part) {
+        if (!part) return;
+        if (/^ +$/.test(part)) { f.appendChild(document.createTextNode(" ")); return; }
+        var o = document.createElement("span"), inn = document.createElement("span");
+        o.className = "tw"; inn.style.setProperty("--i", i++); inn.textContent = part; o.appendChild(inn); f.appendChild(o);
+      });
+      tn.parentNode.replaceChild(f, tn);
+    });
+    el.classList.add("tws");
+  });
+  var pg0 = document.querySelector(".page.go"); if (pg0) { pg0.classList.remove("go"); void pg0.offsetWidth; pg0.classList.add("go"); }
   /* Apparitions au défilement */
   var sel = ".sec h2, .sec .page-lede, .splitblock, .imp-row, .cover, .tier, .decisions p, .map-card, .ban, .facts > *, .card, .news-row";
   var targets = Array.prototype.slice.call(document.querySelectorAll(sel));

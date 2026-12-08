@@ -9,4 +9,6 @@ Document de référence : « Règles de conception du site C-VIT : éviter les t
 - Titres d'action de type conseil : une phrase qui énonce le constat de la section, chiffrée, sans point final ni mot mis en valeur pour l'effet ; interlettrage minimal de −0,02 em.
 - Pas de rangée de trois tuiles égales : chiffres clés en paliers (classe `tiers`) ou dans une phrase.
 - Blocs coupés photo et aplat (classe `splitblock`) : un seul lien, jamais deux blocs foncés à la suite.
+- Blocs de transition : chaque page se termine par un bloc qui mène à la page suivante du menu (Aperçu, Veille, Impact, Tableau de bord, Prise en charge, Prévention, Radios, News, Contact, puis retour à Impact). Le libellé est le nom de la page d'arrivée, le titre reprend son constat, et la photo est celle de son en-tête : au clic, cette photo glisse et devient l'en-tête de la page d'arrivée.
+- Passage d'une page à l'autre : fondu court de l'ancienne page, la nouvelle monte légèrement (API View Transitions, sans effet sur les navigateurs qui ne la gèrent pas). Titres de page et de bloc : les mots montent un à un derrière un cache.
 - Un seul appel à l'action par écran ; chaque chiffre porte sa source et sa période.
