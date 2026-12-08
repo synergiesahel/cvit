@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tableau de bord des conflits | Chad Conflict and Violence Tracker</title>
-<meta name="description" content="Tableau de bord du Chad Conflict and Violence Tracker : incidents de conflit du Tchad méridional collectés par le CRASH, foyers, saisonnalité, escalade, journal et export.">
+<meta name="description" content="Tableau de bord du Chad Conflict and Violence Tracker : incidents de conflit au Tchad collectés par le CRASH, trois provinces dans les données actuelles et tout le pays à partir de 2027, foyers, saisonnalité, escalade, journal et export.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%230E2A47'/%3E%3Cg transform='translate%288 8%29'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='8' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='24' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='40' cy='24' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='24' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='8' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='24' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='40' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='56' cy='40' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='56' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='56' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='56' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='56' r='6' fill='%23FF6B4A'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -66,6 +66,7 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
 /* Affichage intégré dans la vitrine */
 .embed .top,.embed .intro .eyebrow,.embed .intro h1{display:none}
 *,*::before,*::after{animation:none!important}
+.cov{margin-top:10px;font-size:14px;color:var(--muted)}
 </style>
 <script>if (window.self !== window.top) document.documentElement.classList.add("embed");</script>
 </head>
@@ -79,8 +80,9 @@ footer{border-top:1px solid var(--border);margin-top:26px;padding:22px 0 40px;fo
 <main class="wrap">
   <section class="intro">
     <p class="eyebrow">Tableau de bord</p>
-    <h1>Les conflits du Tchad méridional, événement par événement.</h1>
+    <h1>Les conflits au Tchad, événement par événement</h1>
     <p class="lede" id="lede">Incidents collectés par le CRASH et par le réseau de relais, publiés après validation. Chargement des données…</p>
+    <p class="cov">Données actuelles : Logone Oriental, Mandoul et Moyen-Chari. À partir de 2027 : les 23 provinces du pays.</p>
   </section>
 
   <section class="filters" aria-label="Filtres">
