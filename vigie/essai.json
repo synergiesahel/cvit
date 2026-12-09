@@ -1,0 +1,100 @@
+{
+  "_notice": "Fichier du mode essai de Vigie, ouvert par l'adresse ?vigie=essai#/vigie. Le flux et les programmes sont des signaux de synthèse, sans voix. Ne rien publier ici : les vrais programmes vont dans vigie.json.",
+  "flux": "vigie/audio/essai-direct.mp3",
+  "fuseau": "heure de N'Djaména",
+  "grille": [
+    {
+      "debut": "06:00",
+      "fin": "06:30",
+      "titre": "Journal de la veille",
+      "langues": "français, arabe tchadien",
+      "genre": "Journal"
+    },
+    {
+      "debut": "06:30",
+      "fin": "07:00",
+      "titre": "Messages de prévention",
+      "langues": "sara, ngambaye",
+      "genre": "Spots"
+    },
+    {
+      "debut": "07:00",
+      "fin": "08:00",
+      "titre": "Magazine Vigie",
+      "langues": "français, arabe tchadien",
+      "genre": "Magazine"
+    },
+    {
+      "debut": "12:00",
+      "fin": "12:30",
+      "titre": "Journal de la veille",
+      "langues": "français, arabe tchadien",
+      "genre": "Journal"
+    },
+    {
+      "debut": "13:00",
+      "fin": "13:30",
+      "titre": "Émission du bassin du Lac",
+      "langues": "kanembou, boudouma, haoussa",
+      "genre": "Émission"
+    },
+    {
+      "debut": "15:00",
+      "fin": "15:30",
+      "titre": "Émission de l'Est",
+      "langues": "zaghawa, massalit",
+      "genre": "Émission"
+    },
+    {
+      "debut": "17:00",
+      "fin": "17:30",
+      "titre": "Émission du Sud",
+      "langues": "sara, ngambaye",
+      "genre": "Émission"
+    },
+    {
+      "debut": "18:00",
+      "fin": "19:00",
+      "titre": "Le débat de Vigie",
+      "langues": "français, arabe tchadien",
+      "genre": "Débat"
+    },
+    {
+      "debut": "19:00",
+      "fin": "19:30",
+      "titre": "Journal du soir",
+      "langues": "français, arabe tchadien",
+      "genre": "Journal"
+    }
+  ],
+  "programmes": [
+    {
+      "titre": "Essai technique : journal",
+      "genre": "Journal",
+      "langue": "français",
+      "date": "2026-12-09",
+      "duree": "17 s",
+      "resume": "Indicatif et notes de synthèse, sans voix.",
+      "fichier": "vigie/audio/essai-journal.mp3"
+    },
+    {
+      "titre": "Essai technique : message de prévention",
+      "genre": "Spot",
+      "langue": "sara",
+      "date": "2026-12-08",
+      "duree": "8 s",
+      "resume": "Signal de synthèse, sans voix.",
+      "fichier": "vigie/audio/essai-spot.mp3"
+    },
+    {
+      "titre": "Essai technique : alerte",
+      "genre": "Alerte",
+      "langue": "arabe tchadien",
+      "date": "2026-12-07",
+      "duree": "5 s",
+      "province": "Lac",
+      "resume": "Trois bips et un indicatif, sans voix.",
+      "fichier": "vigie/audio/essai-alerte.mp3"
+    }
+  ]
+}

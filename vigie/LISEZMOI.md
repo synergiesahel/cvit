@@ -21,6 +21,14 @@ Le bandeau « Derniers événements validés » et les cinq fiches sous la une l
 
 Les horaires et les langues des trois cartes d'émissions régionales sont écrits dans `index.html` : les corriger en même temps que `grille` dans `vigie.json`.
 
+## Vérifier le lecteur en mode essai
+
+L'adresse `https://www.cvit.synergiesahel.org/?vigie=essai#/vigie` ouvre la page avec `essai.json` à la place de `vigie.json` : un direct simulé qui tourne en boucle et trois programmes d'essai. Les quatre fichiers `vigie/audio/essai-*.mp3` sont des indicatifs et des notes de synthèse, sans voix. Un bandeau jaune signale le mode essai. La page publique, sans ce paramètre, n'est pas modifiée.
+
+## Transitions animées
+
+Sept bandes animées séparent les sections de la page (`motions/v1` à `v8`). Le fichier « a » va du blanc vers le gris, le fichier « b » du gris vers le blanc. Les huit fonds de section (`motions/s1` à `s8`) et les transitions `v4`, `v6`, `v7` et `v9` sont dans le dossier `motions/` mais ne sont pas posés sur la page.
+
 ## Publier un programme
 
 Déposer le fichier audio (MP3, 64 kbit/s mono suffit pour la voix) dans `vigie/audio/`, puis ajouter une entrée à `programmes` :
