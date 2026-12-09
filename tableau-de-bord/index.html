@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://cdn.jsdelivr.net; connect-src 'self' https://rvsqkczcpqhodvyakppq.supabase.co wss://rvsqkczcpqhodvyakppq.supabase.co; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://server.arcgisonline.com https://cdn.jsdelivr.net; connect-src 'self' https://server.arcgisonline.com https://rvsqkczcpqhodvyakppq.supabase.co wss://rvsqkczcpqhodvyakppq.supabase.co; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* HTTPS toujours : une adresse ouverte en http est renvoyée vers sa version chiffrée (hors essais en local) */
@@ -54,6 +54,7 @@ select,input[type=search],input[type=number]{font:inherit;font-size:14px;padding
 .seg{display:inline-flex;border:1px solid var(--border-strong);border-radius:3px;overflow:hidden}.seg button{font:inherit;font-size:12.5px;font-weight:600;border:0;background:#fff;padding:6px 12px;cursor:pointer;color:var(--muted)}.seg button.on{background:var(--text);color:#fff}
 .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}.legend i.sq{border-radius:2px;width:14px}.legend i.ring{background:none;border:1.8px solid;width:9px;height:9px}.legend i.ring.dash{border-style:dashed}.legend .leg-t{color:var(--ink);font-weight:600}.prov-lab{background:none;border:0;pointer-events:none}.prov-lab span{position:absolute;transform:translate(-50%,-50%);font-size:11.5px;font-weight:600;color:#3A4756;white-space:nowrap;text-shadow:0 0 2px #fff,0 0 2px #fff,0 0 3px #fff,0 0 3px #fff}
 .prov-lab.off{visibility:hidden}
+.xp-encours .xp-btn{opacity:.5;cursor:progress}
 .fo-num{background:none;border:0}
 .fo-num span{position:absolute;transform:translate(-50%,-50%);min-width:20px;height:20px;padding:0 5px;border-radius:10px;background:#0E2A47;color:#fff;font-size:11.5px;font-weight:700;line-height:20px;text-align:center;box-shadow:0 0 0 2px #fff}
 .fo-num.act span{background:#C8321F}
@@ -691,18 +692,31 @@ function themesSvg() {
   });
   return g + "</svg>";
 }
-function legendSvg(card, y) {
-  var items = Array.prototype.map.call(card.querySelectorAll(".legend span"), function (s) { var i = s.querySelector("i"); return { c: i ? getComputedStyle(i).backgroundColor : "#0E2A47", t: s.textContent.trim() }; });
+function legendSvg(card, y, maxW) {
+  var items = Array.prototype.map.call(card.querySelectorAll(".legend span"), function (s) {
+    var i = s.querySelector("i"), cs = i ? getComputedStyle(i) : null;
+    return { t: s.textContent.trim(), forme: !i ? "" : i.classList.contains("ring") ? (i.classList.contains("dash") ? "anneau-tirets" : "anneau") : i.classList.contains("sq") ? "carre" : "point",
+      c: !cs ? "" : i.classList.contains("ring") ? cs.borderTopColor : cs.backgroundColor, titre: s.classList.contains("leg-t") };
+  });
   if (!items.length) return { svg: "", h: 0 };
-  var x = 0, g = "";
-  items.forEach(function (it) { g += '<circle cx="' + (x + 5) + '" cy="' + (y + 5) + '" r="5" fill="' + it.c + '"/><text x="' + (x + 16) + '" y="' + (y + 9.5) + '" class="lg">' + esc(it.t) + "</text>"; x += 30 + it.t.length * 7.6; });
-  return { svg: g, h: 26 };
+  var x = 0, ligne = 0, g = "", W = maxW || 1088;
+  items.forEach(function (it) {
+    var w = (it.forme ? 22 : 0) + it.t.length * 7.4 + 22;
+    if (x > 0 && x + w > W) { x = 0; ligne++; }
+    var yy = y + ligne * 24;
+    if (it.forme === "point") g += '<circle cx="' + (x + 5) + '" cy="' + (yy + 5) + '" r="5" fill="' + it.c + '"/>';
+    else if (it.forme === "carre") g += '<rect x="' + x + '" y="' + yy + '" width="14" height="10" rx="2" fill="' + it.c + '" stroke="#D5DBE3" stroke-width=".6"/>';
+    else if (it.forme) g += '<circle cx="' + (x + 5) + '" cy="' + (yy + 5) + '" r="4.5" fill="none" stroke="' + it.c + '" stroke-width="1.8"' + (it.forme === "anneau-tirets" ? ' stroke-dasharray="2.5 2"' : "") + "/>";
+    g += '<text x="' + (x + (it.forme ? (it.forme === "carre" ? 20 : 16) : 0)) + '" y="' + (yy + 9.5) + '" class="lg"' + (it.titre ? ' style="fill:#14202E;font-weight:600"' : "") + ">" + esc(it.t) + "</text>";
+    x += w;
+  });
+  return { svg: g, h: (ligne + 1) * 24 + 2 };
 }
 /* Image mise en page : en-tête, sélection, graphique, légende, source */
 function composeSvg(card, inner) {
   var W = 1200, P = 56, title = card.querySelector("h2").textContent, sub = (card.querySelector(".sub") || { textContent: "" }).textContent;
   var vb = inner.match(/viewBox="0 0 ([\d.]+) ([\d.]+)"/) || [0, 640, 230], cw = W - 2 * P, ch = Math.round(cw * +vb[2] / +vb[1]);
-  var subLines = wrap(sub, 120), chartY = 150 + subLines.length * 22, lgY = chartY + ch + 22, lg = legendSvg(card, lgY), H = lgY + lg.h + 66;
+  var subLines = wrap(sub, 120), chartY = 150 + subLines.length * 22, lgY = chartY + ch + 22, lg = legendSvg(card, lgY, cw), H = lgY + lg.h + 66;
   var chart = inner.replace(/<svg[^>]*>/, '<svg x="' + P + '" y="' + chartY + '" width="' + cw + '" height="' + ch + '" viewBox="0 0 ' + vb[1] + " " + vb[2] + '">');
   return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' +
     '<style>text{font-family:"Geist Mono",ui-monospace,Menlo,monospace;font-size:10.5px;fill:#4F5B69}.t{font-family:"Plus Jakarta Sans",Arial,sans-serif;font-weight:800;font-size:30px;fill:#0E2A47;letter-spacing:-.4px}.s,.lg,.f,.b{font-family:"Plus Jakarta Sans",Arial,sans-serif}.s{font-size:15px;fill:#4F5B69}.lg{font-size:13px;fill:#4F5B69}.f{font-size:12.5px;fill:#4F5B69}.b{font-size:13px;font-weight:700;fill:#0E2A47}</style>' +
@@ -716,6 +730,52 @@ function composeSvg(card, inner) {
     '<text x="' + (W - P) + '" y="' + (H - 20) + '" class="f" text-anchor="end">Source : C-VIT et CRASH · visualisation Synergie Sahel · ' + todayL() + "</text></svg>";
 }
 function wrap(s, n) { var w = String(s || "").split(" "), out = [], cur = ""; w.forEach(function (x) { if ((cur + " " + x).trim().length > n) { out.push(cur.trim()); cur = x; } else cur += " " + x; }); if (cur.trim()) out.push(cur.trim()); return out.slice(0, 2); }
+/* Image de la carte : reprend la vue affichée (fond de carte, districts, contours, points, foyers, noms des provinces) */
+function enDonnee(b) { return new Promise(function (ok, ko) { var r = new FileReader(); r.onload = function () { ok(r.result); }; r.onerror = ko; r.readAsDataURL(b); }); }
+function mapSvg() {
+  if (!map) return "";
+  var box = map.getContainer(), R = box.getBoundingClientRect(), W = Math.round(R.width), H = Math.round(R.height);
+  var pos = function (el) { var r = el.getBoundingClientRect(); return { x: r.left - R.left, y: r.top - R.top, w: r.width, h: r.height, cx: r.left - R.left + r.width / 2, cy: r.top - R.top + r.height / 2 }; };
+  var visible = function (p) { return p.x + p.w > 0 && p.y + p.h > 0 && p.x < W && p.y < H; };
+  /* Seul le niveau de zoom affiché compte : Leaflet garde les autres niveaux en réserve pendant un zoom */
+  var niveaux = Array.prototype.slice.call(box.querySelectorAll(".leaflet-tile-container")), haut = niveaux.reduce(function (m, n) { return Math.max(m, +n.style.zIndex || 0); }, 0);
+  var dalles = [];
+  niveaux.forEach(function (n) { if ((+n.style.zIndex || 0) === haut) Array.prototype.forEach.call(n.querySelectorAll("img.leaflet-tile-loaded"), function (im) { var p = pos(im); if (visible(p)) dalles.push({ src: im.src, p: p }); }); });
+  var f2 = function (v) { return v.toFixed(1); };
+  var jobs = dalles.map(function (d) {
+    return fetch(d.src, { mode: "cors", credentials: "omit" }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(enDonnee)
+      .then(function (u) { return '<image href="' + u + '" x="' + f2(d.p.x) + '" y="' + f2(d.p.y) + '" width="' + f2(d.p.w + .5) + '" height="' + f2(d.p.h + .5) + '" preserveAspectRatio="none"/>'; })
+      .catch(function () { return ""; });
+  });
+  return Promise.all(jobs).then(function (fond) {
+        var vect = Array.prototype.map.call(box.querySelectorAll(".leaflet-pane > svg"), function (sv) {
+      var p = pos(sv), c = sv.cloneNode(true);
+      c.removeAttribute("style"); c.removeAttribute("class");
+      c.setAttribute("x", f2(p.x)); c.setAttribute("y", f2(p.y)); c.setAttribute("width", f2(p.w)); c.setAttribute("height", f2(p.h)); c.setAttribute("overflow", "visible");
+      Array.prototype.forEach.call(c.querySelectorAll("[class]"), function (e) { e.removeAttribute("class"); });
+      return c.outerHTML;
+    }).join("");
+    var noms = Array.prototype.map.call(box.querySelectorAll(".prov-lab:not(.off) span"), function (sp) {
+      var p = pos(sp); if (!visible(p)) return "";
+      return '<text x="' + f2(p.cx) + '" y="' + f2(p.cy + 4) + '" text-anchor="middle" style="font-family:Plus Jakarta Sans,Arial,sans-serif;font-size:11.5px;font-weight:600;fill:#3A4756;paint-order:stroke;stroke:#fff;stroke-width:3px;stroke-linejoin:round">' + esc(sp.textContent) + "</text>";
+    }).join("");
+    var foyers = Array.prototype.map.call(box.querySelectorAll(".fo-num span"), function (sp) {
+      var p = pos(sp); if (!visible(p)) return "";
+      var coul = sp.parentNode.classList.contains("act") ? "#C8321F" : "#0E2A47", t = sp.textContent, w = Math.max(p.w, 10), h = Math.max(p.h, 10);
+      return '<rect x="' + f2(p.cx - w / 2) + '" y="' + f2(p.cy - h / 2) + '" width="' + f2(w) + '" height="' + f2(h) + '" rx="' + f2(h / 2) + '" fill="' + coul + '" stroke="#fff" stroke-width="2"/>' +
+        (h >= 16 ? '<text x="' + f2(p.cx) + '" y="' + f2(p.cy + 4) + '" text-anchor="middle" style="font-family:Plus Jakarta Sans,Arial,sans-serif;font-size:11.5px;font-weight:700;fill:#fff">' + esc(t) + "</text>" : "");
+    }).join("");
+    var credit = "Fond de carte © Esri, HERE, Garmin, © contributeurs OpenStreetMap · Districts sanitaires : ministère de la Santé publique du Tchad";
+    if (!fond.some(Boolean)) credit = "Fond de carte indisponible au moment de l'export · Districts sanitaires : ministère de la Santé publique du Tchad";
+    var cw = Math.round(credit.length * 5.1) + 16;
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + " " + H + '" width="' + W + '" height="' + H + '">' +
+      '<defs><clipPath id="cadre-carte"><rect width="' + W + '" height="' + H + '"/></clipPath></defs><g clip-path="url(#cadre-carte)">' +
+      '<rect width="' + W + '" height="' + H + '" fill="#EEF1F5"/>' + fond.join("") + vect + noms + foyers +
+      '<rect x="' + (W - cw) + '" y="' + (H - 18) + '" width="' + cw + '" height="18" fill="#fff" fill-opacity=".85"/>' +
+      '<text x="' + (W - 8) + '" y="' + (H - 5.5) + '" text-anchor="end" style="font-family:Plus Jakarta Sans,Arial,sans-serif;font-size:9.5px;fill:#4F5B69">' + esc(credit) + "</text></g>" +
+      '<rect width="' + W + '" height="' + H + '" fill="none" stroke="#D5DBE3"/></svg>';
+  });
+}
 function svgToPng(svg, name) {
   var m = svg.match(/width="(\d+)" height="(\d+)"/), W = +m[1], H = +m[2], img = new Image(), k = 2;
   img.onload = function () { var c = document.createElement("canvas"); c.width = W * k; c.height = H * k; var x = c.getContext("2d"); x.scale(k, k); x.drawImage(img, 0, 0, W, H); c.toBlob(function (b) { save(b, name); }, "image/png"); };
@@ -724,7 +784,7 @@ function svgToPng(svg, name) {
 var EXPORTS = {
   trend: { label: "courbe_tendance", img: function () { return $("trend").innerHTML; }, data: function () { return DATA_OF.trend; } },
   themes: { label: "thematiques", img: themesSvg, data: function () { return DATA_OF.themes; } },
-  map: { label: "carte", data: function () { return { head: ["date", "province", "localité", "latitude", "longitude", "événement", "décès"], rows: SEL.filter(function (x) { return x.latitude != null; }).map(function (x) { return [x.date_evenement, x.province, x.localite || x.commune || "", x.latitude, x.longitude, x.evenement, x.morts || 0]; }) }; }, dataLabel: "Points géolocalisés" },
+  map: { label: "carte", img: mapSvg, data: function () { return { head: ["date", "province", "localité", "latitude", "longitude", "événement", "décès"], rows: SEL.filter(function (x) { return x.latitude != null; }).map(function (x) { return [x.date_evenement, x.province, x.localite || x.commune || "", x.latitude, x.longitude, x.evenement, x.morts || 0]; }) }; }, dataLabel: "Points géolocalisés" },
   foyers: { label: "foyers", table: "foBody" },
   season: { label: "saisonnalite", img: function () { return $("season").innerHTML; }, data: function () { return DATA_OF.season; } },
   esc: { label: "escalade_reponse", img: function () { var s = $("escChart").querySelector("svg"); return s ? s.outerHTML : ""; }, data: function () { return DATA_OF.escChart; } },
@@ -740,10 +800,13 @@ function dataFor(key) { var e = EXPORTS[key]; if (e.table) return tableData($(e.
 function runExport(key, fmtx, card) {
   var e = EXPORTS[key], base = "cvit_" + e.label + "_" + today(), title = card.querySelector("h2").textContent;
   if (fmtx === "png" || fmtx === "svg") {
-    var inner = e.img(); if (!inner) return;
-    if (inner.indexOf("xmlns") < 0) inner = inner.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
-    var svg = composeSvg(card, inner);
-    if (fmtx === "svg") save(new Blob([svg], { type: "image/svg+xml" }), base + ".svg"); else svgToPng(svg, base + ".png");
+    card.classList.add("xp-encours");
+    Promise.resolve(e.img()).then(function (inner) {
+      if (!inner) return;
+      if (inner.indexOf("xmlns") < 0) inner = inner.replace("<svg", '<svg xmlns="http://www.w3.org/2000/svg"');
+      var svg = composeSvg(card, inner);
+      if (fmtx === "svg") save(new Blob([svg], { type: "image/svg+xml" }), base + ".svg"); else svgToPng(svg, base + ".png");
+    }).catch(function (err) { console.error(err); }).then(function () { card.classList.remove("xp-encours"); });
     return;
   }
   var d = dataFor(key); if (!d) return;
