@@ -14,7 +14,7 @@
       "debut": "06:30",
       "fin": "07:00",
       "titre": "Messages de prévention",
-      "langues": "sara, ngambaye",
+      "langues": "kanembou, zaghawa, ngambaye",
       "genre": "Spots"
     },
     {
@@ -35,21 +35,21 @@
       "debut": "13:00",
       "fin": "13:30",
       "titre": "Émission du bassin du Lac",
-      "langues": "kanembou, boudouma, haoussa",
+      "langues": "kanembou",
       "genre": "Émission"
     },
     {
       "debut": "15:00",
       "fin": "15:30",
       "titre": "Émission de l'Est",
-      "langues": "zaghawa, massalit",
+      "langues": "zaghawa",
       "genre": "Émission"
     },
     {
       "debut": "17:00",
       "fin": "17:30",
       "titre": "Émission du Sud",
-      "langues": "sara, ngambaye",
+      "langues": "ngambaye",
       "genre": "Émission"
     },
     {
@@ -80,7 +80,7 @@
     {
       "titre": "Essai technique : message de prévention",
       "genre": "Spot",
-      "langue": "sara",
+      "langue": "ngambaye",
       "date": "2026-12-08",
       "duree": "8 s",
       "resume": "Signal de synthèse, sans voix.",

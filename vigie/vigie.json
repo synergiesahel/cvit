@@ -4,12 +4,12 @@
   "fuseau": "heure de N'Djaména",
   "grille": [
     { "debut": "06:00", "fin": "06:30", "titre": "Journal de la veille", "langues": "français, arabe tchadien", "genre": "Journal" },
-    { "debut": "06:30", "fin": "07:00", "titre": "Messages de prévention", "langues": "sara, ngambaye", "genre": "Spots" },
+    { "debut": "06:30", "fin": "07:00", "titre": "Messages de prévention", "langues": "kanembou, zaghawa, ngambaye", "genre": "Spots" },
     { "debut": "07:00", "fin": "08:00", "titre": "Magazine Vigie", "langues": "français, arabe tchadien", "genre": "Magazine" },
     { "debut": "12:00", "fin": "12:30", "titre": "Journal de la veille", "langues": "français, arabe tchadien", "genre": "Journal" },
-    { "debut": "13:00", "fin": "13:30", "titre": "Émission du bassin du Lac", "langues": "kanembou, boudouma, haoussa", "genre": "Émission" },
-    { "debut": "15:00", "fin": "15:30", "titre": "Émission de l'Est", "langues": "zaghawa, massalit", "genre": "Émission" },
-    { "debut": "17:00", "fin": "17:30", "titre": "Émission du Sud", "langues": "sara, ngambaye", "genre": "Émission" },
+    { "debut": "13:00", "fin": "13:30", "titre": "Émission du bassin du Lac", "langues": "kanembou", "genre": "Émission" },
+    { "debut": "15:00", "fin": "15:30", "titre": "Émission de l'Est", "langues": "zaghawa", "genre": "Émission" },
+    { "debut": "17:00", "fin": "17:30", "titre": "Émission du Sud", "langues": "ngambaye", "genre": "Émission" },
     { "debut": "18:00", "fin": "19:00", "titre": "Le débat de Vigie", "langues": "français, arabe tchadien", "genre": "Débat" },
     { "debut": "19:00", "fin": "19:30", "titre": "Journal du soir", "langues": "français, arabe tchadien", "genre": "Journal" }
   ],
