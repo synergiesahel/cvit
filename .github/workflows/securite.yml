@@ -1,0 +1,14 @@
+name: Contrôle de sécurité
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  verifier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Sources externes, empreintes et https
+        run: python3 outils/verifier_securite.py

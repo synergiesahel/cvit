@@ -23,3 +23,7 @@ Plateforme de Synergie Sahel, anciennement nommée Synex, publiée sur https://w
 - La fonction recalcule elle-même les chiffres à partir des événements validés et n'envoie à Claude que des totaux (par année, province, thématique et mois), jamais les descriptions ni les sources.
 - Garde-fous de dépense : une analyse par sélection gardée six heures en mémoire, 40 appels par heure au plus par instance. Fixer aussi un plafond de dépense sur la clé dans la console Anthropic.
 - Rédaction des textes du tableau de bord : des mots courants, pas de terme technique sans explication (« foyer », « réponse »), une notion garde le même nom partout.
+
+## Sécurité
+
+- Avant toute demande de fusion : `python3 outils/verifier_securite.py`. Toute nouvelle source externe (script, police, image, fond de carte, service) doit figurer dans la balise `Content-Security-Policy` de la page, sinon le navigateur la bloque. Marche à suivre dans `SECURITE.md`.
