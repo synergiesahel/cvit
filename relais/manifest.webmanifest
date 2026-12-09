@@ -1,0 +1,19 @@
+{
+  "name": "C-VIT Relais : saisie des incidents",
+  "short_name": "C-VIT Relais",
+  "description": "Formulaire de saisie des incidents du Chad Conflict and Violence Tracker. Fonctionne sans connexion et envoie les saisies au retour du réseau.",
+  "lang": "fr",
+  "dir": "ltr",
+  "id": "/relais/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FFFFFF",
+  "theme_color": "#0E2A47",
+  "icons": [
+    { "src": "icone-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icone-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icone-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

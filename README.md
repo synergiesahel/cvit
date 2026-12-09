@@ -15,6 +15,20 @@ Plateforme C-VIT de Synergie Sahel, publiée sur https://www.cvit.synergiesahel.
 - Série historique : Logone Oriental, Mandoul et Moyen-Chari (mai 2021 à février 2026), collectée par le CRASH.
 - Les analyses de la page Impact et les chiffres de l'Aperçu portent encore sur la série historique : les étendre aux 23 provinces quand les données de 2027 sont validées.
 
+## Collecte hors connexion (espace relais)
+
+Le formulaire de l'espace relais marche comme un lien Kobo ouvert dans Chrome : il s'ouvre et enregistre les saisies sans réseau, puis les envoie quand la connexion revient.
+
+- Lien à diffuser aux relais : https://www.cvit.synergiesahel.org/relais/
+- Première fois, avec du réseau : le relais ouvre le lien dans Chrome et se connecte. La page, ses scripts et son compte sont alors gardés sur le téléphone. Chrome propose « Installer sur cet appareil » (ou menu ⋮, « Ajouter à l'écran d'accueil ») : l'icône C-VIT Relais ouvre ensuite le formulaire en plein écran.
+- Sans réseau : chaque saisie validée par le formulaire est rangée dans la boîte d'envoi du téléphone (IndexedDB). Le bandeau et l'onglet « Mes saisies » indiquent combien de saisies attendent.
+- Au retour du réseau : la boîte se vide seule (retour de la connexion, toutes les minutes, à la réouverture de la page, synchronisation en arrière-plan de Chrome) ; le bouton « Envoyer maintenant » force l'envoi.
+- Une saisie refusée par la base reste sur le téléphone avec le motif du refus, pour être corrigée puis renvoyée.
+- Doublons : chaque saisie porte un identifiant créé sur le téléphone (`uuid_client`). Appliquer la migration `supabase/migrations/20261209_incidents_uuid_client.sql` dans l'éditeur SQL de Supabase. Tant qu'elle ne l'est pas, le formulaire fonctionne quand même et vérifie, avant de renvoyer une saisie, qu'elle n'est pas déjà arrivée.
+- Carte : sans réseau, seuls les fonds de carte déjà affichés sur le téléphone apparaissent. Le bouton « Utiliser ma position » (GPS) marche sans réseau.
+- Limites : la création du compte et la première connexion demandent du réseau ; les onglets de l'administrateur (validation, comptes, import) aussi. Se déconnecter ne supprime pas les saisies en attente : elles partent à la prochaine connexion du même compte.
+- Fichiers : `relais/sw.js` (cache de la page), `relais/manifest.webmanifest` et les icônes `relais/icone-*.png`. Après toute modification de `relais/index.html` ou d'une bibliothèque, changer la valeur `VERSION` en tête de `relais/sw.js` pour que les téléphones prennent la nouvelle version.
+
 ## Analyse par IA du tableau de bord
 
 - La section « Analyse par IA » du tableau de bord appelle la fonction Supabase `analyse-ia` (code dans `supabase/functions/analyse-ia/`), qui interroge l'API Claude d'Anthropic.
