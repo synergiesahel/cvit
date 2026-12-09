@@ -6,7 +6,7 @@ Plateforme C-VIT de Synergie Sahel, publiée sur https://www.cvit.synergiesahel.
 - `tableau-de-bord/` : tableau de bord public. Il lit les événements validés de la base Supabase (projet `rvsqkczcpqhodvyakppq`, organisation Ikabo).
 - `relais/` : espace des relais, qui saisissent les incidents, et de l'administrateur, qui valide les saisies, active les comptes et importe le fichier du CRASH.
 - Une saisie de relais n'apparaît dans le tableau de bord qu'après validation par l'administrateur.
-- Les chiffres de la page Aperçu (378 événements, 135 localités, 50 acteurs, 383 décès, bilans par province) viennent de l'ancien tableau de bord : les mettre à jour à partir du nouveau une fois le fichier du CRASH importé.
+- Les chiffres de la page Aperçu (400 événements, 50 acteurs, 385 décès) et ceux de la page Impact (220 événements et 293 décès liés aux conflits entre éleveurs et agriculteurs) ont été vérifiés contre la base le 9 décembre 2026. Les motions 2, 3 et 6 portent aussi ces chiffres.
 
 ## Couverture et collecte
 
@@ -24,7 +24,7 @@ Le formulaire de l'espace relais marche comme un lien Kobo ouvert dans Chrome : 
 - Sans réseau : chaque saisie validée par le formulaire est rangée dans la boîte d'envoi du téléphone (IndexedDB). Le bandeau et l'onglet « Mes saisies » indiquent combien de saisies attendent.
 - Au retour du réseau : la boîte se vide seule (retour de la connexion, toutes les minutes, à la réouverture de la page, synchronisation en arrière-plan de Chrome) ; le bouton « Envoyer maintenant » force l'envoi.
 - Une saisie refusée par la base reste sur le téléphone avec le motif du refus, pour être corrigée puis renvoyée.
-- Doublons : chaque saisie porte un identifiant créé sur le téléphone (`uuid_client`). Appliquer la migration `supabase/migrations/20261209_incidents_uuid_client.sql` dans l'éditeur SQL de Supabase. Tant qu'elle ne l'est pas, le formulaire fonctionne quand même et vérifie, avant de renvoyer une saisie, qu'elle n'est pas déjà arrivée.
+- Doublons : chaque saisie porte un identifiant créé sur le téléphone (`uuid_client`). La migration `supabase/migrations/20261209_incidents_uuid_client.sql` est appliquée depuis le 9 décembre 2026 (index unique). Sur une base sans cette colonne, le formulaire vérifie avant tout renvoi que la saisie n'est pas déjà arrivée.
 - Carte : sans réseau, seuls les fonds de carte déjà affichés sur le téléphone apparaissent. Le bouton « Utiliser ma position » (GPS) marche sans réseau.
 - Limites : la création du compte et la première connexion demandent du réseau ; les onglets de l'administrateur (validation, comptes, import) aussi. Se déconnecter ne supprime pas les saisies en attente : elles partent à la prochaine connexion du même compte.
 - Fichiers : `relais/sw.js` (cache de la page), `relais/manifest.webmanifest` et les icônes `relais/icone-*.png`. Après toute modification de `relais/index.html` ou d'une bibliothèque, changer la valeur `VERSION` en tête de `relais/sw.js` pour que les téléphones prennent la nouvelle version.

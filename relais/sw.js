@@ -4,7 +4,7 @@
    Les saisies elles-mêmes sont gardées par la page dans IndexedDB (boîte d'envoi), pas ici.
    À chaque changement de la page ou d'une bibliothèque, augmenter VERSION. */
 "use strict";
-var VERSION = "cvit-relais-2026-12-09";
+var VERSION = "cvit-relais-2026-12-09b";
 var CARTE = "cvit-relais-carte";
 var MAX_TUILES = 400;
 
