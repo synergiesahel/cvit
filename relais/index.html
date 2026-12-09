@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdn.jsdelivr.net; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://tile.openstreetmap.org https://cdn.jsdelivr.net; connect-src 'self' https://rvsqkczcpqhodvyakppq.supabase.co wss://rvsqkczcpqhodvyakppq.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <script>
 /* HTTPS toujours : une adresse ouverte en http est renvoyée vers sa version chiffrée (hors essais en local) */
 if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace("https://" + location.host + location.pathname + location.search + location.hash);
@@ -12,7 +14,7 @@ if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%230E2A47'/%3E%3Cg transform='translate%288 8%29'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='8' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='24' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='40' cy='24' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='24' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='8' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='24' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='40' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='56' cy='40' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='56' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='56' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='56' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='56' r='6' fill='%23FF6B4A'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H" crossorigin="anonymous" referrerpolicy="no-referrer">
 <style>
 :root{--tint:#EEF1F5;--border:#E3E7EC;--border-strong:#CBD2DA;--text:#14202E;--muted:#4F5B69;--accent:#0E2A47;--accent-hover:#0A1E33;--soft:rgba(14,42,71,.07);--alert:#C8321F;--peace:#2E7D4F;--font:"Plus Jakarta Sans",system-ui,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
 *{box-sizing:border-box}html,body{margin:0}body{font-family:var(--font);color:var(--text);background:#fff;font-size:15.5px;-webkit-font-smoothing:antialiased}
@@ -187,8 +189,12 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
 
 <datalist id="dlDep"></datalist><datalist id="dlCom"></datalist><datalist id="dlLoc"></datalist><datalist id="dlSev"></datalist><datalist id="dlSth"></datalist><datalist id="dlAct"></datalist><datalist id="dlSrc"></datalist>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0/dist/umd/supabase.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+<script>
+/* Cette page ne s'affiche jamais dans le cadre d'un autre site : un cadre invisible pourrait détourner les clics d'un administrateur connecté */
+if (window.top !== window.self) { document.documentElement.style.display = "none"; try { window.top.location = window.self.location.href; } catch (e) {} }
+</script>
 <script>
 (function () {
 "use strict";
@@ -204,6 +210,8 @@ var DRAFT = "synex_brouillon_v1";
 var ME = null, PROFILE = null, editId = null, pickMap = null, pickMarker = null, PROFILS = {};
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+/* Une adresse saisie ne devient un lien que si elle commence par http ou https : jamais de « javascript: » ni d'autre schéma */
+var lien = function (u) { u = String(u == null ? "" : u).trim(); if (/^https?:\/\//i.test(u)) return u; if (/^www\.[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(u)) return "https://" + u; return ""; };
 var fdate = function (iso) { if (!iso) return ""; var d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); };
 var say = function (id, t, cls) { var m = $(id); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); };
 var STAT = { en_attente: ["En attente", "t-att"], valide: ["Validée", "t-val"], rejete: ["Rejetée", "t-rej"] };
@@ -370,7 +378,7 @@ function card(x, actions) {
   return '<article class="item" data-id="' + x.id + '"><div class="item-h"><div><h3>' + esc(x.evenement) + (x.sous_evenement ? " · " + esc(x.sous_evenement) : "") + '</h3><p class="meta">' + fdate(x.date_evenement) + " · " + esc([x.localite, x.commune, x.departement, x.province].filter(Boolean).join(", ")) + (x.latitude != null ? " · " + x.latitude.toFixed(4) + ", " + x.longitude.toFixed(4) : " · sans coordonnées") + '</p></div><span class="tag ' + st[1] + '">' + st[0] + "</span></div>" +
     (x.description ? '<p class="desc">' + esc(x.description) + "</p>" : "") +
     '<div class="kv">' + [["Thématique", [x.thematique, x.sous_thematique].filter(Boolean).join(" · ")], ["Acteurs", [x.acteur1, x.acteur2].filter(Boolean).join(" / ")], ["Source", x.source], ["Saisie", (x.origine === "import" ? "Import CRASH" : by ? (by.nom || by.email) : "Relais") + ", " + fdate(x.soumis_le)]].filter(function (k) { return k[1]; }).map(function (k) { return "<div><span>" + k[0] + "</span><br>" + esc(k[1]) + "</div>"; }).join("") + bil.map(function (b) { return "<div><span>" + b[0] + "</span><br>" + b[1] + "</div>"; }).join("") + "</div>" +
-    (x.url ? '<p class="meta"><a href="' + esc(x.url) + '" target="_blank" rel="noopener">Ouvrir la source</a></p>' : "") +
+    (lien(x.url) ? '<p class="meta"><a href="' + esc(lien(x.url)) + '" target="_blank" rel="noopener noreferrer">Ouvrir la source</a></p>' : (x.url ? '<p class="meta">Lien saisi, non cliquable : ' + esc(x.url) + "</p>" : "")) +
     (x.statut === "rejete" && x.motif_rejet ? '<p class="msg err">Motif du rejet : ' + esc(x.motif_rejet) + "</p>" : "") +
     (actions ? '<div class="row">' + actions + "</div>" : "") + "</article>";
 }
