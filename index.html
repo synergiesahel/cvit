@@ -725,6 +725,53 @@ body.vg-ecoute{padding-bottom:60px}
 .vg-une-bloc .vg-etat.direct{color:#fff}
 .vg-une-bloc .vg-titre{font-size:16px;font-weight:700;letter-spacing:0;margin:0 0 2px;line-height:1.3}
 .vg-une-bloc .vg-sous{font-size:13.5px;color:rgba(255,255,255,.78)}
+.vg-tr{position:relative;z-index:1;height:clamp(64px,9.5vw,132px);overflow:hidden;background:var(--fond,#fff)}
+.vg-tr .motion{display:block;height:100%}
+.vg-tr .motion img,.vg-tr noscript img{display:block;width:100%;height:100%;aspect-ratio:auto;object-fit:cover}
+.page>.vg-tr+section.sec{padding-top:clamp(28px,4vw,52px)}
+.vg-essai{margin:0;padding:10px max(var(--gutter),calc((100vw - var(--page-max)) / 2 + var(--gutter)));background:#FFF4D6;color:#3F2F00;font-size:14px;line-height:1.5;border-bottom:1px solid #E6CF8A}
+.vg-essai[hidden]{display:none}
+.vg-essai a{color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;margin-left:8px;white-space:nowrap}
+/* En-têtes de section avec fond animé : le texte tient la gauche, le mouvement la droite */
+.vg-entete{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;min-height:clamp(210px,21vw,280px);margin-bottom:clamp(8px,1.4vw,18px)}
+.vg-entete .section-lede{margin-bottom:0}
+.vg-entete .vg-tout{margin-top:14px}
+.vg-fond{position:absolute;z-index:-1;top:0;bottom:0;right:calc(-1 * var(--gutter));aspect-ratio:1600/600;pointer-events:none}
+.vg-fond img{display:block;width:100%;height:100%;aspect-ratio:auto}
+.vg-entete--nuit{color:#fff;background:var(--t1);box-shadow:0 0 0 100vmax var(--t1);clip-path:inset(0 -100vmax);padding-block:clamp(28px,3.4vw,44px);margin-bottom:clamp(22px,2.6vw,32px);min-height:clamp(230px,23vw,300px)}
+.vg-entete--nuit .h2{color:#fff}.vg-entete--nuit .section-lede{color:rgba(255,255,255,.82)}
+.vg-fond--plein{right:auto;left:50%;width:100vw;transform:translateX(-50%);aspect-ratio:auto}
+.vg-fond--plein img{object-fit:cover}
+.vg-ecoute-sec{padding-top:0}
+.page>.vg-tr+section.vg-ecoute-sec{padding-top:0}
+.vg-em{box-shadow:0 22px 44px -34px rgba(14,42,71,.55);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.vg-em:hover{transform:translateY(-5px);box-shadow:0 30px 54px -32px rgba(14,42,71,.6)}
+.vg-une-bloc{box-shadow:0 28px 52px -34px rgba(14,42,71,.7)}
+.vg-antenne{background:#fff}
+@media (max-width:900px){.vg-fond:not(.vg-fond--plein){display:none}.vg-entete{min-height:0}.vg-entete--nuit{min-height:0}.vg-fond--plein{opacity:.45}}
+@media (prefers-reduced-motion:reduce){.vg-em,.vg-em:hover{transition:none;transform:none}}
+/* Blocs de couleur : un volet bleu nuit puis un volet bleu clair balaient le bloc à son entrée dans l'écran */
+.vg-volet{position:relative}
+.js-motion .vg-volet::before,.js-motion .vg-volet::after{content:"";position:absolute;z-index:3;top:0;bottom:0;left:50%;width:100vw;margin-left:-50vw;pointer-events:none;clip-path:inset(0 0 0 0);transition:clip-path 1s var(--ease)}
+.js-motion .vg-volet::before{background:var(--v2,var(--t3));transition-delay:.16s}
+.js-motion .vg-volet::after{background:var(--v1,var(--t1))}
+.js-motion .vg-volet.in::before,.js-motion .vg-volet.in::after{clip-path:inset(0 0 0 100%)}
+.js-motion .vg-volet>*:not(.vg-fond){opacity:0;transform:translateY(16px);transition:opacity .7s var(--ease) .55s,transform .7s var(--ease) .55s}
+.js-motion .vg-volet.in>*:not(.vg-fond){opacity:1;transform:none}
+/* Boucle d'information : quatre blocs du bleu nuit au gris, dévoilés l'un après l'autre */
+.vg-boucle{border-top:0;gap:0}
+.vg-boucle li,.vg-boucle li+li{padding:22px 22px 24px;border-left:0;min-height:168px}
+.vg-boucle li:nth-child(1){background:var(--t1)}.vg-boucle li:nth-child(2){background:var(--t2)}.vg-boucle li:nth-child(3){background:var(--t3)}.vg-boucle li:nth-child(4){background:var(--band)}
+.vg-boucle li:nth-child(-n+2) .vg-etape,.vg-boucle li:nth-child(-n+2) .vg-etape::after{color:#fff}
+.vg-boucle li:nth-child(-n+2) .vg-texte{color:rgba(255,255,255,.86)}
+.vg-boucle li:nth-child(n+3) .vg-texte{color:var(--text)}
+.js-motion .vg-volet-suite li{clip-path:inset(0 100% 0 0);transition:clip-path .8s var(--ease);transition-delay:calc(var(--n,0) * 200ms)}
+.js-motion .vg-volet-suite.in li{clip-path:inset(0 0 0 0)}
+.js-motion .vg-volet-suite li>*{opacity:0;transform:translateX(-14px);transition:opacity .55s var(--ease),transform .55s var(--ease);transition-delay:calc(var(--n,0) * 200ms + 380ms)}
+.js-motion .vg-volet-suite.in li>*{opacity:1;transform:none}
+.vg-boucle li:nth-child(2){--n:1}.vg-boucle li:nth-child(3){--n:2}.vg-boucle li:nth-child(4){--n:3}
+@media (max-width:820px){.vg-boucle li,.vg-boucle li+li{padding:18px 20px;border-bottom:0;min-height:0}}
+@media (prefers-reduced-motion:reduce){.js-motion .vg-volet::before,.js-motion .vg-volet::after{display:none}.js-motion .vg-volet>*:not(.vg-fond),.js-motion .vg-volet-suite li,.js-motion .vg-volet-suite li>*{opacity:1!important;transform:none!important;clip-path:none!important;transition:none!important}}
 .vg-rub{margin:0;padding-top:12px;border-top:3px solid var(--t1);font-size:17px;font-weight:800;line-height:1.25;letter-spacing:-.01em}
 .vg-antenne-l{list-style:none;margin:10px 0 0;padding:0}
 .vg-antenne-l li{display:grid;grid-template-columns:62px minmax(0,1fr);gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--border)}
@@ -735,8 +782,6 @@ body.vg-ecoute{padding-bottom:60px}
 .vg-ant-j{display:inline-block;margin-left:8px;font-size:12px;font-weight:600;color:var(--text-muted)}
 .vg-antenne-l li.cours .vg-ant-h{color:var(--alert)}
 .vg-antenne-n{margin:12px 0 0;font-size:12.5px;line-height:1.5;color:var(--text-muted)}
-.vg-tete{display:flex;justify-content:space-between;align-items:flex-end;gap:16px 28px;flex-wrap:wrap;margin-bottom:12px}
-.vg-tete .h2{margin:0}
 .vg-tout{font-size:14.5px;font-weight:600;color:var(--accent);text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
 .vg-cartes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,2.6vw,32px);margin-top:22px}
 .vg-cartes .vg-vide{grid-column:1/-1}
@@ -828,7 +873,7 @@ body.vg-ecoute{padding-bottom:60px}
 <figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="4 sur 9 : Prise en charge" style="--k:3"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/960px-H%C3%B4pital_provincial_de_Doba.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1920px-H%C3%B4pital_provincial_de_Doba.jpg 1920w" sizes="100vw" width="4000" height="3000" alt="Portail d'entrée de l'hôpital provincial de Doba" style="object-position:50% 28%" decoding="async"><a class="defile-carte" href="#/prise-en-charge"><span class="defile-kicker">Prise en charge</span><span class="defile-titre">Un guichet unique pour ne raconter son histoire qu'une fois</span><span class="defile-lien">Voir la prise en charge</span></a><figcaption>Entrée de l'hôpital provincial de Doba. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:H%C3%B4pital_provincial_de_Doba.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="5 sur 9 : Prévention" style="--k:4"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="100vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" decoding="async"><a class="defile-carte" href="#/prevention"><span class="defile-kicker">Prévention</span><span class="defile-titre">La prévention se mesure comme les incidents</span><span class="defile-lien">Lire la suite</span></a><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="6 sur 9 : Radios relais" style="--k:5"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/960px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1920px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1920w" sizes="100vw" width="5184" height="3456" alt="Bâtiment ancien en briques ombragé par un arbre, à Mongo, au Guéra" style="object-position:50% 58%" decoding="async"><a class="defile-carte" href="#/radios"><span class="defile-kicker">Radios relais</span><span class="defile-titre">33 radios relaient la veille dans 19 provinces</span><span class="defile-lien">Voir la carte</span></a><figcaption>Mongo, au Guéra, ville de la Radio communautaire de Mongo. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Anciennes_habitations_dans_la_ville_de_Mongo.jpg" target="_blank" rel="noopener">Fatakaya</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
-<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="7 sur 9 : Vigie" style="--k:6"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/1280px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/960px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/1280px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 1920w" sizes="100vw" width="1920" height="1294" alt="Pêcheurs debout sur des pirogues, qu'ils poussent à la perche entre les herbes du lac Tchad" style="object-position:50% 72%" decoding="async"><a class="defile-carte" href="#/vigie"><span class="defile-kicker">Vigie</span><span class="defile-titre">Vigie rendra aux 33 radios relais la veille analysée, en neuf langues</span><span class="defile-lien">Écouter Vigie</span></a><figcaption>Pirogues de pêcheurs sur le lac Tchad, 1977. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg" target="_blank" rel="noopener">Ryszard Vorbrich</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0 PL</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="7 sur 9 : Vigie" style="--k:6"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/1280px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/960px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/1280px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 1920w" sizes="100vw" width="1920" height="1294" alt="Pêcheurs debout sur des pirogues, qu'ils poussent à la perche entre les herbes du lac Tchad" style="object-position:50% 72%" decoding="async"><a class="defile-carte" href="#/vigie"><span class="defile-kicker">Vigie</span><span class="defile-titre">Vigie rendra la veille analysée aux 33 radios relais, d'abord en trois langues locales</span><span class="defile-lien">Écouter Vigie</span></a><figcaption>Pirogues de pêcheurs sur le lac Tchad, 1977. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg" target="_blank" rel="noopener">Ryszard Vorbrich</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/pl/deed.fr" target="_blank" rel="noopener">CC BY-SA 3.0 PL</a>, Wikimedia Commons.</figcaption></figure>
 <figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="8 sur 9 : News" style="--k:7"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/960px-La_ville_de_Moundou.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1920px-La_ville_de_Moundou.jpg 1920w" sizes="100vw" width="4128" height="3096" alt="Toits et arbres de la ville de Moundou vus d'en haut" style="object-position:50% 45%" decoding="async"><a class="defile-carte" href="#/news"><span class="defile-kicker">News</span><span class="defile-titre">Incidents, médiations et accords : l'actualité de la veille</span><span class="defile-lien">Lire l'actualité</span></a><figcaption>Moundou vue d'en haut. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:La_ville_de_Moundou.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="9 sur 9 : Contact" style="--k:8"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/960px-Canton_Nassian.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1920px-Canton_Nassian.jpg 1920w" sizes="100vw" width="4000" height="3000" alt="Piste de terre rouge sous les arbres dans le canton de Nassian" style="object-position:50% 60%" decoding="async"><a class="defile-carte" href="#/contact"><span class="defile-kicker">Contact</span><span class="defile-titre">Une réponse sous 48 heures</span><span class="defile-lien">Écrire à l'équipe</span></a><figcaption>Piste dans le canton de Nassian. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Canton_Nassian.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 </div>
@@ -1171,7 +1216,7 @@ body.vg-ecoute{padding-bottom:60px}
 <figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/1280px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/960px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg/1280px-%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/7/7f/%C5%81odzie_rybak%C3%B3w_przy_wyj%C5%9Bciu_na_jezioro_-_Jezioro_Czad_-_001268s.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="1920" height="1294" alt="Pêcheurs debout sur des pirogues, qu'ils poussent à la perche entre les herbes du lac Tchad" style="object-position:50% 72%" loading="lazy" decoding="async"></figure>
 <a class="splitblock-color" href="#/vigie">
 <span class="splitblock-kicker">Vigie</span>
-<span class="splitblock-title">Vigie rendra aux 33 radios relais la veille analysée, en neuf langues</span>
+<span class="splitblock-title">Vigie rendra la veille analysée aux 33 radios relais, d'abord en trois langues locales</span>
 <span class="splitblock-link">Écouter Vigie</span>
 </a>
 </section>
@@ -1184,13 +1229,14 @@ body.vg-ecoute{padding-bottom:60px}
 <button type="button" class="vg-fil-b" id="vgFilB" aria-pressed="false" aria-label="Arrêter le défilement"><i aria-hidden="true"></i></button>
 </div>
 </div>
+<p class="vg-essai" id="vgEssai" hidden><b>Mode essai.</b> Le direct et les programmes de cette page sont des signaux de synthèse, diffusés pour vérifier le lecteur. <a href="./#/vigie">Revenir à la page publique</a></p>
 <section class="sec ban-sec vg-une-sec">
 <div class="vg-une">
 <div class="vg-une-g">
 <figure class="ban vg-une-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/March%C3%A9_central_de_N%27djamena.jpg/1280px-March%C3%A9_central_de_N%27djamena.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/March%C3%A9_central_de_N%27djamena.jpg/960px-March%C3%A9_central_de_N%27djamena.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/March%C3%A9_central_de_N%27djamena.jpg/1280px-March%C3%A9_central_de_N%27djamena.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/f5/March%C3%A9_central_de_N%27djamena.jpg/1920px-March%C3%A9_central_de_N%27djamena.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4032" height="1960" alt="Entrée sud du marché central de N'Djaména, parasols et passants devant la porte" style="object-position:50% 62%" decoding="async"><figcaption>Marché central de N'Djaména, entrée sud. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:March%C3%A9_central_de_N%27djamena.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons</figcaption></figure>
 <div class="vg-une-bloc">
 <p class="vg-une-k">Vigie, la web radio du C-VIT</p>
-<h1 class="page-title page-title-anchor vg-une-t" tabindex="-1">Vigie rendra aux 33 radios relais la veille analysée, en neuf langues</h1>
+<h1 class="page-title page-title-anchor vg-une-t" tabindex="-1">Vigie rendra la veille analysée aux 33 radios relais, d'abord en trois langues locales</h1>
 <div class="vg-lecteur">
 <button type="button" class="vg-play" id="vgPlay" aria-label="Écouter Vigie en direct" aria-pressed="false" disabled><i aria-hidden="true"></i></button>
 <div class="vg-info">
@@ -1208,51 +1254,58 @@ body.vg-ecoute{padding-bottom:60px}
 </aside>
 </div>
 </section>
+<div class="vg-tr" style="--fond:#fff" aria-hidden="true"><span class="motion"><img data-src="motions/v3-cadran.svg" width="1600" height="160" alt="" decoding="async"></span><noscript><img src="motions/v3-cadran.svg" width="1600" height="160" alt="" loading="lazy"></noscript></div>
 <section class="sec pt-page pb-lg vg-veille" aria-labelledby="vgVeilleT">
-<div class="vg-tete"><h2 class="h2" id="vgVeilleT" style="max-width:28ch">Les derniers événements validés par l'administrateur du C-VIT</h2><a class="vg-tout" href="#/tableau-de-bord">Voir tous les événements <span aria-hidden="true">&#8594;</span></a></div>
-<p class="section-lede mw" style="--mw:62ch" id="vgVeilleL">Chaque fiche vient de la base du C-VIT, où un incident n'est publié qu'après validation. Vigie en tirera ses journaux.</p>
+<div class="vg-entete"><span class="motion vg-fond" aria-hidden="true"><img data-src="motions/s4-signal.svg" width="1600" height="600" alt="" decoding="async"></span><h2 class="h2" id="vgVeilleT" style="max-width:22ch;margin-bottom:12px">Les derniers événements validés par l'administrateur du C-VIT</h2>
+<p class="section-lede mw" style="--mw:52ch" id="vgVeilleL">Chaque fiche vient de la base du C-VIT, où un incident n'est publié qu'après validation. Vigie en tirera ses journaux.</p>
+<a class="vg-tout" href="#/tableau-de-bord">Voir tous les événements <span aria-hidden="true">&#8594;</span></a></div>
 <div class="vg-cartes" id="vgCartes" aria-live="polite"><p class="vg-vide">Lecture de la base en cours.</p></div>
 </section>
-<section class="sec band pb-lg vg-emissions">
-<h2 class="h2" style="max-width:26ch;margin-bottom:12px">Trois émissions régionales parlent aux auditeurs dans sept langues locales</h2>
-<p class="section-lede mw" style="--mw:62ch">Le bassin du Lac, l'Est et le Sud ont chacun une tranche quotidienne de trente minutes, que les radios relais de la zone rediffusent.</p>
+<div class="vg-tr" style="--fond:#fff" aria-hidden="true"><span class="motion"><img data-src="motions/v1-onde-a.svg" width="1600" height="160" alt="" decoding="async"></span><noscript><img src="motions/v1-onde-a.svg" width="1600" height="160" alt="" loading="lazy"></noscript></div>
+<section class="sec band pb-lg vg-emissions vg-volet">
+<div class="vg-entete"><span class="motion vg-fond" aria-hidden="true"><img data-src="motions/s2-egaliseur.svg" width="1600" height="600" alt="" decoding="async"></span><h2 class="h2" style="max-width:24ch;margin-bottom:12px">Trois émissions régionales ouvrent en kanembou, en zaghawa et en ngambaye</h2>
+<p class="section-lede mw" style="--mw:52ch">Le bassin du Lac, l'Est et le Sud ont chacun une tranche quotidienne de trente minutes, que les radios relais de la zone rediffusent. D'autres langues s'ajouteront, émission par émission.</p></div>
 <div class="vg-rubs">
-<article class="vg-em"><figure class="vg-em-ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/1280px-Lake_chad_shore_%28detilt%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/960px-Lake_chad_shore_%28detilt%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/1280px-Lake_chad_shore_%28detilt%29.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/1920px-Lake_chad_shore_%28detilt%29.jpg 1920w" sizes="(max-width:820px) 100vw, 340px" width="3608" height="2233" alt="Rive du lac Tchad : eau calme, herbes et arbres sur la berge opposée" style="object-position:50% 55%" loading="lazy" decoding="async"></figure><div class="vg-em-c"><p class="vg-em-h">13 h à 13 h 30</p><h3 class="vg-em-t">Émission du bassin du Lac</h3><p class="vg-em-l">Kanembou, boudouma, haoussa</p><p class="vg-em-cr">Rive du lac Tchad, côté nigérian. Photo redressée et recadrée : <a href="https://commons.wikimedia.org/wiki/File:Lake_chad_shore_(detilt).jpg" target="_blank" rel="noopener">Coolthoom1</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</p></div></article>
-<article class="vg-em"><figure class="vg-em-ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/1280px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/960px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/1280px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/1920px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 340px" width="3264" height="2448" alt="Troupeau de bovins traversant une plaine sèche près d'Abéché" style="object-position:50% 60%" loading="lazy" decoding="async"></figure><div class="vg-em-c"><p class="vg-em-h">15 h à 15 h 30</p><h3 class="vg-em-t">Émission de l'Est</h3><p class="vg-em-l">Zaghawa, massalit</p><p class="vg-em-cr">Troupeau près d'Abéché. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg" target="_blank" rel="noopener">Chrisrosenk</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</p></div></article>
-<article class="vg-em"><figure class="vg-em-ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/1280px-La_ville_de_Moundou_2.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/960px-La_ville_de_Moundou_2.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/1280px-La_ville_de_Moundou_2.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/1920px-La_ville_de_Moundou_2.jpg 1920w" sizes="(max-width:820px) 100vw, 340px" width="4128" height="3096" alt="Toits et arbres de Moundou vus d'en haut" style="object-position:50% 50%" loading="lazy" decoding="async"></figure><div class="vg-em-c"><p class="vg-em-h">17 h à 17 h 30</p><h3 class="vg-em-t">Émission du Sud</h3><p class="vg-em-l">Sara, ngambaye</p><p class="vg-em-cr">Moundou vue d'en haut. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:La_ville_de_Moundou_2.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</p></div></article>
+<article class="vg-em"><figure class="vg-em-ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/1280px-Lake_chad_shore_%28detilt%29.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/960px-Lake_chad_shore_%28detilt%29.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/1280px-Lake_chad_shore_%28detilt%29.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/5/59/Lake_chad_shore_%28detilt%29.jpg/1920px-Lake_chad_shore_%28detilt%29.jpg 1920w" sizes="(max-width:820px) 100vw, 340px" width="3608" height="2233" alt="Rive du lac Tchad : eau calme, herbes et arbres sur la berge opposée" style="object-position:50% 55%" loading="lazy" decoding="async"></figure><div class="vg-em-c"><p class="vg-em-h">13 h à 13 h 30</p><h3 class="vg-em-t">Émission du bassin du Lac</h3><p class="vg-em-l">En kanembou</p><p class="vg-em-cr">Rive du lac Tchad, côté nigérian. Photo redressée et recadrée : <a href="https://commons.wikimedia.org/wiki/File:Lake_chad_shore_(detilt).jpg" target="_blank" rel="noopener">Coolthoom1</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</p></div></article>
+<article class="vg-em"><figure class="vg-em-ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/1280px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/960px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/1280px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg/1920px-Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 340px" width="3264" height="2448" alt="Troupeau de bovins traversant une plaine sèche près d'Abéché" style="object-position:50% 60%" loading="lazy" decoding="async"></figure><div class="vg-em-c"><p class="vg-em-h">15 h à 15 h 30</p><h3 class="vg-em-t">Émission de l'Est</h3><p class="vg-em-l">En zaghawa</p><p class="vg-em-cr">Troupeau près d'Abéché. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Traversee_du_troupeau_%C3%A0_Ab%C3%A9ch%C3%A9.jpg" target="_blank" rel="noopener">Chrisrosenk</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</p></div></article>
+<article class="vg-em"><figure class="vg-em-ph"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/1280px-La_ville_de_Moundou_2.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/960px-La_ville_de_Moundou_2.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/1280px-La_ville_de_Moundou_2.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/1/1a/La_ville_de_Moundou_2.jpg/1920px-La_ville_de_Moundou_2.jpg 1920w" sizes="(max-width:820px) 100vw, 340px" width="4128" height="3096" alt="Toits et arbres de Moundou vus d'en haut" style="object-position:50% 50%" loading="lazy" decoding="async"></figure><div class="vg-em-c"><p class="vg-em-h">17 h à 17 h 30</p><h3 class="vg-em-t">Émission du Sud</h3><p class="vg-em-l">En ngambaye</p><p class="vg-em-cr">Moundou vue d'en haut. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:La_ville_de_Moundou_2.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons</p></div></article>
 </div>
 </section>
+<div class="vg-tr" style="--fond:#EBEFF4" aria-hidden="true"><span class="motion"><img data-src="motions/v2-egaliseur-b.svg" width="1600" height="160" alt="" decoding="async"></span><noscript><img src="motions/v2-egaliseur-b.svg" width="1600" height="160" alt="" loading="lazy"></noscript></div>
 <section class="sec pt-page pb-lg">
-<h2 class="h2" style="max-width:26ch;margin-bottom:12px">Un incident signalé par une radio lui revient en analyse, en message et en émission</h2>
-<p class="section-lede mw" style="--mw:62ch">Vigie est la web radio du C-VIT. Les radios communautaires signalent les incidents ; Vigie leur renvoie les analyses, les messages de prévention et les émissions à rediffuser chez elles.</p>
-<ol class="vg-boucle">
+<div class="vg-entete"><span class="motion vg-fond" aria-hidden="true"><img data-src="motions/s6-relais.svg" width="1600" height="600" alt="" decoding="async"></span><h2 class="h2" style="max-width:24ch;margin-bottom:12px">Un incident signalé par une radio lui revient en analyse, en message et en émission</h2>
+<p class="section-lede mw" style="--mw:52ch">Vigie est la web radio du C-VIT. Les radios communautaires signalent les incidents ; Vigie leur renvoie les analyses, les messages de prévention et les émissions à rediffuser chez elles.</p></div>
+<ol class="vg-boucle vg-volet-suite">
 <li><span class="vg-etape">Signalement</span><span class="vg-texte">La radio relais saisit l'incident dans son espace relais, ou le transmet par WhatsApp, SMS ou appel.</span></li>
 <li><span class="vg-etape">Vérification</span><span class="vg-texte">L'administrateur du C-VIT confirme l'incident et le qualifie selon la grille de gravité.</span></li>
 <li><span class="vg-etape">Analyse</span><span class="vg-texte">L'analyste rapproche l'incident de la série du district et rédige la note mensuelle de la province.</span></li>
 <li><span class="vg-etape">Diffusion</span><span class="vg-texte">Vigie en tire un journal, un message de prévention ou une alerte, que la radio rediffuse dans la langue de ses auditeurs.</span></li>
 </ol>
 </section>
-<section class="sec band pb-lg">
-<h2 class="h2" style="max-width:24ch;margin-bottom:12px">Neuf langues se partagent la grille, du journal de 6 heures au journal du soir</h2>
-<p class="section-lede mw" style="--mw:62ch">Français, arabe tchadien, sara, ngambaye, zaghawa, massalit, kanembou, boudouma et haoussa. Les radios locales adaptent les autres langues de leur zone à partir des textes fournis.</p>
+<div class="vg-tr" style="--fond:#fff" aria-hidden="true"><span class="motion"><img data-src="motions/v5-antenne-a.svg" width="1600" height="160" alt="" decoding="async"></span><noscript><img src="motions/v5-antenne-a.svg" width="1600" height="160" alt="" loading="lazy"></noscript></div>
+<section class="sec band pb-lg vg-volet">
+<h2 class="h2" style="max-width:24ch;margin-bottom:12px">Cinq langues se partagent la grille au lancement, du journal de 6 heures au journal du soir</h2>
+<p class="section-lede mw" style="--mw:62ch">Le français et l'arabe tchadien portent les journaux, le magazine et le débat. Le kanembou, le zaghawa et le ngambaye portent les émissions régionales et les messages de prévention. Des émissions dans d'autres langues pourront s'ajouter à la grille, et les radios locales adaptent les textes fournis aux autres langues de leur zone.</p>
 <div class="tbl-wrap" tabindex="0" role="region" aria-label="Grille des programmes de Vigie"><table class="rtbl vg-grille"><thead><tr><th scope="col">Horaire</th><th scope="col">Programme</th><th scope="col">Langues</th><th scope="col">Genre</th></tr></thead><tbody id="vgGrille"><tr><td colspan="4">Chargement de la grille.</td></tr></tbody></table></div>
 <p class="tbl-src">Grille prévue au lancement, en heure de N'Djaména. En dehors de ces tranches, Vigie rediffuse les programmes de la journée.</p>
 </section>
-<section class="sec pt-page pb-lg">
-<h2 class="h2" style="max-width:24ch;margin-bottom:12px">Chaque programme s'écoute ici et se télécharge pour être rediffusé</h2>
-<p class="section-lede mw" style="--mw:62ch">Journaux, émissions, messages de prévention et alertes, en fichiers légers pour les connexions faibles.</p>
+<div class="vg-tr" style="--fond:#EBEFF4" aria-hidden="true"><span class="motion"><img data-src="motions/v8-trame-b.svg" width="1600" height="160" alt="" decoding="async"></span><noscript><img src="motions/v8-trame-b.svg" width="1600" height="160" alt="" loading="lazy"></noscript></div>
+<section class="sec pb-lg vg-ecoute-sec">
+<div class="vg-entete vg-entete--nuit vg-volet" style="--v1:var(--t3);--v2:var(--t2)"><span class="motion vg-fond vg-fond--plein" aria-hidden="true"><img data-src="motions/s7-frequence.svg" width="1600" height="600" alt="" decoding="async"></span><h2 class="h2" style="max-width:19ch;margin-bottom:12px">Chaque programme s'écoute ici et se télécharge pour être rediffusé</h2>
+<p class="section-lede mw" style="--mw:48ch">Journaux, émissions, messages de prévention et alertes, en fichiers légers pour les connexions faibles.</p></div>
 <div class="vg-filtres" role="group" aria-label="Filtrer les programmes">
 <label>Genre <select id="vgGenre"><option value="">Tous les genres</option><option>Journal</option><option>Magazine</option><option>Émission</option><option>Débat</option><option>Spot</option><option>Alerte</option><option>Podcast</option></select></label>
-<label>Langue <select id="vgLangue"><option value="">Toutes les langues</option><option>français</option><option>arabe tchadien</option><option>sara</option><option>ngambaye</option><option>zaghawa</option><option>massalit</option><option>kanembou</option><option>boudouma</option><option>haoussa</option></select></label>
+<label>Langue <select id="vgLangue"><option value="">Toutes les langues</option><option>français</option><option>arabe tchadien</option><option>kanembou</option><option>zaghawa</option><option>ngambaye</option></select></label>
 </div>
 <ul class="vg-liste" id="vgListe" aria-live="polite"></ul>
 <p class="vg-vide" id="vgVide" hidden>Aucun programme publié pour l'instant. Les premiers journaux et messages paraîtront ici au lancement de Vigie.</p>
 </section>
-<section class="sec band pb-lg">
+<div class="vg-tr" style="--fond:#fff" aria-hidden="true"><span class="motion"><img data-src="motions/v8-trame-a.svg" width="1600" height="160" alt="" decoding="async"></span><noscript><img src="motions/v8-trame-a.svg" width="1600" height="160" alt="" loading="lazy"></noscript></div>
+<section class="sec band pb-lg vg-volet">
 <div class="split">
 <div>
-<h2 class="split-title" style="max-width:20ch">Le bassin du Lac a son émission, en kanembou, en boudouma et en haoussa</h2>
-<p class="split-lede">Ces langues se parlent des deux côtés des frontières avec le Niger, le Nigeria et le Cameroun : l'émission touche aussi les réfugiés et les retournés. Elle traite des tensions entre déplacés et communautés hôtes, de l'accès aux terres et des conditions de retour.</p>
+<h2 class="split-title" style="max-width:20ch">Le bassin du Lac a son émission quotidienne, en kanembou</h2>
+<p class="split-lede">L'émission traite des tensions entre déplacés et communautés hôtes, de l'accès aux terres et des conditions de retour. Elle démarre en kanembou ; d'autres langues du bassin pourront suivre, émission par émission.</p>
 </div>
 <div class="contacts">
 <div class="contact"><div><div class="contact-name">1 radio relais dans la province du Lac</div><div class="contact-desc">Radio Kadaye FM, à Bol. Source : annuaire des radios relais de la page Radios.</div></div></div>
@@ -1261,6 +1314,7 @@ body.vg-ecoute{padding-bottom:60px}
 </div>
 </div>
 </section>
+<div class="vg-tr" style="--fond:#EBEFF4" aria-hidden="true"><span class="motion"><img data-src="motions/v1-onde-b.svg" width="1600" height="160" alt="" decoding="async"></span><noscript><img src="motions/v1-onde-b.svg" width="1600" height="160" alt="" loading="lazy"></noscript></div>
 <section class="sec pt-page pb-xxl">
 <div class="split">
 <div>
@@ -1736,6 +1790,7 @@ if (!audio || !play) return;
 var etat = document.getElementById("vgEtat"), titre = document.getElementById("vgTitre"), sous = document.getElementById("vgSous");
 var barre = document.getElementById("vgBarre"), barreB = document.getElementById("vgBarreB"), barreT = document.getElementById("vgBarreT");
 var liste = document.getElementById("vgListe"), vide = document.getElementById("vgVide"), fGenre = document.getElementById("vgGenre"), fLangue = document.getElementById("vgLangue");
+var ESSAI = /[?&]vigie=essai(&|$)/.test(location.search); /* ?vigie=essai : flux et programmes simulés, pour vérifier le lecteur */
 var CFG = { flux: "", grille: [], programmes: [] }, courant = null; /* courant : "direct" ou l'index d'un programme */
 function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
 function sur(u) { return /^https:\/\//.test(u) || /^vigie\/audio\/[\w.\-]+$/.test(u); }
@@ -1802,7 +1857,7 @@ function maj() {
 }
 function ecoute(cle, url) {
   if (courant === cle && !audio.paused) { audio.pause(); return; }
-  if (courant !== cle) { courant = cle; audio.src = url; }
+  if (courant !== cle) { courant = cle; audio.src = url; audio.loop = ESSAI && cle === "direct"; }
   if (cle === "direct") audio.load(); /* repartir du direct, pas d'un tampon ancien */
   var pr = audio.play(); if (pr && pr.catch) pr.catch(function () { etat.className = "vg-etat"; etat.lastChild.textContent = "Flux injoignable pour le moment"; maj(); });
 }
@@ -1812,7 +1867,8 @@ barreB.addEventListener("click", function () { if (audio.paused) { var pr = audi
 ["play", "pause", "ended", "playing"].forEach(function (ev) { audio.addEventListener(ev, maj); });
 fGenre.addEventListener("change", programmes); fLangue.addEventListener("change", programmes);
 window.addEventListener("hashchange", function () { setTimeout(maj, 60); });
-fetch("vigie/vigie.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (c) {
+if (ESSAI) document.getElementById("vgEssai").hidden = false;
+fetch(ESSAI ? "vigie/essai.json" : "vigie/vigie.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(function (c) {
   CFG.flux = sur(c.flux || "") ? c.flux : ""; CFG.grille = c.grille || []; CFG.programmes = c.programmes || [];
   grille(); enTete(); antenne(); programmes();
   setInterval(function () { grille(); enTete(); antenne(); if (courant === "direct") barreT.textContent = etiquette(); }, 60000);
@@ -1837,7 +1893,7 @@ function grouper(rows) { /* les fiches voisines de même nature et de même lieu
 function quand(x) { if (x.n < 2 || x.debut === x.fin) return jour(x.fin); var a = jour(x.debut), b = jour(x.fin), m = String(x.debut).slice(0, 7) === String(x.fin).slice(0, 7); return "du " + (m ? a.split(" ")[0] : a) + " au " + b; }
 function bilan(x) { var b = []; if (x.morts) b.push(pluriel(x.morts, "décès")); if (x.blesses) b.push(pluriel(x.blesses, "blessé")); return b.join(", "); }
 function entrees(racine) {
-  var els = racine.querySelectorAll(".vg-entre:not(.in)");
+  var els = racine.querySelectorAll(".vg-entre:not(.in),.vg-volet:not(.in),.vg-volet-suite:not(.in)");
   if (!("IntersectionObserver" in window)) { Array.prototype.forEach.call(els, function (el) { el.classList.add("in"); }); return; }
   var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting && e.boundingClientRect.height > 0) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, { threshold: .12 });
   Array.prototype.forEach.call(els, function (el) { io.observe(el); });
