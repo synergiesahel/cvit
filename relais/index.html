@@ -208,7 +208,7 @@ var EVENTS = ["Affrontement", "Violence contre des civils", "Incident", "Crimina
 var THEMES = ["Eleveur/agriculteur", "Communautaire", "Violence basée sur le genre", "Gouvernance", "Rébellion", "Banditisme", "Gestion des marchés", "Usage abusif de la force", "Prévention et résolution", "Foncier", "Politique", "Insécurité", "Indéterminé"];
 var FIELDS = { date_evenement: "iDate", province: "iProv", departement: "iDep", commune: "iCom", localite: "iLoc", latitude: "iLat", longitude: "iLon", evenement: "iEv", sous_evenement: "iSev", thematique: "iTh", sous_thematique: "iSth", acteur1: "iA1", acteur2: "iA2", description: "iDesc", morts: "iMo", blesses: "iBl", kidnappes: "iKi", arrestations: "iAr", deplaces: "iDe", degats: "iDg", violence_sexuelle: "iVs", numero_conflit: "iNum", source: "iSrc", url: "iUrl" };
 var NUMS = ["latitude", "longitude", "morts", "blesses", "kidnappes", "arrestations", "deplaces", "degats", "violence_sexuelle"];
-var DRAFT = "synex_brouillon_v1";
+var DRAFT = "cvit_brouillon_v1";
 var ME = null, PROFILE = null, editId = null, pickMap = null, pickMarker = null, PROFILS = {};
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -530,7 +530,7 @@ function same(a, b) {
 }
 function findTwin(index, x) { var l = index.get(sig(x)); return l ? l.filter(function (y) { return same(x, y); })[0] : null; }
 function addTo(index, x) { var s = sig(x); if (!index.has(s)) index.set(s, []); index.get(s).push(x); }
-window.synexConvert = convert; window.synexDecode = decode;
+window.cvitConvert = convert; window.cvitDecode = decode;
 $("impFile").onchange = async function () {
   var f = this.files[0]; if (!f) return;
   $("impRes").innerHTML = '<p class="empty">Lecture du fichier…</p>';
