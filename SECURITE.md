@@ -14,7 +14,7 @@
 
 ## Ajouter une source externe sans rien casser
 
-1. Ajouter son adresse à la balise `Content-Security-Policy` de la page concernée, dans la bonne règle (`script-src`, `style-src`, `img-src`, `connect-src`, `font-src` ou `frame-src`).
+1. Ajouter son adresse à la balise `Content-Security-Policy` de la page concernée, dans la bonne règle (`script-src`, `style-src`, `img-src`, `connect-src`, `font-src`, `frame-src` ou `media-src` pour le flux audio de Vigie).
 2. Pour un script ou une feuille de style : figer la version exacte et ajouter l'empreinte `integrity`.
 3. Lancer `python3 outils/verifier_securite.py`. Le même contrôle tourne sur GitHub à chaque demande de fusion (`.github/workflows/securite.yml`) et la signale en échec si une source manque.
 4. En cas d'oubli malgré tout, la console du navigateur affiche « [C-VIT sécurité] Source bloquée » avec l'adresse et la règle en cause.

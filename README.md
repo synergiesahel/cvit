@@ -3,6 +3,7 @@
 Plateforme de Synergie Sahel, anciennement nommée Synex, publiée sur https://www.cvit.synergiesahel.org (anciennement www.synex.synergiesahel.org) par GitHub Pages (branche `main`, dossier racine), sans étape de construction.
 
 - `index.html` : vitrine en un seul fichier. La page `#/radios` cartographie les 33 radios communautaires et associatives relais (liste transmise à Synergie Sahel, sans les contacts nominatifs des responsables).
+- `#/vigie` : page de Vigie, la web radio du C-VIT (lecteur du direct, grille, banque de programmes à écouter et télécharger, règles « ne pas nuire »). Données et réglages dans `vigie/vigie.json`, marche à suivre dans `vigie/LISEZMOI.md`. Un lecteur réduit reste en bas de l'écran quand on change de page pendant l'écoute.
 - `tableau-de-bord/` : tableau de bord public. Il lit les événements validés de la base Supabase (projet `synex`, organisation Ikabo).
 - `relais/` : espace des relais, qui saisissent les incidents, et de l'administrateur, qui valide les saisies, active les comptes et importe le fichier du CRASH.
 - Une saisie de relais n'apparaît dans le tableau de bord qu'après validation par l'administrateur.
