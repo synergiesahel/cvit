@@ -592,6 +592,39 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 .vt-photo .sec.pt-page.ovl{animation-delay:.9s}
 .vt-photo .sec.pt-page.ovl>*{animation-delay:1.5s}
 .vt-photo .page-title.tws{--d:1.45s}
+/* Défilé de l'Aperçu : une photo par page, qui glisse de la gauche vers la droite, avec son lien */
+.defile{position:relative;overflow:hidden;height:clamp(300px,35vw,440px);background:var(--t1)}
+.defile-piste{position:absolute;inset:0;transform:translateX(calc(100% * var(--x,0)));transition:transform 1.2s cubic-bezier(.3,.6,.2,1)}
+.defile-piste.sec-saut{transition:none}
+.defile-vue{position:absolute;top:0;bottom:0;width:100%;left:calc(-100% * var(--k));margin:0;overflow:hidden}
+.defile-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:0;display:block;transform:scale(1.08);transition:transform 6.5s linear}
+.defile-vue.act .defile-photo{transform:scale(1)}
+.defile-carte{position:absolute;left:max(var(--gutter),calc((100vw - var(--page-max)) / 2 + var(--gutter)));bottom:clamp(18px,2.6vw,36px);width:min(480px,calc(100% - 2 * var(--gutter)));display:flex;flex-direction:column;gap:12px;background:var(--t1);color:#fff;padding:clamp(20px,2.4vw,30px)}
+.defile-carte:hover{background:#0A1E33}
+.defile-kicker{font-size:13.5px;font-weight:500;opacity:.75;display:flex;align-items:center;gap:12px}
+.defile-kicker::after{content:"";flex:0 0 40px;height:1px;background:currentColor;opacity:.6}
+.defile-titre{font-weight:800;font-size:clamp(20px,2.2vw,29px);line-height:1.1;letter-spacing:-.025em}
+.defile-lien{align-self:flex-start;font-weight:500;font-size:15.5px;padding-bottom:3px;border-bottom:2px solid #FF6B4A}
+.defile-lien::after{content:" \2192";padding-left:6px;display:inline-block;transition:transform .35s var(--ease)}
+.defile-carte:hover .defile-lien{border-bottom-color:#fff}.defile-carte:hover .defile-lien::after{transform:translateX(6px)}
+.js-motion .defile-carte>*{opacity:0;transform:translateY(14px);transition:opacity .6s var(--ease),transform .6s var(--ease)}
+.js-motion .defile-vue.act .defile-carte>*{opacity:1;transform:none;transition-delay:.55s}
+.js-motion .defile-vue.act .defile-carte>*:nth-child(2){transition-delay:.65s}.js-motion .defile-vue.act .defile-carte>*:nth-child(3){transition-delay:.75s}
+.defile-vue figcaption{position:absolute;right:0;bottom:0;margin:0;padding:6px 12px;background:rgba(14,42,71,.92);color:#E3E7EC;font-size:11.5px;max-width:46%}
+.defile-vue figcaption a{color:#fff;text-decoration:underline;text-underline-offset:2px}
+.defile-cmd{position:absolute;top:clamp(14px,2vw,24px);right:max(var(--gutter),calc((100vw - var(--page-max)) / 2 + var(--gutter)));display:flex;align-items:center;gap:1px}
+.defile-num{background:var(--t1);color:#C9D3DF;font-size:13.5px;height:40px;padding:0 14px;display:flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}.defile-num b{color:#fff;font-weight:600}
+.defile-b{width:40px;height:40px;border:0;border-radius:0;background:var(--t1);color:#fff;font:inherit;font-size:18px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .2s var(--ease)}
+.defile-b:hover{background:var(--t2)}
+.defile-b:focus-visible,.defile-carte:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+.defile-pause i{display:block;width:10px;height:12px;border-left:3px solid #fff;border-right:3px solid #fff}
+.defile-pause[aria-pressed="true"] i{width:0;height:0;border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff}
+.defile-prog{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.25)}
+.defile-prog i{display:block;height:100%;background:#fff;transform:scaleX(0);transform-origin:left center}
+.defile.joue .defile-prog i{animation:defprog var(--t,6s) linear forwards}
+@keyframes defprog{to{transform:scaleX(1)}}
+@media (max-width:760px){.defile{height:clamp(380px,104vw,460px)}.defile-carte{left:0;bottom:0;width:100%}.defile-vue figcaption{top:0;bottom:auto;max-width:70%}.defile-cmd{top:auto;bottom:calc(100% - 44px);right:0}}
+@media (prefers-reduced-motion:reduce){.defile-photo{transform:none}.js-motion .defile-carte>*{opacity:1;transform:none}.defile-prog{display:none}}
 </style>
 </head>
 <body>
@@ -631,7 +664,20 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 </div>
 </section>
-<section class="sec ban-sec ban-strip"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/960px-Andoum.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1920px-Andoum.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4032" height="3024" alt="Piste de terre rouge bordée de grands arbres et de maisons en briques à Andoum" style="object-position:50% 55%" fetchpriority="high" decoding="async"><figcaption>Andoum. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Andoum.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
+<section class="defile" aria-roledescription="carrousel" aria-label="Les pages du site, en images">
+<div class="defile-piste">
+<figure class="defile-vue act" role="group" aria-roledescription="vue" aria-label="1 sur 8 : Veille" style="--k:0"><img class="defile-photo" fetchpriority="high" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/960px-Les_troupeaux_%28Tchad%294.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1280px-Les_troupeaux_%28Tchad%294.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Les_troupeaux_%28Tchad%294.jpg/1920px-Les_troupeaux_%28Tchad%294.jpg 1920w" sizes="100vw" width="4080" height="3060" alt="Troupeau de bœufs au pâturage sur un sol sec" style="object-position:50% 38%" decoding="async"><a class="defile-carte" href="#/veille"><span class="defile-kicker">Veille</span><span class="defile-titre">Chaque incident est qualifié, puis rapporté à la population</span><span class="defile-lien">Voir la veille</span></a><figcaption>Troupeau au pâturage, Tchad. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Les_troupeaux_%28Tchad%294.jpg" target="_blank" rel="noopener">Abdeldjelil Souleyman</a>, <a href="https://creativecommons.org/licenses/by/4.0/deed.fr" target="_blank" rel="noopener">CC BY 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="2 sur 8 : Impact" style="--k:1"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/960px-Andoum.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1920px-Andoum.jpg 1920w" sizes="100vw" width="4032" height="3024" alt="Piste de terre rouge bordée de grands arbres et de maisons en briques à Andoum" style="object-position:50% 55%" decoding="async"><a class="defile-carte" href="#/impact"><span class="defile-kicker">Impact</span><span class="defile-titre">Dans le Sud, trois décès rapportés sur quatre sont liés aux conflits agropastoraux</span><span class="defile-lien">Lire les analyses</span></a><figcaption>Andoum. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Andoum.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="3 sur 8 : Tableau de bord" style="--k:2"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/960px-ISS025-E-11641_-_View_of_Chad.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1280px-ISS025-E-11641_-_View_of_Chad.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/ISS025-E-11641_-_View_of_Chad.jpg/1920px-ISS025-E-11641_-_View_of_Chad.jpg 1920w" sizes="100vw" width="4288" height="2929" alt="Méandres d'un fleuve du Tchad photographiés depuis l'orbite" style="object-position:50% 50%" decoding="async"><a class="defile-carte" href="#/tableau-de-bord"><span class="defile-kicker">Tableau de bord</span><span class="defile-titre">Un seul jeu de filtres pour tout le tableau de bord</span><span class="defile-lien">Explorer les données</span></a><figcaption>Le Tchad vu de la Station spatiale internationale. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:ISS025-E-11641_-_View_of_Chad.jpg" target="_blank" rel="noopener">NASA</a>, domaine public, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="4 sur 8 : Prise en charge" style="--k:3"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/960px-H%C3%B4pital_provincial_de_Doba.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1280px-H%C3%B4pital_provincial_de_Doba.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/0/06/H%C3%B4pital_provincial_de_Doba.jpg/1920px-H%C3%B4pital_provincial_de_Doba.jpg 1920w" sizes="100vw" width="4000" height="3000" alt="Portail d'entrée de l'hôpital provincial de Doba" style="object-position:50% 28%" decoding="async"><a class="defile-carte" href="#/prise-en-charge"><span class="defile-kicker">Prise en charge</span><span class="defile-titre">Un guichet unique pour ne raconter son histoire qu'une fois</span><span class="defile-lien">Voir la prise en charge</span></a><figcaption>Entrée de l'hôpital provincial de Doba. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:H%C3%B4pital_provincial_de_Doba.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="5 sur 8 : Prévention" style="--k:4"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="100vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" decoding="async"><a class="defile-carte" href="#/prevention"><span class="defile-kicker">Prévention</span><span class="defile-titre">La prévention se mesure comme les incidents</span><span class="defile-lien">Lire la suite</span></a><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="6 sur 8 : Radios relais" style="--k:5"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/960px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1280px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/6/61/Anciennes_habitations_dans_la_ville_de_Mongo.jpg/1920px-Anciennes_habitations_dans_la_ville_de_Mongo.jpg 1920w" sizes="100vw" width="5184" height="3456" alt="Bâtiment ancien en briques ombragé par un arbre, à Mongo, au Guéra" style="object-position:50% 58%" decoding="async"><a class="defile-carte" href="#/radios"><span class="defile-kicker">Radios relais</span><span class="defile-titre">33 radios relaient la veille dans 19 provinces</span><span class="defile-lien">Voir la carte</span></a><figcaption>Mongo, au Guéra, ville de la Radio communautaire de Mongo. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Anciennes_habitations_dans_la_ville_de_Mongo.jpg" target="_blank" rel="noopener">Fatakaya</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="7 sur 8 : News" style="--k:6"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/960px-La_ville_de_Moundou.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1280px-La_ville_de_Moundou.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/f/fd/La_ville_de_Moundou.jpg/1920px-La_ville_de_Moundou.jpg 1920w" sizes="100vw" width="4128" height="3096" alt="Toits et arbres de la ville de Moundou vus d'en haut" style="object-position:50% 45%" decoding="async"><a class="defile-carte" href="#/news"><span class="defile-kicker">News</span><span class="defile-titre">Incidents, médiations et accords : l'actualité de la veille</span><span class="defile-lien">Lire l'actualité</span></a><figcaption>Moundou vue d'en haut. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:La_ville_de_Moundou.jpg" target="_blank" rel="noopener">Korom10</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="defile-vue" role="group" aria-roledescription="vue" aria-label="8 sur 8 : Contact" style="--k:7"><img class="defile-photo" loading="lazy" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/960px-Canton_Nassian.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1280px-Canton_Nassian.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/Canton_Nassian.jpg/1920px-Canton_Nassian.jpg 1920w" sizes="100vw" width="4000" height="3000" alt="Piste de terre rouge sous les arbres dans le canton de Nassian" style="object-position:50% 60%" decoding="async"><a class="defile-carte" href="#/contact"><span class="defile-kicker">Contact</span><span class="defile-titre">Une réponse sous 48 heures</span><span class="defile-lien">Écrire à l'équipe</span></a><figcaption>Piste dans le canton de Nassian. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Canton_Nassian.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+</div>
+<div class="defile-cmd"><span class="defile-num" aria-hidden="true"><b>1</b> / 8</span><button type="button" class="defile-b" data-d="-1" aria-label="Image précédente">&#8592;</button><button type="button" class="defile-b defile-pause" aria-label="Mettre le défilement en pause" aria-pressed="false"><i aria-hidden="true"></i></button><button type="button" class="defile-b" data-d="1" aria-label="Image suivante">&#8594;</button></div>
+<span class="defile-prog" aria-hidden="true"><i></i></span>
+</section>
 <section class="sec band pb-xl map-section">
 <div class="map-card">
 <div class="map-grid">
@@ -710,7 +756,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </section>
 <div class="motion-bande motion-bande--plein motion-bande--ruban" style="--fond:#0B2139"><div class="motion-cadre"><span class="motion" style="--ar:1200/640"><img data-src="motions/10-ambiance-veilleuses.svg" width="1200" height="640" alt="" decoding="async"></span><noscript><img src="motions/10-ambiance-veilleuses.svg" width="1200" height="640" alt="" loading="lazy"></noscript></div></div>
 <section class="splitblock splitblock--t2">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/960px-Andoum.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1920px-Andoum.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4032" height="3024" alt="Piste de terre rouge bordée de grands arbres et de maisons en briques à Andoum" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Andoum. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Andoum.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/impact">
 <span class="splitblock-kicker">Impact</span>
 <span class="splitblock-title">Où et quand les décès rapportés se concentrent</span>
@@ -843,7 +889,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 </div>
 
 <div class="page" data-route="impact" hidden>
-<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
+<section class="sec ban-sec"><figure class="ban"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/960px-Andoum.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1920px-Andoum.jpg 1920w" sizes="(max-width:1120px) 100vw, 1056px" width="4032" height="3024" alt="Piste de terre rouge bordée de grands arbres et de maisons en briques à Andoum" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Andoum. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Andoum.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure></section>
 <section class="sec pt-page ovl pb-lg statement">
 <h1 class="page-title page-title-anchor mw" style="--mw:22ch" tabindex="-1">Trois décès rapportés sur quatre liés aux conflits agropastoraux</h1>
 <p class="page-lede mw" style="--mw:52ch">Événements rapportés au CRASH de mai 2021 à février 2026, dans trois provinces : des minimums, non des totaux. Les analyses nationales suivront en 2027.</p>
@@ -995,7 +1041,7 @@ a.news-row:hover .news-arrow{transform:translate(3px,-3px)}
 <div class="motion-bande motion-duo" style="--fond:var(--band)"><div class="motion-cadre"><span class="motion-carre"><span class="motion" style="--ar:900/900"><img data-src="motions/8-ambiance-carte-trait.svg" width="900" height="900" alt="" decoding="async"></span><noscript><img src="motions/8-ambiance-carte-trait.svg" width="900" height="900" alt="" loading="lazy"></noscript></span><p class="motion-dit">Le C-VIT collecte dans les 23 provinces à partir du 1er janvier 2027.</p></div></div>
 <section class="keyband" aria-label="Engagements de l'équipe"><div class="kb kb--t1"><span class="kb-num">48 heures</span><span class="kb-txt">pour une réponse de l'équipe</span></div><div class="kb kb--t3"><span class="kb-num">23 provinces</span><span class="kb-txt">couvertes par la veille à partir de 2027</span></div></section>
 <section class="splitblock splitblock--rev splitblock--t3">
-<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/960px-Saar_goyen_march%C3%A9.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1280px-Saar_goyen_march%C3%A9.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Saar_goyen_march%C3%A9.jpg/1920px-Saar_goyen_march%C3%A9.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="3930" height="2098" alt="Marché de Saar Goyen installé à l'ombre d'un grand arbre, avec des vélos et des étals" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Marché de Saar Goyen. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Saar_goyen_march%C3%A9.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
+<figure class="splitblock-photo"><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg" srcset="https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/960px-Andoum.jpg 960w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1280px-Andoum.jpg 1280w, https://upload.wikimedia.org/wikipedia/commons/thumb/d/db/Andoum.jpg/1920px-Andoum.jpg 1920w" sizes="(max-width:820px) 100vw, 50vw" width="4032" height="3024" alt="Piste de terre rouge bordée de grands arbres et de maisons en briques à Andoum" style="object-position:50% 55%" loading="lazy" decoding="async"><figcaption>Andoum. Photo recadrée : <a href="https://commons.wikimedia.org/wiki/File:Andoum.jpg" target="_blank" rel="noopener">Legeekdunord</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.fr" target="_blank" rel="noopener">CC BY-SA 4.0</a>, Wikimedia Commons.</figcaption></figure>
 <a class="splitblock-color" href="#/impact">
 <span class="splitblock-kicker">Impact</span>
 <span class="splitblock-title">Dans le Sud, trois décès rapportés sur quatre sont liés aux conflits agropastoraux</span>
@@ -1063,8 +1109,8 @@ var vtReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: 
 function relance(r) { var pg = pages[r]; pg.classList.remove("go"); void pg.offsetWidth; pg.classList.add("go"); }
 /* Un clic sur un bloc de transition retient sa photo : elle deviendra l'en-tête de la page d'arrivée */
 document.addEventListener("click", function (e) {
-  var a = e.target.closest && e.target.closest("a.splitblock-color[href^='#/']");
-  vtSrc = a ? a.parentNode.querySelector(".splitblock-photo") : null;
+  var a = e.target.closest && e.target.closest("a.splitblock-color[href^='#/'], a.defile-carte");
+  vtSrc = a ? a.parentNode.querySelector(".splitblock-photo, .defile-photo") : null;
 }, true);
 window.addEventListener("hashchange", function () {
   var r = route();
@@ -1349,6 +1395,63 @@ lignes.forEach(function (l) {
       if (!ouvert) (zone ? b : b.parentNode).scrollIntoView({ block: "nearest" });
     });
   });
+})();
+</script>
+<script>
+/* Défilé de l'Aperçu : les photos glissent de la gauche vers la droite, une page par photo */
+(function () {
+  var d = document.querySelector(".defile"); if (!d) return;
+  var piste = d.querySelector(".defile-piste"), vues = Array.prototype.slice.call(d.querySelectorAll(".defile-vue")), n = vues.length;
+  var num = d.querySelector(".defile-num b"), bp = d.querySelector(".defile-pause"), prog = d.querySelector(".defile-prog i");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var DUREE = 6000, i = 0, x = 0, minuterie = null, pauseVoulue = reduce, survol = false, visible = true, glisse = false;
+  d.style.setProperty("--t", DUREE + "ms");
+  /* Copie de la première vue en bout de piste, pour boucler sans retour en arrière */
+  var copie = vues[0].cloneNode(true); copie.style.setProperty("--k", n); copie.setAttribute("aria-hidden", "true"); copie.classList.remove("act");
+  copie.querySelector("a").tabIndex = -1; Array.prototype.forEach.call(copie.querySelectorAll("figcaption a"), function (a) { a.tabIndex = -1; }); piste.appendChild(copie);
+  var etat = function () {
+    vues.forEach(function (v, k) {
+      var on = k === i; v.classList.toggle("act", on); v.setAttribute("aria-hidden", on ? "false" : "true");
+      Array.prototype.forEach.call(v.querySelectorAll("a"), function (a) { a.tabIndex = on ? 0 : -1; });
+    });
+    copie.classList.toggle("act", x === n);
+    num.textContent = i + 1;
+  };
+  var pose = function (v, saut) { x = v; piste.classList.toggle("sec-saut", !!saut); piste.style.setProperty("--x", x); if (saut) void piste.offsetWidth, piste.classList.remove("sec-saut"); };
+  var va = function (pas) {
+    if (glisse) return;
+    if (pas > 0) { i = (i + 1) % n; pose(x + 1); }
+    else { if (x === 0) pose(n, true); i = (i - 1 + n) % n; pose(x - 1); }
+    glisse = !reduce; etat(); relance();
+  };
+  piste.addEventListener("transitionend", function (e) {
+    if (e.target !== piste) return; glisse = false;
+    if (x === n) { pose(0, true); etat(); }
+  });
+  var arret = function () { clearTimeout(minuterie); minuterie = null; d.classList.remove("joue"); };
+  var relance = function () {
+    arret();
+    if (pauseVoulue || survol || !visible || document.hidden) return;
+    void prog.offsetWidth; d.classList.add("joue");
+    minuterie = setTimeout(function () { va(1); }, DUREE);
+  };
+  d.querySelector(".defile-cmd").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b === bp) { pauseVoulue = !pauseVoulue; bp.setAttribute("aria-pressed", pauseVoulue ? "true" : "false"); bp.setAttribute("aria-label", pauseVoulue ? "Reprendre le défilement" : "Mettre le défilement en pause"); relance(); }
+    else va(+b.dataset.d);
+  });
+  d.addEventListener("mouseenter", function () { survol = true; arret(); });
+  d.addEventListener("mouseleave", function () { survol = false; relance(); });
+  d.addEventListener("focusin", function () { survol = true; arret(); });
+  d.addEventListener("focusout", function () { survol = false; relance(); });
+  d.addEventListener("keydown", function (e) { if (e.key === "ArrowRight") va(1); else if (e.key === "ArrowLeft") va(-1); });
+  document.addEventListener("visibilitychange", relance);
+  if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting && es[0].boundingClientRect.height > 0; relance(); }, { threshold: .25 }).observe(d);
+  /* Les photos suivantes se chargent une fois la page prête, pour ne pas ralentir l'ouverture */
+  var charge = function () { Array.prototype.forEach.call(d.querySelectorAll("img[loading=lazy]"), function (im) { im.loading = "eager"; }); };
+  if (document.readyState === "complete") setTimeout(charge, 600); else window.addEventListener("load", function () { setTimeout(charge, 600); });
+  if (reduce) { pauseVoulue = true; bp.setAttribute("aria-pressed", "true"); bp.setAttribute("aria-label", "Reprendre le défilement"); }
+  etat(); relance();
 })();
 </script>
 </body>
