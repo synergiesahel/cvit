@@ -11,6 +11,16 @@ La page `#/vigie` du site lit `vigie.json` à chaque visite. Aucune étape de co
 
 Tant que `flux` est vide, le lecteur affiche « Hors antenne » et la grille reste consultable.
 
+## Fil défilant et fiches de la veille
+
+Le bandeau « Derniers événements validés » et les cinq fiches sous la une lisent la table `incidents` de la base du C-VIT, en lecture seule, avec la clé publique déjà utilisée par le tableau de bord. La base ne renvoie que les incidents validés. La page n'affiche ni la localité ni la description : elle s'arrête au département.
+
+- Les fiches voisines de même nature et du même département sont regroupées en une seule entrée, avec la période et le nombre d'événements.
+- La règle `connect-src` de la balise `Content-Security-Policy` d'`index.html` autorise l'adresse de la base. Si le projet change, modifier `BASE` et `CLE` dans le script de Vigie et cette règle.
+- Si la base ne répond pas, le bandeau reste masqué et les fiches renvoient au tableau de bord.
+
+Les horaires et les langues des trois cartes d'émissions régionales sont écrits dans `index.html` : les corriger en même temps que `grille` dans `vigie.json`.
+
 ## Publier un programme
 
 Déposer le fichier audio (MP3, 64 kbit/s mono suffit pour la voix) dans `vigie/audio/`, puis ajouter une entrée à `programmes` :
