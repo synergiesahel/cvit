@@ -320,10 +320,10 @@ async function boot(session) {
 $("appTabs").onclick = function (e) { var b = e.target.closest("button"); if (b) tab(b.dataset.t); };
 function tab(t) {
   Array.prototype.forEach.call($("appTabs").children, function (b) { b.classList.toggle("on", b.dataset.t === t); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-p]"), function (d) { d.hidden = d.dataset.p !== t; });
+  Array.prototype.forEach.call(document.querySelectorAll("#vApp > div[data-p]"), function (d) { d.hidden = d.dataset.p !== t; });
   if (t === "saisie" && pickMap) setTimeout(function () { pickMap.invalidateSize(); }, 30);
   /* Les listes de l'administrateur viennent de la base : sans réseau, on le dit au lieu d'afficher une liste vide */
-  var panneau = document.querySelector('[data-p="' + t + '"]'), note = panneau.querySelector(".offnote");
+  var panneau = document.querySelector('#vApp > div[data-p="' + t + '"]'), note = panneau.querySelector(".offnote");
   if (t !== "saisie" && t !== "mes") {
     if (horsLigne()) { if (!note) panneau.insertAdjacentHTML("afterbegin", '<p class="offnote">Pas de connexion : cette liste s\'affichera au retour du réseau.</p>'); return; }
     if (note) note.remove();
@@ -435,7 +435,7 @@ function card(x, actions) {
   var bil = [["Décès", x.morts], ["Blessés", x.blesses], ["Enlevés", x.kidnappes], ["Arrestations", x.arrestations], ["Déplacés", x.deplaces], ["Biens détruits", x.degats], ["Violences sexuelles", x.violence_sexuelle]].filter(function (b) { return b[1]; });
   return '<article class="item" data-id="' + x.id + '"><div class="item-h"><div><h3>' + esc(x.evenement) + (x.sous_evenement ? " · " + esc(x.sous_evenement) : "") + '</h3><p class="meta">' + fdate(x.date_evenement) + " · " + esc([x.localite, x.commune, x.departement, x.province].filter(Boolean).join(", ")) + (x.latitude != null ? " · " + x.latitude.toFixed(4) + ", " + x.longitude.toFixed(4) : " · sans coordonnées") + '</p></div><span class="tag ' + st[1] + '">' + st[0] + "</span></div>" +
     (x.description ? '<p class="desc">' + esc(x.description) + "</p>" : "") +
-    '<div class="kv">' + [["Thématique", [x.thematique, x.sous_thematique].filter(Boolean).join(" · ")], ["Acteurs", [x.acteur1, x.acteur2].filter(Boolean).join(" / ")], ["Source", x.source], ["Saisie", (x.origine === "import" ? "Import CRASH" : by ? (by.nom || by.email) : "Relais") + ", " + fdate(x.soumis_le)]].filter(function (k) { return k[1]; }).map(function (k) { return "<div><span>" + k[0] + "</span><br>" + esc(k[1]) + "</div>"; }).join("") + bil.map(function (b) { return "<div><span>" + b[0] + "</span><br>" + b[1] + "</div>"; }).join("") + "</div>" +
+    '<div class="kv">' + [["Thématique", [x.thematique, x.sous_thematique].filter(Boolean).join(" · ")], ["Acteurs", [x.acteur1, x.acteur2].filter(Boolean).join(" / ")], ["Source", x.source], ["Référence", x.reference_source], ["Saisie", (x.origine === "import" ? "Import CRASH" : by ? (by.nom || by.email) : "Relais") + ", " + fdate(x.soumis_le)]].filter(function (k) { return k[1]; }).map(function (k) { return "<div><span>" + k[0] + "</span><br>" + esc(k[1]) + "</div>"; }).join("") + bil.map(function (b) { return "<div><span>" + b[0] + "</span><br>" + b[1] + "</div>"; }).join("") + "</div>" +
     (lien(x.url) ? '<p class="meta"><a href="' + esc(lien(x.url)) + '" target="_blank" rel="noopener noreferrer">Ouvrir la source</a></p>' : (x.url ? '<p class="meta">Lien saisi, non cliquable : ' + esc(x.url) + "</p>" : "")) +
     (x.statut === "rejete" && x.motif_rejet ? '<p class="msg err">Motif du rejet : ' + esc(x.motif_rejet) + "</p>" : "") +
     (actions ? '<div class="row">' + actions + "</div>" : "") + "</article>";
@@ -711,10 +711,12 @@ function convert(text) {
     var d = pdate(d0); if (!d) { bad.push("ligne " + (r + 1) + " : " + d0); continue; }
     var prov = txt(g("province")); if (!prov) { bad.push("ligne " + (r + 1) + " : province absente"); continue; }
     var la = flt(g("latitude")), lo = flt(g("longitude")); if (la == null || lo == null || la < 7 || la > 24 || lo < 13 || lo > 24.5) { la = null; lo = null; }
-    var url = [g("url1"), g("url2"), g("url3")].map(function (u) { return String(u || "").trim().replace(/,$/, ""); }).filter(function (u) { return /^http/.test(u); })[0] || null;
+    var refs = [g("url1"), g("url2"), g("url3")].map(function (u) { return String(u || "").trim().replace(/,$/, ""); }).filter(Boolean);
+    /* La base n'accepte dans url que des adresses web ; une référence de fiche ou de bulletin va dans reference_source */
+    var url = refs.filter(function (u) { return /^https?:\/\//i.test(u); })[0] || null, ref = refs.filter(function (u) { return !/^https?:\/\//i.test(u); })[0] || null;
     out.push({ date_evenement: d, evenement: nrm("evenement", g("evenement")) || "Indéterminé", sous_evenement: txt(g("sousevenement")), thematique: nrm("thematique", g("thematique")), sous_thematique: txt(g("sousthematique")),
       acteur1: cap(g("acteur1")), acteur2: cap(g("acteur2")), inter1: int(g("inter1")), inter2: int(g("inter2")), interaction: int(g("interaction")), province: prov, departement: txt(g("departement")), commune: txt(g("commune")), localite: txt(g("localite")),
-      latitude: la, longitude: lo, geoprecision: int(g("geoprecision")), source: nrm("source", g("source")), type_source: int(g("typedesource")), url: url, pastoral: String(g("pastoral")).trim() === "1" ? true : null, description: txt(g("notesdecrivantevenement")),
+      latitude: la, longitude: lo, geoprecision: int(g("geoprecision")), source: nrm("source", g("source")), type_source: int(g("typedesource")), url: url, reference_source: txt(ref), pastoral: String(g("pastoral")).trim() === "1" ? true : null, description: txt(g("notesdecrivantevenement")),
       morts: int(g("morts")), blesses: int(g("blesses")), kidnappes: int(g("kidnappes")), arrestations: int(g("arrestation")), degats: int(g("degatsmateriels")), violence_sexuelle: int(g("violencesexuelle")), deplaces: int(g("personnesdeplacees")), numero_conflit: txt(g("numeroduconflit")), sequence: int(g("sequence")) });
   }
   return { rows: out, bad: bad, shifted: shifted };

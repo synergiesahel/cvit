@@ -25,11 +25,12 @@
 - Le public ne lit que les événements validés, et seulement les colonnes publiques.
 - Un relais ne saisit que s'il est activé, toujours « en attente », et ne modifie que ses saisies en attente.
 - Seul l'administrateur valide, rejette, active un compte ou change un rôle (déclencheurs `proteger_profil` et `tracer_validation`).
+- Contrainte `incidents_url_http` (9 décembre 2026, validée sur toutes les lignes) : `incidents.url` n'accepte que des adresses http ou https. Les 32 références de fiches de collecte qui s'y trouvaient sont passées dans la colonne `reference_source`, affichée dans l'espace relais ; l'import du CRASH y range aussi les références non web (migration `supabase/migrations/20261209_incidents_url_http.sql`).
+- Index unique sur `incidents.uuid_client` : une saisie hors connexion renvoyée deux fois n'est enregistrée qu'une fois.
+- GitHub : branche `main` protégée (fusion par demande, contrôle `verifier` obligatoire), détection des secrets active.
 
 ## À faire hors du code
 
 - Supabase, Authentification : activer la protection contre les mots de passe compromis.
-- Base : contrainte sur `incidents.url`, à appliquer aux nouvelles lignes :
-  `alter table public.incidents add constraint incidents_url_http check (url is null or url = '' or url ~* '^https?://') not valid;`
-- GitHub : protéger la branche `main` (fusion par demande uniquement) et activer la détection de secrets.
+- GitHub : activer le blocage des secrets à l'envoi (Settings, Code security, Push protection) ; non modifiable par l'API depuis l'outil utilisé.
 - Limite de GitHub Pages : pas d'en-têtes HTTP (HSTS, X-Frame-Options). Pour les obtenir, placer le site derrière un service comme Cloudflare.
