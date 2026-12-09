@@ -12,6 +12,9 @@ document.addEventListener("securitypolicyviolation", function (e) { console.warn
 </script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0E2A47">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icone-192.png">
 <title>Espace relais | Chad Conflict and Violence Tracker</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 80 80'%3E%3Crect width='80' height='80' rx='18' fill='%230E2A47'/%3E%3Cg transform='translate%288 8%29'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='8' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='8' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='24' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='24' cy='24' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='40' cy='24' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='24' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='8' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='24' cy='40' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='40' cy='40' r='6' fill='%23FF6B4A'/%3E%3Ccircle cx='56' cy='40' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='8' cy='56' r='6' fill='%23FFFFFF' opacity='0.25'/%3E%3Ccircle cx='24' cy='56' r='6' fill='%23FFFFFF' opacity='0.55'/%3E%3Ccircle cx='40' cy='56' r='6' fill='%23FFFFFF'/%3E%3Ccircle cx='56' cy='56' r='6' fill='%23FF6B4A'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,12 +85,17 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
 .lg-txt small{font-size:11.5px;font-weight:500;color:#4F5B69;white-space:nowrap;padding:0;border:0;display:block}
 .brand--w .lg-word{color:#fff}.brand--w .lg-word i{background:#5E7491}.brand--w .lg-txt small{color:#C9D3DF}
 .brand{gap:12px}
+.netbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--tint);border-radius:3px;padding:10px 14px;margin:-6px 0 18px;font-size:14px;line-height:1.5}
+.netbar.off{background:#FBF3E8}.netbar p{flex:1;min-width:220px}
+.badge.n{background:var(--accent)}
+.offnote{color:var(--muted);padding:24px 0}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="../#/apercu" aria-label="C-VIT Chad, Conflict and Violence Tracker, accueil"><span class="lg-mark"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="8" cy="8" r="6.4" fill="#C9D3DF"/><circle cx="24" cy="8" r="6.4" fill="#8A94A0"/><circle cx="40" cy="8" r="6.4" fill="#0E2A47"/><circle cx="56" cy="8" r="6.4" fill="#8A94A0"/><circle cx="8" cy="24" r="6.4" fill="#8A94A0"/><circle cx="24" cy="24" r="6.4" fill="#C8321F"/><circle cx="40" cy="24" r="6.4" fill="#0E2A47"/><circle cx="56" cy="24" r="6.4" fill="#C9D3DF"/><circle cx="8" cy="40" r="6.4" fill="#0E2A47"/><circle cx="24" cy="40" r="6.4" fill="#0E2A47"/><circle cx="40" cy="40" r="6.4" fill="#C8321F"/><circle cx="56" cy="40" r="6.4" fill="#8A94A0"/><circle cx="8" cy="56" r="6.4" fill="#C9D3DF"/><circle cx="24" cy="56" r="6.4" fill="#8A94A0"/><circle cx="40" cy="56" r="6.4" fill="#0E2A47"/><circle cx="56" cy="56" r="6.4" fill="#C8321F"/></svg></span><span class="lg-txt"><span class="lg-word"><b>C-VIT</b><i></i><span>Chad</span></span><small>Conflict and Violence Tracker</small></span></a>
   <a class="toplink" href="../tableau-de-bord/">Tableau de bord</a>
+  <button class="linkbtn" id="install" type="button" hidden>Installer sur cet appareil</button>
   <span class="who" id="who" hidden></span>
   <button class="linkbtn" id="logout" type="button" hidden>Se déconnecter</button>
 </div></header>
@@ -135,12 +143,13 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
   <section id="vApp" hidden>
     <div class="tabs" id="appTabs">
       <button type="button" data-t="saisie" class="on">Nouvelle saisie</button>
-      <button type="button" data-t="mes">Mes saisies</button>
+      <button type="button" data-t="mes">Mes saisies <span class="badge n" id="bQ" hidden></span></button>
       <button type="button" data-t="valider" data-admin hidden>À valider <span class="badge" id="bVal" hidden></span></button>
       <button type="button" data-t="relais" data-admin hidden>Relais <span class="badge" id="bRel" hidden></span></button>
       <button type="button" data-t="import" data-admin hidden>Importer un fichier</button>
       <button type="button" data-t="toutes" data-admin hidden>Toutes les saisies</button>
     </div>
+    <div class="netbar" id="net" hidden aria-live="polite"><p id="netTxt"></p><button class="btn sm" type="button" id="netGo" hidden>Envoyer maintenant</button></div>
 
     <div data-p="saisie">
       <form id="fInc" novalidate>
@@ -149,7 +158,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
           <div class="grid"><div><label for="iDate" class="req">Date de l'événement</label><input id="iDate" type="date" required></div><div><label for="iProv" class="req">Province</label><select id="iProv" required></select></div></div>
           <div class="grid3"><div><label for="iDep">Département</label><input id="iDep" list="dlDep"></div><div><label for="iCom">Commune ou sous-préfecture</label><input id="iCom" list="dlCom"></div><div><label for="iLoc" class="req">Localité (village, quartier)</label><input id="iLoc" list="dlLoc" required></div></div>
           <div class="grid"><div><label for="iLat">Latitude</label><input id="iLat" type="number" step="any" min="7" max="24" inputmode="decimal"></div><div><label for="iLon">Longitude</label><input id="iLon" type="number" step="any" min="13" max="24.5" inputmode="decimal"></div></div>
-          <div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="geo">Utiliser ma position</button><span class="hint" style="margin:0">ou cliquez sur la carte pour placer le lieu.</span></div>
+          <div class="row" style="margin-top:10px"><button class="btn sm" type="button" id="geo">Utiliser ma position</button><span class="hint" style="margin:0" id="geoHint">ou cliquez sur la carte pour placer le lieu.</span></div>
           <div id="pick"></div>
         </fieldset>
         <fieldset><legend>Ce qui s'est passé</legend>
@@ -169,11 +178,11 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
         </fieldset>
         <div class="row"><button class="btn pri" type="submit" id="iSubmit">Envoyer pour validation</button><button class="btn" type="button" id="iClear">Vider le formulaire</button></div>
         <p class="msg" id="incMsg" aria-live="polite"></p>
-        <p class="hint">Le formulaire est gardé sur cet appareil tant qu'il n'est pas envoyé, même sans connexion.</p>
+        <p class="hint">Sans connexion, la saisie est gardée sur cet appareil et part d'elle-même au retour du réseau. Ouvrez cette page une première fois avec du réseau, puis ajoutez-la à l'écran d'accueil : elle s'ouvrira ensuite même hors connexion.</p>
       </form>
     </div>
 
-    <div data-p="mes" hidden><div id="mesList"></div></div>
+    <div data-p="mes" hidden><div id="qList"></div><div id="mesList"></div></div>
     <div data-p="valider" hidden><div id="valList"></div></div>
     <div data-p="relais" hidden><div class="tbl"><table><thead><tr><th>Relais</th><th>Organisation et province</th><th>Inscrit le</th><th>Rôle</th><th>État</th><th></th></tr></thead><tbody id="relBody"></tbody></table></div></div>
     <div data-p="import" hidden>
@@ -208,7 +217,8 @@ var EVENTS = ["Affrontement", "Violence contre des civils", "Incident", "Crimina
 var THEMES = ["Eleveur/agriculteur", "Communautaire", "Violence basée sur le genre", "Gouvernance", "Rébellion", "Banditisme", "Gestion des marchés", "Usage abusif de la force", "Prévention et résolution", "Foncier", "Politique", "Insécurité", "Indéterminé"];
 var FIELDS = { date_evenement: "iDate", province: "iProv", departement: "iDep", commune: "iCom", localite: "iLoc", latitude: "iLat", longitude: "iLon", evenement: "iEv", sous_evenement: "iSev", thematique: "iTh", sous_thematique: "iSth", acteur1: "iA1", acteur2: "iA2", description: "iDesc", morts: "iMo", blesses: "iBl", kidnappes: "iKi", arrestations: "iAr", deplaces: "iDe", degats: "iDg", violence_sexuelle: "iVs", numero_conflit: "iNum", source: "iSrc", url: "iUrl" };
 var NUMS = ["latitude", "longitude", "morts", "blesses", "kidnappes", "arrestations", "deplaces", "degats", "violence_sexuelle"];
-var DRAFT = "synex_brouillon_v1";
+var DRAFT = "cvit_brouillon_v1", PROFIL_LOCAL = "cvit_profil_v1", LISTES_LOCAL = "cvit_listes_v1", MES_LOCAL = "cvit_mes_v1", SANS_UUID = "cvit_sans_uuid_client";
+var HORS_LIGNE = false, editQ = null;
 var ME = null, PROFILE = null, editId = null, pickMap = null, pickMarker = null, PROFILS = {};
 var $ = function (id) { return document.getElementById(id); };
 var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
@@ -216,7 +226,7 @@ var esc = function (s) { return String(s == null ? "" : s).replace(/[&<>"']/g, f
 var lien = function (u) { u = String(u == null ? "" : u).trim(); if (/^https?:\/\//i.test(u)) return u; if (/^www\.[a-z0-9-]+(\.[a-z0-9-]+)+(\/|$)/i.test(u)) return "https://" + u; return ""; };
 var fdate = function (iso) { if (!iso) return ""; var d = new Date(iso.length === 10 ? iso + "T00:00:00" : iso); return d.toLocaleDateString("fr-FR", { day: "numeric", month: "long", year: "numeric" }); };
 var say = function (id, t, cls) { var m = $(id); m.textContent = t || ""; m.className = "msg" + (cls ? " " + cls : ""); };
-var STAT = { en_attente: ["En attente", "t-att"], valide: ["Validée", "t-val"], rejete: ["Rejetée", "t-rej"] };
+var STAT = { en_attente: ["En attente", "t-att"], valide: ["Validée", "t-val"], rejete: ["Rejetée", "t-rej"], local: ["À envoyer", "t-off"], edition: ["En correction", "t-off"], bloque: ["Refusée à l'envoi", "t-rej"] };
 function fill(id, list, first) { $(id).innerHTML = (first ? '<option value="">' + first + "</option>" : "") + list.map(function (v) { return '<option value="' + esc(v) + '">' + esc(v) + "</option>"; }).join(""); }
 fill("sProv", PROVINCES, "Choisir"); fill("iProv", PROVINCES, "Choisir"); fill("iEv", EVENTS, "Choisir"); fill("iTh", THEMES, "Choisir");
 $("iDate").max = new Date().toISOString().slice(0, 10);
@@ -254,38 +264,70 @@ $("fNewPass").onsubmit = async function (e) {
   say("authMsg", r.error ? r.error.message : "Mot de passe enregistré.", r.error ? "err" : "ok");
   if (!r.error) setTimeout(function () { location.replace(here); }, 900);
 };
-$("logout").onclick = async function () { await sb.auth.signOut(); location.replace(here); };
+$("logout").onclick = async function () {
+  var n = (await qMine()).length;
+  if (n && !confirm(n + (n > 1 ? " saisies ne sont pas encore envoyées. Elles restent" : " saisie n'est pas encore envoyée. Elle reste") + " sur cet appareil et partira à la prochaine connexion de ce compte. Se déconnecter ?")) return;
+  try { localStorage.removeItem(PROFIL_LOCAL); localStorage.removeItem(MES_LOCAL); } catch (e) {}
+  await sb.auth.signOut(); location.replace(here);
+};
 
 var recovering = false;
 sb.auth.onAuthStateChange(function (ev, session) {
   if (ev === "PASSWORD_RECOVERY") { recovering = true; show("vAuth"); showAuth("fNewPass"); return; }
   if (recovering) return;
   if (ev === "INITIAL_SESSION" || ev === "SIGNED_IN" || ev === "SIGNED_OUT") setTimeout(function () { boot(session); }, 0);
+  /* Retour du réseau : la session est renouvelée, on quitte le mode hors connexion et on vide la boîte d'envoi */
+  if ((ev === "TOKEN_REFRESHED" || ev === "SIGNED_IN") && session && HORS_LIGNE) setTimeout(function () { booted = null; boot(session); }, 0);
 });
+
+/* Sans réseau, la bibliothèque Supabase réessaie de renouveler la session pendant une trentaine de secondes avant de répondre.
+   Le relais déjà connecté sur cet appareil n'attend pas : son formulaire s'ouvre après 2 secondes en mode hors connexion. */
+setTimeout(function () { if (booted === null && !recovering && profilLocal() && jetonGarde()) boot(null); }, navigator.onLine === false ? 300 : 2000);
 
 function show(v) { ["vAuth", "vWait", "vApp"].forEach(function (x) { $(x).hidden = x !== v; }); }
 var booted = null;
 async function boot(session) {
   var uid = session && session.user ? session.user.id : null;
   if (booted === uid && uid) return; booted = uid;
-  if (!session) { ME = null; $("who").hidden = $("logout").hidden = true; show("vAuth"); showAuth("fLogin"); return; }
-  ME = session.user; $("who").hidden = $("logout").hidden = false; $("who").textContent = ME.email;
-  var p = await sb.from("profils").select("*").eq("id", ME.id).maybeSingle();
-  PROFILE = p.data;
+  var local = profilLocal();
+  if (!session) {
+    if (HORS_LIGNE && ME && local && ME.id === local.id && !$("vApp").hidden) return;
+    /* Pas de session renvoyée mais un jeton toujours enregistré : le renouvellement a échoué faute de réseau.
+       Le relais déjà connecté sur cet appareil retrouve son formulaire en mode hors connexion. */
+    if (local && jetonGarde()) { ME = { id: local.id, email: local.email }; PROFILE = local.profil; HORS_LIGNE = true; }
+    else { ME = null; HORS_LIGNE = false; $("who").hidden = $("logout").hidden = true; show("vAuth"); showAuth("fLogin"); if (navigator.onLine === false) say("authMsg", "Pas de connexion. La première connexion sur cet appareil demande du réseau ; ensuite, le formulaire s'ouvre et enregistre les saisies sans connexion."); return; }
+  } else {
+    ME = session.user;
+    var p = await sb.from("profils").select("*").eq("id", ME.id).maybeSingle();
+    if (p.error && local && local.id === ME.id) { PROFILE = local.profil; HORS_LIGNE = true; }
+    else {
+      PROFILE = p.data; HORS_LIGNE = false;
+      if (PROFILE && PROFILE.actif) try { localStorage.setItem(PROFIL_LOCAL, JSON.stringify({ id: ME.id, email: ME.email, profil: PROFILE })); } catch (e) {}
+    }
+  }
+  $("who").hidden = $("logout").hidden = false; $("who").textContent = ME.email + (HORS_LIGNE ? " (hors connexion)" : "");
   if (!PROFILE || !PROFILE.actif) { show("vWait"); $("title").textContent = "Compte en attente"; return; }
+  if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
   var admin = PROFILE.role === "admin";
   $("title").textContent = admin ? "Saisie et validation" : "Signaler un incident";
   $("lede").textContent = admin ? "Vous administrez le Chad Conflict and Violence Tracker : vous validez les saisies des relais, activez leurs comptes et importez les fichiers du CRASH." : "Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.";
   Array.prototype.forEach.call(document.querySelectorAll("[data-admin]"), function (b) { b.hidden = !admin; });
-  show("vApp"); restoreDraft(); initPick(); loadLists(); if (admin) refreshCounts();
+  show("vApp"); restoreDraft(); initPick(); loadLists(); if (admin && !HORS_LIGNE) refreshCounts();
+  finEditions().then(envoyer);
 }
 
 /* ---------- Onglets ---------- */
 $("appTabs").onclick = function (e) { var b = e.target.closest("button"); if (b) tab(b.dataset.t); };
 function tab(t) {
   Array.prototype.forEach.call($("appTabs").children, function (b) { b.classList.toggle("on", b.dataset.t === t); });
-  Array.prototype.forEach.call(document.querySelectorAll("[data-p]"), function (d) { d.hidden = d.dataset.p !== t; });
+  Array.prototype.forEach.call(document.querySelectorAll("#vApp > div[data-p]"), function (d) { d.hidden = d.dataset.p !== t; });
   if (t === "saisie" && pickMap) setTimeout(function () { pickMap.invalidateSize(); }, 30);
+  /* Les listes de l'administrateur viennent de la base : sans réseau, on le dit au lieu d'afficher une liste vide */
+  var panneau = document.querySelector('#vApp > div[data-p="' + t + '"]'), note = panneau.querySelector(".offnote");
+  if (t !== "saisie" && t !== "mes") {
+    if (horsLigne()) { if (!note) panneau.insertAdjacentHTML("afterbegin", '<p class="offnote">Pas de connexion : cette liste s\'affichera au retour du réseau.</p>'); return; }
+    if (note) note.remove();
+  }
   if (t === "mes") loadMine(); if (t === "valider") loadQueue(); if (t === "relais") loadRelais(); if (t === "toutes") loadAll();
 }
 
@@ -319,21 +361,27 @@ function checkForm(o) {
   if (o.url && !/^https?:\/\//i.test(o.url)) return "Le lien doit commencer par http:// ou https://.";
   return null;
 }
-function saveDraft() { if (editId) return; try { localStorage.setItem(DRAFT, JSON.stringify(formData())); } catch (e) {} }
+function saveDraft() { if (editId || editQ) return; try { localStorage.setItem(DRAFT, JSON.stringify(formData())); } catch (e) {} }
 function restoreDraft() { try { var d = JSON.parse(localStorage.getItem(DRAFT) || "null"); if (d) setForm(d); } catch (e) {} }
 $("fInc").addEventListener("input", saveDraft);
-$("iClear").onclick = function () { editId = null; $("editNote").hidden = true; $("iSubmit").textContent = "Envoyer pour validation"; setForm(null); try { localStorage.removeItem(DRAFT); } catch (e) {} say("incMsg", ""); };
+$("iClear").onclick = function () { editId = null; editQ = null; $("editNote").hidden = true; $("iSubmit").textContent = "Envoyer pour validation"; setForm(null); try { localStorage.removeItem(DRAFT); } catch (e) {} say("incMsg", ""); };
 $("fInc").onsubmit = async function (e) {
   e.preventDefault();
   var o = formData(), err = checkForm(o);
   if (err) { say("incMsg", err, "err"); return; }
-  $("iSubmit").disabled = true; say("incMsg", "Envoi…");
-  var r = editId ? await sb.from("incidents").update(o).eq("id", editId).select("id").single() : await sb.from("incidents").insert(o).select("id").single();
-  $("iSubmit").disabled = false;
-  if (r.error) { say("incMsg", "Envoi impossible : " + r.error.message + ". Le formulaire reste enregistré sur cet appareil.", "err"); return; }
-  var wasEdit = editId; $("iClear").onclick();
-  say("incMsg", wasEdit ? "Modification enregistrée." : "Saisie envoyée. Elle apparaîtra dans le tableau de bord après validation.", "ok");
-  if (PROFILE.role === "admin") refreshCounts();
+  $("iSubmit").disabled = true;
+  /* Comme un formulaire Kobo : la saisie est d'abord rangée dans la boîte d'envoi de l'appareil, puis envoyée si le réseau le permet */
+  var old = editQ ? await qGet(editQ) : null;
+  var item = old ? Object.assign(old, { data: o, etat: "a_envoyer", erreur: null }) : { uuid: nouvelId(), uid: ME.id, op: editId ? "update" : "insert", id: editId, data: o, cree_le: new Date().toISOString(), essais: 0, etat: "a_envoyer", erreur: null };
+  try { await qPut(item); } catch (e2) { $("iSubmit").disabled = false; say("incMsg", "L'appareil n'a pas pu garder la saisie : " + (e2.message || e2) + ". Le formulaire reste rempli.", "err"); return; }
+  var wasEdit = editId; $("iClear").onclick(); $("iSubmit").disabled = false;
+  say("incMsg", "Saisie gardée sur l'appareil. Envoi…");
+  var res = await envoyer();
+  var parti = !(await qGet(item.uuid));
+  if (parti) say("incMsg", wasEdit ? "Modification enregistrée." : "Saisie envoyée. Elle apparaîtra dans le tableau de bord après validation.", "ok");
+  else if (res.refus) say("incMsg", "La base a refusé la saisie : " + res.refus + ". Corrigez-la depuis l'onglet « Mes saisies ».", "err");
+  else say("incMsg", "Pas de connexion : la saisie est gardée sur cet appareil et partira d'elle-même au retour du réseau. Vous pouvez continuer à saisir.", "ok");
+  if (PROFILE.role === "admin" && parti) refreshCounts();
 };
 function editIncident(x, note) {
   editId = x.id; setForm(x); tab("saisie");
@@ -345,7 +393,9 @@ function editIncident(x, note) {
 function initPick() {
   if (pickMap || !window.L) return;
   pickMap = L.map("pick").setView([8.9, 17.2], 7);
-  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>' }).addTo(pickMap);
+  var fond = L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 17, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>' }).addTo(pickMap);
+  /* Sans réseau, seuls les fonds déjà affichés sur cet appareil s'affichent : on oriente vers le GPS */
+  fond.on("tileerror", function () { $("geoHint").textContent = "Carte incomplète sans connexion : utilisez « Utiliser ma position » ou saisissez les coordonnées."; });
   pickMap.on("click", function (e) { $("iLat").value = e.latlng.lat.toFixed(5); $("iLon").value = e.latlng.lng.toFixed(5); movePin(); saveDraft(); });
   movePin();
 }
@@ -364,13 +414,19 @@ $("geo").onclick = function () {
 
 /* ---------- Listes de suggestions ---------- */
 async function loadLists() {
-  var r = await sb.from("incidents").select("departement,commune,localite,sous_evenement,sous_thematique,acteur1,acteur2,source").limit(5000);
-  if (r.error || !r.data) return;
-  var sets = { dlDep: ["departement"], dlCom: ["commune"], dlLoc: ["localite"], dlSev: ["sous_evenement"], dlSth: ["sous_thematique"], dlAct: ["acteur1", "acteur2"], dlSrc: ["source"] };
-  Object.keys(sets).forEach(function (id) {
-    var s = new Set(); r.data.forEach(function (x) { sets[id].forEach(function (k) { if (x[k]) s.add(x[k]); }); });
-    $(id).innerHTML = Array.from(s).sort(function (a, b) { return a.localeCompare(b, "fr"); }).map(function (v) { return '<option value="' + esc(v) + '">'; }).join("");
-  });
+  /* Les suggestions sont gardées sur l'appareil pour rester disponibles sans réseau */
+  var sets = { dlDep: ["departement"], dlCom: ["commune"], dlLoc: ["localite"], dlSev: ["sous_evenement"], dlSth: ["sous_thematique"], dlAct: ["acteur1", "acteur2"], dlSrc: ["source"] }, lists = null;
+  var r = HORS_LIGNE ? { error: true } : await sb.from("incidents").select("departement,commune,localite,sous_evenement,sous_thematique,acteur1,acteur2,source").limit(5000);
+  if (!r.error && r.data) {
+    lists = {};
+    Object.keys(sets).forEach(function (id) {
+      var s = new Set(); r.data.forEach(function (x) { sets[id].forEach(function (k) { if (x[k]) s.add(x[k]); }); });
+      lists[id] = Array.from(s).sort(function (a, b) { return a.localeCompare(b, "fr"); });
+    });
+    try { localStorage.setItem(LISTES_LOCAL, JSON.stringify(lists)); } catch (e) {}
+  } else { try { lists = JSON.parse(localStorage.getItem(LISTES_LOCAL) || "null"); } catch (e) {} }
+  if (!lists) return;
+  Object.keys(sets).forEach(function (id) { $(id).innerHTML = (lists[id] || []).map(function (v) { return '<option value="' + esc(v) + '">'; }).join(""); });
 }
 
 /* ---------- Fiches ---------- */
@@ -379,17 +435,22 @@ function card(x, actions) {
   var bil = [["Décès", x.morts], ["Blessés", x.blesses], ["Enlevés", x.kidnappes], ["Arrestations", x.arrestations], ["Déplacés", x.deplaces], ["Biens détruits", x.degats], ["Violences sexuelles", x.violence_sexuelle]].filter(function (b) { return b[1]; });
   return '<article class="item" data-id="' + x.id + '"><div class="item-h"><div><h3>' + esc(x.evenement) + (x.sous_evenement ? " · " + esc(x.sous_evenement) : "") + '</h3><p class="meta">' + fdate(x.date_evenement) + " · " + esc([x.localite, x.commune, x.departement, x.province].filter(Boolean).join(", ")) + (x.latitude != null ? " · " + x.latitude.toFixed(4) + ", " + x.longitude.toFixed(4) : " · sans coordonnées") + '</p></div><span class="tag ' + st[1] + '">' + st[0] + "</span></div>" +
     (x.description ? '<p class="desc">' + esc(x.description) + "</p>" : "") +
-    '<div class="kv">' + [["Thématique", [x.thematique, x.sous_thematique].filter(Boolean).join(" · ")], ["Acteurs", [x.acteur1, x.acteur2].filter(Boolean).join(" / ")], ["Source", x.source], ["Saisie", (x.origine === "import" ? "Import CRASH" : by ? (by.nom || by.email) : "Relais") + ", " + fdate(x.soumis_le)]].filter(function (k) { return k[1]; }).map(function (k) { return "<div><span>" + k[0] + "</span><br>" + esc(k[1]) + "</div>"; }).join("") + bil.map(function (b) { return "<div><span>" + b[0] + "</span><br>" + b[1] + "</div>"; }).join("") + "</div>" +
+    '<div class="kv">' + [["Thématique", [x.thematique, x.sous_thematique].filter(Boolean).join(" · ")], ["Acteurs", [x.acteur1, x.acteur2].filter(Boolean).join(" / ")], ["Source", x.source], ["Référence", x.reference_source], ["Saisie", (x.origine === "import" ? "Import CRASH" : by ? (by.nom || by.email) : "Relais") + ", " + fdate(x.soumis_le)]].filter(function (k) { return k[1]; }).map(function (k) { return "<div><span>" + k[0] + "</span><br>" + esc(k[1]) + "</div>"; }).join("") + bil.map(function (b) { return "<div><span>" + b[0] + "</span><br>" + b[1] + "</div>"; }).join("") + "</div>" +
     (lien(x.url) ? '<p class="meta"><a href="' + esc(lien(x.url)) + '" target="_blank" rel="noopener noreferrer">Ouvrir la source</a></p>' : (x.url ? '<p class="meta">Lien saisi, non cliquable : ' + esc(x.url) + "</p>" : "")) +
     (x.statut === "rejete" && x.motif_rejet ? '<p class="msg err">Motif du rejet : ' + esc(x.motif_rejet) + "</p>" : "") +
     (actions ? '<div class="row">' + actions + "</div>" : "") + "</article>";
 }
 async function loadMine() {
+  await renderQueue();
   $("mesList").innerHTML = '<p class="empty">Chargement…</p>';
-  var r = await sb.from("incidents").select("*").eq("soumis_par", ME.id).order("soumis_le", { ascending: false }).limit(500);
-  if (r.error) { $("mesList").innerHTML = '<p class="msg err">' + esc(r.error.message) + "</p>"; return; }
-  var rows = r.data;
-  $("mesList").innerHTML = rows.length ? rows.map(function (x) { return card(x, x.statut === "en_attente" ? '<button class="btn sm" data-a="edit">Modifier</button><button class="btn sm danger" data-a="del">Retirer</button>' : ""); }).join("") : '<p class="empty">Aucune saisie pour le moment.</p>';
+  var r = HORS_LIGNE ? { error: { message: "" } } : await sb.from("incidents").select("*").eq("soumis_par", ME.id).order("soumis_le", { ascending: false }).limit(500);
+  var rows, cache = "";
+  if (r.error) {
+    try { rows = JSON.parse(localStorage.getItem(MES_LOCAL) || "null"); } catch (e) {}
+    if (!rows) { $("mesList").innerHTML = '<p class="empty">Pas de connexion : la liste des saisies déjà envoyées s\'affichera au retour du réseau.</p>'; return; }
+    cache = '<p class="hint">Pas de connexion : saisies envoyées telles qu\'elles étaient à la dernière connexion.</p>';
+  } else { rows = r.data; try { localStorage.setItem(MES_LOCAL, JSON.stringify(rows.slice(0, 100))); } catch (e) {} }
+  $("mesList").innerHTML = cache + (rows.length ? rows.map(function (x) { return card(x, x.statut === "en_attente" && !cache ? '<button class="btn sm" data-a="edit">Modifier</button><button class="btn sm danger" data-a="del">Retirer</button>' : ""); }).join("") : '<p class="empty">Aucune saisie envoyée pour le moment.</p>');
   bindCards($("mesList"), rows);
 }
 async function loadProfils() {
@@ -463,6 +524,143 @@ async function loadAll() {
 }
 var tq; $("tQ").oninput = function () { clearTimeout(tq); tq = setTimeout(loadAll, 350); }; $("tSt").onchange = loadAll;
 
+/* ---------- Collecte hors connexion ----------
+   Fonctionnement voisin d'un formulaire Kobo ouvert dans Chrome :
+   1. sw.js garde la page sur l'appareil après une première ouverture avec du réseau ;
+   2. chaque saisie est rangée dans une boîte d'envoi (IndexedDB) avant toute tentative d'envoi ;
+   3. la boîte se vide d'elle-même au retour du réseau (événement « online », toutes les minutes, à la réouverture de la page,
+      et par la synchronisation en arrière-plan de Chrome) ;
+   4. chaque saisie porte un identifiant créé sur l'appareil (uuid_client) : renvoyée deux fois, elle n'est enregistrée qu'une fois. */
+function profilLocal() { try { return JSON.parse(localStorage.getItem(PROFIL_LOCAL) || "null"); } catch (e) { return null; } }
+function jetonGarde() { try { return Object.keys(localStorage).some(function (k) { return /^sb-.+-auth-token$/.test(k); }); } catch (e) { return false; } }
+function horsLigne() { return HORS_LIGNE || navigator.onLine === false; }
+function nouvelId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "10000000-1000-4000-8000-100000000000".replace(/[018]/g, function (c) { return (c ^ crypto.getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16); });
+}
+var qdb = null;
+function qOpen() {
+  if (!qdb) qdb = new Promise(function (res, rej) {
+    var r = indexedDB.open("cvit-relais", 1);
+    r.onupgradeneeded = function () { r.result.createObjectStore("envois", { keyPath: "uuid" }); };
+    r.onsuccess = function () { res(r.result); }; r.onerror = function () { qdb = null; rej(r.error); };
+  });
+  return qdb;
+}
+function qTx(mode, fn) {
+  return qOpen().then(function (db) { return new Promise(function (res, rej) {
+    var t = db.transaction("envois", mode), rq = fn(t.objectStore("envois"));
+    t.oncomplete = function () { res(rq.result); }; t.onerror = t.onabort = function () { rej(t.error); };
+  }); });
+}
+var qAll = function () { return qTx("readonly", function (s) { return s.getAll(); }).catch(function () { return []; }); };
+var qGet = function (k) { return qTx("readonly", function (s) { return s.get(k); }).catch(function () { return null; }); };
+var qPut = function (x) { return qTx("readwrite", function (s) { return s.put(x); }).then(function (k) { reveilSync(); majNet(); return k; }); };
+var qDel = function (k) { return qTx("readwrite", function (s) { return s.delete(k); }).then(majNet); };
+async function qMine() { if (!ME) return []; return (await qAll()).filter(function (x) { return x.uid === ME.id; }).sort(function (a, b) { return a.cree_le < b.cree_le ? -1 : 1; }); }
+function reveilSync() { if ("serviceWorker" in navigator) navigator.serviceWorker.ready.then(function (reg) { if (reg.sync) return reg.sync.register("cvit-envoi"); }).catch(function () {}); }
+
+function estReseau(r) { return !r.status || r.status === 408 || r.status === 429 || r.status >= 500 || (!r.error.code && /fetch|network|load failed/i.test(r.error.message || "")); }
+async function envoyerUn(item) {
+  var o = Object.assign({}, item.data), r, sansUuid = localStorage.getItem(SANS_UUID) === "1";
+  if (item.op === "update") {
+    r = await sb.from("incidents").update(o).eq("id", item.id).select("id");
+    if (!r.error && r.data && !r.data.length) return { refus: "la saisie n'est plus modifiable (déjà validée, rejetée ou retirée)" };
+  } else {
+    if (sansUuid && item.essais > 0) {
+      /* Base sans la colonne uuid_client : avant de renvoyer, on vérifie que le premier envoi n'est pas déjà arrivé */
+      var r0 = await sb.from("incidents").select("id").eq("soumis_par", item.uid).eq("date_evenement", o.date_evenement).eq("description", o.description).limit(1);
+      if (r0.error) return estReseau(r0) ? "reseau" : { refus: r0.error.message };
+      if (r0.data.length) return "ok";
+    }
+    if (!sansUuid) o.uuid_client = item.uuid;
+    item.essais = (item.essais || 0) + 1; await qTx("readwrite", function (s) { return s.put(item); }).catch(function () {});
+    r = await sb.from("incidents").insert(o);
+    if (r.error && !sansUuid && (r.error.code === "PGRST204" || /uuid_client/.test(r.error.message || ""))) { try { localStorage.setItem(SANS_UUID, "1"); } catch (e) {} return envoyerUn(item); }
+    if (r.error && r.error.code === "23505") return "ok";
+  }
+  if (r.error) return estReseau(r) ? "reseau" : { refus: r.error.message };
+  return "ok";
+}
+var enCours = null;
+function envoyer() {
+  if (enCours) return enCours;
+  enCours = (async function () {
+    var items = (await qMine()).filter(function (x) { return x.etat === "a_envoyer"; }), res = { envoyes: 0 };
+    if (!items.length || navigator.onLine === false) return res;
+    var s = (await sb.auth.getSession()).data.session;
+    if (!s || s.user.id !== ME.id) return res;
+    if (HORS_LIGNE) {
+      var probe = await sb.from("profils").select("id").eq("id", s.user.id).maybeSingle();
+      if (probe.error) return res;
+      setTimeout(function () { booted = null; boot(s); }, 0); return res;
+    }
+    for (var i = 0; i < items.length; i++) {
+      var out = await envoyerUn(items[i]);
+      if (out === "reseau") break;
+      if (out === "ok") { await qDel(items[i].uuid); res.envoyes++; continue; }
+      items[i].etat = "bloque"; items[i].erreur = out.refus; await qPut(items[i]); res.refus = out.refus;
+    }
+    return res;
+  })().catch(function () { return {}; }).then(function (res) {
+    enCours = null; majNet();
+    if (res.envoyes && !$("qList").closest("[data-p]").hidden) loadMine();
+    if (res.envoyes && PROFILE && PROFILE.role === "admin") refreshCounts();
+    return res;
+  });
+  return enCours;
+}
+async function majNet() {
+  if (!ME) return;
+  var items = await qMine(), n = items.filter(function (x) { return x.etat !== "bloque"; }).length, nb = items.length - n, off = horsLigne(), t = "";
+  var pl = function (k, un, plus) { return k + " " + (k > 1 ? plus : un); };
+  $("bQ").hidden = !items.length; $("bQ").textContent = items.length || "";
+  if (off) t = "Hors connexion. " + (n ? pl(n, "saisie est gardée", "saisies sont gardées") + " sur cet appareil et partira" + (n > 1 ? "nt" : "") + " au retour du réseau." : "Le formulaire fonctionne : chaque saisie sera gardée sur cet appareil jusqu'au retour du réseau.");
+  else if (n) t = pl(n, "saisie attend", "saisies attendent") + " l'envoi.";
+  if (nb) t += (t ? " " : "") + pl(nb, "saisie a été refusée", "saisies ont été refusées") + " par la base : à corriger dans « Mes saisies ».";
+  $("net").hidden = !t; $("net").classList.toggle("off", off); $("netTxt").textContent = t; $("netGo").hidden = off || !n;
+}
+$("netGo").onclick = async function () { this.disabled = true; var r = await envoyer(); this.disabled = false; if (!r.envoyes && !r.refus) $("netTxt").textContent += " Le réseau ne répond pas pour l'instant ; nouvel essai automatique dans une minute."; };
+
+async function renderQueue() {
+  var items = await qMine();
+  $("qList").innerHTML = items.length ? '<p class="eyebrow">Sur cet appareil, pas encore envoyées</p>' + items.map(function (it) {
+    var x = Object.assign({}, it.data, { id: 0, statut: it.etat === "bloque" ? "bloque" : it.etat === "edition" ? "edition" : "local", soumis_le: it.cree_le, origine: "relais" });
+    return card(x, '<button class="btn sm" data-q="edit" data-u="' + esc(it.uuid) + '">Modifier</button><button class="btn sm danger" data-q="rm" data-u="' + esc(it.uuid) + '">Supprimer de l\'appareil</button>' + (it.erreur ? '<p class="msg err" style="flex-basis:100%;margin:0">Refus de la base : ' + esc(it.erreur) + "</p>" : ""));
+  }).join("") + '<p class="eyebrow" style="margin-top:22px">Déjà envoyées</p>' : "";
+}
+$("qList").onclick = async function (e) {
+  var b = e.target.closest("button[data-q]"); if (!b) return;
+  var it = await qGet(b.dataset.u); if (!it) { renderQueue(); return; }
+  if (b.dataset.q === "rm") { if (!confirm("Supprimer cette saisie de l'appareil ? Elle n'a pas été envoyée et sera perdue.")) return; await qDel(it.uuid); renderQueue(); return; }
+  /* Pendant la correction, la saisie ne part pas : l'envoi automatique pourrait sinon expédier l'ancienne version */
+  it.etat = "edition"; await qTx("readwrite", function (s) { return s.put(it); });
+  editId = it.op === "update" ? it.id : null; editQ = it.uuid; $("iClear").dataset.q = it.uuid; setForm(it.data); tab("saisie");
+  $("editNote").hidden = false; $("editNote").textContent = "Correction d'une saisie gardée sur cet appareil, pas encore envoyée.";
+  $("iSubmit").textContent = "Enregistrer et envoyer"; window.scrollTo({ top: 0, behavior: "smooth" });
+};
+$("iClear").addEventListener("click", function () {
+  /* Correction abandonnée : la saisie retourne dans la boîte d'envoi telle qu'elle était */
+  var u = this.dataset.q; delete this.dataset.q; if (!u) return;
+  qGet(u).then(function (it) { if (it && it.etat === "edition") { it.etat = it.erreur ? "bloque" : "a_envoyer"; qPut(it); } });
+}, true);
+/* Page fermée pendant une correction : la saisie retourne dans la boîte d'envoi à la réouverture */
+async function finEditions() { var l = await qMine(); for (var i = 0; i < l.length; i++) if (l[i].etat === "edition") { l[i].etat = l[i].erreur ? "bloque" : "a_envoyer"; await qPut(l[i]); } }
+
+window.addEventListener("online", function () { sb.auth.getSession().then(function () { envoyer(); }); majNet(); });
+window.addEventListener("offline", majNet);
+document.addEventListener("visibilitychange", function () { if (!document.hidden && ME) envoyer(); });
+setInterval(function () { if (ME) envoyer(); }, 60000);
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("sw.js", { scope: "./" }).catch(function (e) { console.warn("[C-VIT] Mode hors connexion indisponible : " + e.message); });
+  navigator.serviceWorker.addEventListener("message", function (e) { if (e.data && e.data.type === "cvit-envoyer" && ME) envoyer(); });
+}
+var installEv = null;
+window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); installEv = e; $("install").hidden = false; });
+window.addEventListener("appinstalled", function () { installEv = null; $("install").hidden = true; });
+$("install").onclick = async function () { if (!installEv) return; installEv.prompt(); await installEv.userChoice; installEv = null; this.hidden = true; };
+
 /* ---------- Import du fichier du CRASH ---------- */
 var MACROMAN = "ÄÅÇÉÑÖÜáàâäãåçéèêëíìîïñóòôöõúùûü", FIX = { 0x83: "É", 0x86: "", 0x88: "à", 0x8E: "é", 0x8F: "è", 0x90: "ê", 0x92: "'", 0x93: "“", 0x94: "”", 0x9C: "œ" };
 function decode(buf) {
@@ -513,10 +711,12 @@ function convert(text) {
     var d = pdate(d0); if (!d) { bad.push("ligne " + (r + 1) + " : " + d0); continue; }
     var prov = txt(g("province")); if (!prov) { bad.push("ligne " + (r + 1) + " : province absente"); continue; }
     var la = flt(g("latitude")), lo = flt(g("longitude")); if (la == null || lo == null || la < 7 || la > 24 || lo < 13 || lo > 24.5) { la = null; lo = null; }
-    var url = [g("url1"), g("url2"), g("url3")].map(function (u) { return String(u || "").trim().replace(/,$/, ""); }).filter(function (u) { return /^http/.test(u); })[0] || null;
+    var refs = [g("url1"), g("url2"), g("url3")].map(function (u) { return String(u || "").trim().replace(/,$/, ""); }).filter(Boolean);
+    /* La base n'accepte dans url que des adresses web ; une référence de fiche ou de bulletin va dans reference_source */
+    var url = refs.filter(function (u) { return /^https?:\/\//i.test(u); })[0] || null, ref = refs.filter(function (u) { return !/^https?:\/\//i.test(u); })[0] || null;
     out.push({ date_evenement: d, evenement: nrm("evenement", g("evenement")) || "Indéterminé", sous_evenement: txt(g("sousevenement")), thematique: nrm("thematique", g("thematique")), sous_thematique: txt(g("sousthematique")),
       acteur1: cap(g("acteur1")), acteur2: cap(g("acteur2")), inter1: int(g("inter1")), inter2: int(g("inter2")), interaction: int(g("interaction")), province: prov, departement: txt(g("departement")), commune: txt(g("commune")), localite: txt(g("localite")),
-      latitude: la, longitude: lo, geoprecision: int(g("geoprecision")), source: nrm("source", g("source")), type_source: int(g("typedesource")), url: url, pastoral: String(g("pastoral")).trim() === "1" ? true : null, description: txt(g("notesdecrivantevenement")),
+      latitude: la, longitude: lo, geoprecision: int(g("geoprecision")), source: nrm("source", g("source")), type_source: int(g("typedesource")), url: url, reference_source: txt(ref), pastoral: String(g("pastoral")).trim() === "1" ? true : null, description: txt(g("notesdecrivantevenement")),
       morts: int(g("morts")), blesses: int(g("blesses")), kidnappes: int(g("kidnappes")), arrestations: int(g("arrestation")), degats: int(g("degatsmateriels")), violence_sexuelle: int(g("violencesexuelle")), deplaces: int(g("personnesdeplacees")), numero_conflit: txt(g("numeroduconflit")), sequence: int(g("sequence")) });
   }
   return { rows: out, bad: bad, shifted: shifted };
@@ -530,7 +730,7 @@ function same(a, b) {
 }
 function findTwin(index, x) { var l = index.get(sig(x)); return l ? l.filter(function (y) { return same(x, y); })[0] : null; }
 function addTo(index, x) { var s = sig(x); if (!index.has(s)) index.set(s, []); index.get(s).push(x); }
-window.synexConvert = convert; window.synexDecode = decode;
+window.cvitConvert = convert; window.cvitDecode = decode;
 $("impFile").onchange = async function () {
   var f = this.files[0]; if (!f) return;
   $("impRes").innerHTML = '<p class="empty">Lecture du fichier…</p>';
