@@ -29,6 +29,8 @@ L'adresse `https://www.cvit.synergiesahel.org/?vigie=essai#/vigie` ouvre la page
 
 Sept bandes animées séparent les sections de la page (`motions/v1` à `v8`). Le fichier « a » va du blanc vers le gris, le fichier « b » du gris vers le blanc. Quatre fonds animés habillent les en-têtes de section : `s4-signal` (veille), `s2-egaliseur` (émissions), `s6-relais` (boucle d'information) et `s7-frequence` (bandeau bleu nuit de l'écoute). Le texte tient la gauche, le mouvement la droite ; sous 900 px de large, seuls le bandeau bleu nuit et son fond restent. Les fonds `s1`, `s3`, `s5`, `s8` et les transitions `v4`, `v6`, `v7`, `v9` sont dans le dossier `motions/` mais ne sont pas posés sur la page.
 
+Les blocs de couleur entrent par un balayage : les trois sections grises et le bandeau bleu nuit portent la classe `vg-volet`, qui fait passer un volet bleu nuit puis un volet bleu clair avant de montrer le contenu. Les quatre étapes de la boucle d'information sont des blocs du bleu nuit au gris, dévoilés l'un après l'autre (`vg-volet-suite`). Rien ne bouge si le visiteur a demandé moins d'animations.
+
 ## Langues
 
 Vigie démarre en cinq langues : le français et l'arabe tchadien pour les journaux, le magazine et le débat ; le kanembou, le zaghawa et le ngambaye pour les émissions régionales et les messages de prévention. Pour ajouter une langue, l'écrire dans le champ `langues` de la tranche concernée de `vigie.json`, l'ajouter à la liste déroulante « Langue » de la banque de programmes dans `index.html`, puis corriger les titres qui comptent les langues.
