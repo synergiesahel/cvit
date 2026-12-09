@@ -2,6 +2,10 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
+<script>
+/* HTTPS toujours : une adresse ouverte en http est renvoyée vers sa version chiffrée (hors essais en local) */
+if (location.protocol === "http:" && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) location.replace("https://" + location.host + location.pathname + location.search + location.hash);
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tableau de bord des conflits | Chad Conflict and Violence Tracker</title>
 <meta name="description" content="Tableau de bord du Chad Conflict and Violence Tracker : incidents de conflit dans les 23 provinces du Tchad, collectés par le C-VIT à partir du 1er janvier 2027, avec la série historique du CRASH sur trois provinces de 2021 à 2026, foyers, saisonnalité, escalade, journal et export.">
