@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /relais/
+Disallow: /supabase/
+Disallow: /outils/
+
+Sitemap: https://www.cvit.synergiesahel.org/sitemap.xml
