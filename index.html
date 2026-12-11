@@ -1437,24 +1437,9 @@ body.vg-ecoute{padding-bottom:60px}
 "use strict";
 var DEFAUT = "apercu";
 var TITRES = { "apercu": "Chad Conflict and Violence Tracker · Le conflit, lisible avant la crise", "veille": "Veille · Chad Conflict and Violence Tracker", "impact": "Impact · Chad Conflict and Violence Tracker", "prise-en-charge": "Prise en charge · Chad Conflict and Violence Tracker", "radios": "Radios relais · Chad Conflict and Violence Tracker", "vigie": "Vigie, la web radio · Chad Conflict and Violence Tracker", "prevention": "Prévention · Chad Conflict and Violence Tracker", "news": "News · Chad Conflict and Violence Tracker", "tableau-de-bord": "Tableau de bord · Chad Conflict and Violence Tracker", "contact": "Nous contacter · Chad Conflict and Violence Tracker" };
-var pages = {}, liens = {}, courante = null, anim = null;
+var pages = {}, liens = {}, courante = null;
 document.querySelectorAll("[data-route]").forEach(function (el) { pages[el.getAttribute("data-route")] = el; });
 document.querySelectorAll("[data-nav]").forEach(function (el) { liens[el.getAttribute("data-nav")] = el; });
-var calme = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-function fmt(n) { return n.toLocaleString("fr-FR"); }
-function compteurs(page) {
-  var champs = page.querySelectorAll("[data-compteur]");
-  return;
-  if (anim) cancelAnimationFrame(anim);
-  var t0 = null;
-  function pas(t) {
-    if (t0 === null) t0 = t;
-    var k = Math.min(1, (t - t0) / 1800), p = 1 - Math.pow(1 - k, 3);
-    champs.forEach(function (el) { el.textContent = fmt(Math.round(+el.getAttribute("data-compteur") * p)); });
-    anim = k < 1 ? requestAnimationFrame(pas) : null;
-  }
-  anim = requestAnimationFrame(pas);
-}
 function route() {
   var brut = (location.hash || "").replace(/^#\/?/, "");
   return Object.prototype.hasOwnProperty.call(pages, brut) ? brut : DEFAUT;
@@ -1466,7 +1451,6 @@ function affiche(r, haut) {
   document.title = TITRES[r] || TITRES[DEFAUT];
   courante = r;
   if (haut) { window.scrollTo(0, 0); var t = pages[r].querySelector(".page-title-anchor"); if (t) t.focus({ preventScroll: true }); }
-  compteurs(pages[r]);
 }
 var vtReduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches, vtSrc = null;
 function relance(r) { var pg = pages[r]; pg.classList.remove("go"); void pg.offsetWidth; pg.classList.add("go"); }
