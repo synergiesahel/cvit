@@ -118,8 +118,8 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
       <label for="sOrg">Organisation</label><input id="sOrg" autocomplete="organization">
       <div class="grid"><div><label for="sProv">Province de suivi</label><select id="sProv"></select></div><div><label for="sTel">Téléphone</label><input id="sTel" type="tel" autocomplete="tel"></div></div>
       <label for="sEmail" class="req">Adresse e-mail</label><input id="sEmail" type="email" autocomplete="email" required>
-      <label for="sPass" class="req">Mot de passe</label><input id="sPass" type="password" autocomplete="new-password" minlength="8" required>
-      <p class="hint">8 caractères au moins. Le compte est activé par l'administrateur du Chad Conflict and Violence Tracker après vérification.</p>
+      <label for="sPass" class="req">Mot de passe</label><input id="sPass" type="password" autocomplete="new-password" minlength="10" required>
+      <p class="hint">10 caractères au moins, dont une minuscule, une majuscule et un chiffre. Le compte est activé par l'administrateur du Chad Conflict and Violence Tracker après vérification.</p>
       <div class="row"><button class="btn pri" type="submit">Demander un compte</button></div>
     </form>
     <form id="fReset" hidden>
@@ -127,7 +127,8 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
       <div class="row"><button class="btn pri" type="submit">Recevoir un lien de réinitialisation</button><button class="linkbtn" type="button" id="backLogin">Retour</button></div>
     </form>
     <form id="fNewPass" hidden>
-      <label for="nPass">Nouveau mot de passe</label><input id="nPass" type="password" autocomplete="new-password" minlength="8" required>
+      <label for="nPass">Nouveau mot de passe</label><input id="nPass" type="password" autocomplete="new-password" minlength="10" required>
+      <p class="hint">10 caractères au moins, dont une minuscule, une majuscule et un chiffre.</p>
       <div class="row"><button class="btn pri" type="submit">Enregistrer le mot de passe</button></div>
     </form>
     <p class="msg" id="authMsg" aria-live="polite"></p>
@@ -242,15 +243,21 @@ $("authTabs").onclick = function (e) { var b = e.target.closest("button"); if (b
 $("toReset").onclick = function () { showAuth("fReset"); };
 $("backLogin").onclick = function () { showAuth("fLogin"); };
 var here = location.origin + location.pathname;
+/* Même règle que dans Supabase (Authentication, Email) : 10 caractères, une minuscule, une majuscule, un chiffre */
+var REGLE_MDP = "Le mot de passe doit compter 10 caractères au moins, dont une minuscule, une majuscule et un chiffre.";
+var mdpFaible = function (m) { return m.length < 10 || !/[a-z]/.test(m) || !/[A-Z]/.test(m) || !/[0-9]/.test(m); };
+var msgMdp = function (err) { return err.code === "weak_password" || /password/i.test(err.message) && /(least|weak|contain)/i.test(err.message) ? REGLE_MDP : err.message; };
 $("fLogin").onsubmit = async function (e) {
   e.preventDefault(); say("authMsg", "Connexion…");
   var r = await sb.auth.signInWithPassword({ email: $("lEmail").value.trim(), password: $("lPass").value });
   if (r.error) say("authMsg", r.error.message === "Invalid login credentials" ? "Adresse ou mot de passe incorrect." : /confirm/i.test(r.error.message) ? "Confirmez d'abord votre adresse avec le lien reçu par e-mail." : r.error.message, "err");
 };
 $("fSignup").onsubmit = async function (e) {
-  e.preventDefault(); say("authMsg", "Envoi de la demande…");
+  e.preventDefault();
+  if (mdpFaible($("sPass").value)) { say("authMsg", REGLE_MDP, "err"); return; }
+  say("authMsg", "Envoi de la demande…");
   var r = await sb.auth.signUp({ email: $("sEmail").value.trim(), password: $("sPass").value, options: { emailRedirectTo: here, data: { nom: $("sNom").value.trim(), organisation: $("sOrg").value.trim(), province: $("sProv").value, telephone: $("sTel").value.trim() } } });
-  if (r.error) { say("authMsg", /already/i.test(r.error.message) ? "Un compte existe déjà avec cette adresse." : r.error.message, "err"); return; }
+  if (r.error) { say("authMsg", /already/i.test(r.error.message) ? "Un compte existe déjà avec cette adresse." : msgMdp(r.error), "err"); return; }
   if (!r.data.session) say("authMsg", "Demande enregistrée. Ouvrez le lien de confirmation reçu par e-mail, puis attendez l'activation par l'administrateur.", "ok");
 };
 $("fReset").onsubmit = async function (e) {
@@ -260,8 +267,9 @@ $("fReset").onsubmit = async function (e) {
 };
 $("fNewPass").onsubmit = async function (e) {
   e.preventDefault();
+  if (mdpFaible($("nPass").value)) { say("authMsg", REGLE_MDP, "err"); return; }
   var r = await sb.auth.updateUser({ password: $("nPass").value });
-  say("authMsg", r.error ? r.error.message : "Mot de passe enregistré.", r.error ? "err" : "ok");
+  say("authMsg", r.error ? msgMdp(r.error) : "Mot de passe enregistré.", r.error ? "err" : "ok");
   if (!r.error) setTimeout(function () { location.replace(here); }, 900);
 };
 $("logout").onclick = async function () {
