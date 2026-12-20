@@ -377,9 +377,10 @@ async function boot(session) {
 
 /* ---------- Double authentification ----------
    Code à 6 chiffres d'une application d'authentification (Google Authenticator, Microsoft Authenticator…), service inclus dans l'offre gratuite de Supabase.
-   Administrateurs : obligatoire. Relais : au choix, depuis l'onglet « Sécurité du compte ».
-   MFA_OBLIGATOIRE_ADMIN doit rester identique à la règle de la base (prive.est_admin, migration 20261220_double_authentification.sql). */
-var MFA_OBLIGATOIRE_ADMIN = true;
+   Au choix pour tous les comptes, administrateurs compris, depuis l'onglet « Sécurité du compte » (choix du 20 décembre 2026).
+   MFA_OBLIGATOIRE_ADMIN doit rester identique à la règle de la base (prive.est_admin, migration 20261220_double_authentification.sql) :
+   à true, un administrateur sans code l'active avant d'ouvrir l'administration. */
+var MFA_OBLIGATOIRE_ADMIN = false;
 var MFA_ATTENTE = false, mfaFacteur = null, mfaRemplace = [], mfaDepuisOnglet = false, SECU_NOTE = "";
 function niveau() { return sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function (r) { return r.data || {}; }).catch(function () { return {}; }); }
 function codeOk(c) { return /^[0-9]{6}$/.test(c); }

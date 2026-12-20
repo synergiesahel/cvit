@@ -33,12 +33,12 @@ Le formulaire de l'espace relais marche comme un lien Kobo ouvert dans Chrome : 
 ## Double authentification (espace relais)
 
 - Code à 6 chiffres d'une application d'authentification gratuite (Google Authenticator, Microsoft Authenticator…). Service inclus dans l'offre gratuite de Supabase ; aucun SMS.
-- Administrateurs : obligatoire. À la première connexion après la mise en ligne, l'espace affiche un code à scanner ; les onglets d'administration s'ouvrent une fois le premier code accepté. La base refuse les droits d'administrateur à une connexion qui n'a pas donné le code (`prive.est_admin`, migration `supabase/migrations/20261220_double_authentification.sql`).
-- Relais : au choix, onglet « Sécurité du compte ». Un relais qui l'a activée ne peut envoyer de saisie qu'après avoir donné le code. Le formulaire reste utilisable hors connexion sur un téléphone déjà connecté.
-- Onglet « Sécurité du compte » : état, changement de téléphone (le nouveau remplace l'ancien dès son premier code), désactivation pour les relais.
-- Mot de passe oublié : un compte protégé donne aussi son code avant d'enregistrer le nouveau mot de passe (exigence de Supabase).
+- Au choix pour tous les comptes, administrateurs compris (choix du 20 décembre 2026), depuis l'onglet « Sécurité du compte » : activation, changement de téléphone (le nouveau remplace l'ancien dès son premier code), désactivation.
+- Un compte qui l'a activée donne le code à chaque connexion. La base refuse ses droits (administration, saisies) à une connexion qui n'a pas donné le code (`prive.est_admin` et `prive.est_relais_actif`, migration `supabase/migrations/20261220_double_authentification.sql`). Un compte qui ne l'a pas activée garde le mot de passe seul.
+- Le formulaire reste utilisable hors connexion sur un téléphone déjà connecté.
+- Mot de passe oublié : un compte protégé donne aussi son code avant d'enregistrer le nouveau mot de passe (exigence de Supabase, valable aussi dans l'Académie, qui partage les comptes).
 - Téléphone perdu sans la clé notée à l'activation : le gestionnaire du projet Supabase retire l'appareil du compte (Authentication, Users, le compte, facteurs MFA), puis la personne l'active de nouveau.
-- Ordre de mise en ligne : publier d'abord `relais/index.html`, appliquer la migration ensuite. Pour rendre la double authentification facultative aussi pour les administrateurs : `true` devient `false` dans `prive.est_admin` et `MFA_OBLIGATOIRE_ADMIN` devient `false` dans `relais/index.html`.
+- Ordre de mise en ligne : publier d'abord `relais/index.html`, appliquer la migration ensuite. Pour la rendre obligatoire pour les administrateurs : `false` devient `true` dans `prive.est_admin` et `MFA_OBLIGATOIRE_ADMIN` devient `true` dans `relais/index.html`.
 - Essais : `supabase/tests/test_double_authentification.sql` (copie locale de la base, sans données réelles).
 
 ## Analyse par IA du tableau de bord
