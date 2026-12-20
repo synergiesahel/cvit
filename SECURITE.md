@@ -37,16 +37,6 @@
 - Seuls les 400 événements validés et leurs colonnes publiques sont lisibles, comme prévu.
 - Pages : tout texte venu de la base passe par `esc`, aucune fonction `eval`, liens limités à http et https. http renvoie vers https sur www.cvit.synergiesahel.org.
 
-## Points ouverts relevés par l'audit
+## Points ouverts
 
-- Critique : l'inscription est ouverte et l'adresse n'est pas confirmée (« Confirm email » désactivé). L'Académie, qui partage ce projet Supabase, reconnaît ses membres par leur adresse : quelqu'un qui connaît l'adresse d'un membre sans compte peut créer ce compte et entrer dans l'Académie à sa place. Correctif : activer « Confirm email » dans Supabase (Authentication, Sign In / Providers, Email).
-- La fonction `prive.creer_profil` nomme administrateur toute inscription avec salamat@synergiesahel.org : à retirer (migration `supabase/migrations/20261211_durcissement_droits.sql`, à appliquer).
-- Droits inutiles à retirer (TRUNCATE sur les tables, exécution des fonctions internes par les visiteurs) : même migration.
-- Aucun administrateur n'a activé la double authentification.
-- L'adresse sans www (cvit.synergiesahel.org) ne s'ouvre pas : ajouter l'enregistrement DNS qui la renvoie vers GitHub Pages.
-
-## À faire hors du code
-
-- Supabase, Authentification : activer la protection contre les mots de passe compromis.
-- GitHub : activer le blocage des secrets à l'envoi (Settings, Code security, Push protection) ; non modifiable par l'API depuis l'outil utilisé.
-- Limite de GitHub Pages : pas d'en-têtes HTTP (HSTS, X-Frame-Options). Pour les obtenir, placer le site derrière un service comme Cloudflare.
+Les faiblesses encore à corriger et les réglages restant à faire ne sont pas décrits dans ce dépôt, qui est public. Leur liste est tenue par l'équipe dans le dossier partagé du projet.
