@@ -89,6 +89,11 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
 .netbar.off{background:#FBF3E8}.netbar p{flex:1;min-width:220px}
 .badge.n{background:var(--accent)}
 .offnote{color:var(--muted);padding:24px 0}
+.etapes{margin:14px 0 0;padding-left:20px;line-height:1.6;font-size:14.5px}.etapes li{margin-bottom:6px}
+.qr{display:block;width:200px;height:200px;margin:14px 0 6px;border:1px solid var(--border);border-radius:3px;background:#fff}
+.cle{font-family:var(--mono);font-size:14px;letter-spacing:.06em;word-break:break-all;background:var(--tint);border-radius:3px;padding:8px 10px;margin-top:6px}
+.code{font-family:var(--mono);font-size:22px;letter-spacing:.3em;text-align:center;max-width:220px}
+.secu{max-width:640px}.secu p{line-height:1.6}
 </style>
 </head>
 <body>
@@ -129,6 +134,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
     <form id="fNewPass" hidden>
       <label for="nPass">Nouveau mot de passe</label><input id="nPass" type="password" autocomplete="new-password" minlength="10" required>
       <p class="hint">10 caractères au moins, avec une minuscule, une majuscule et un chiffre.</p>
+      <div id="nCodeBox" hidden><label for="nCode">Code à 6 chiffres de l'application d'authentification</label><input id="nCode" class="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6"></div>
       <div class="row"><button class="btn pri" type="submit">Enregistrer le mot de passe</button></div>
     </form>
     <p class="msg" id="authMsg" aria-live="polite"></p>
@@ -140,6 +146,36 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
     <p class="lede">Votre demande est enregistrée. L'administrateur du Chad Conflict and Violence Tracker active les comptes relais après vérification ; vous pourrez alors saisir des incidents avec ce même identifiant.</p>
   </section>
 
+  <!-- Double authentification -->
+  <section id="vMfa" class="authbox" hidden>
+    <div id="mfaCode">
+      <h2 style="font-size:18px">Code de vérification</h2>
+      <p class="lede">Ouvrez votre application d'authentification et saisissez le code à 6 chiffres affiché pour C-VIT. Le code change toutes les 30 secondes.</p>
+      <form id="fMfaCode">
+        <label for="mCode">Code à 6 chiffres</label><input id="mCode" class="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <div class="row"><button class="btn pri" type="submit">Vérifier</button></div>
+      </form>
+      <p class="hint">Téléphone perdu ou changé : réinstallez le code avec la clé notée lors de l'activation, ou demandez au gestionnaire de la base du C-VIT de retirer l'ancien appareil de votre compte.</p>
+    </div>
+    <div id="mfaInscr" hidden>
+      <h2 style="font-size:18px" id="mfaTitre">Activer la double authentification</h2>
+      <p class="lede" id="mfaLede"></p>
+      <ol class="etapes">
+        <li>Installez sur votre téléphone une application d'authentification gratuite, par exemple Google Authenticator ou Microsoft Authenticator.</li>
+        <li>Dans cette application, ajoutez un compte et scannez le code ci-dessous.</li>
+        <li>Saisissez le code à 6 chiffres que l'application affiche pour C-VIT.</li>
+      </ol>
+      <img id="mfaQr" class="qr" alt="Code à scanner avec l'application d'authentification" width="200" height="200" hidden>
+      <p class="hint">Scan impossible : saisissez cette clé dans l'application. Notez-la et gardez-la hors du téléphone : elle permet de réinstaller le code sur un nouvel appareil.</p>
+      <p class="cle" id="mfaCle"></p>
+      <form id="fMfaInscr">
+        <label for="mCode2">Code à 6 chiffres affiché par l'application</label><input id="mCode2" class="code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+        <div class="row"><button class="btn pri" type="submit">Activer</button><button class="btn" type="button" id="mfaAnnuler" hidden>Annuler</button></div>
+      </form>
+    </div>
+    <p class="msg" id="mfaMsg" aria-live="polite"></p>
+  </section>
+
   <!-- Application -->
   <section id="vApp" hidden>
     <div class="tabs" id="appTabs">
@@ -149,6 +185,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
       <button type="button" data-t="relais" data-admin hidden>Relais <span class="badge" id="bRel" hidden></span></button>
       <button type="button" data-t="import" data-admin hidden>Importer un fichier</button>
       <button type="button" data-t="toutes" data-admin hidden>Toutes les saisies</button>
+      <button type="button" data-t="securite">Sécurité du compte</button>
     </div>
     <div class="netbar" id="net" hidden aria-live="polite"><p id="netTxt"></p><button class="btn sm" type="button" id="netGo" hidden>Envoyer maintenant</button></div>
 
@@ -192,6 +229,7 @@ table{width:100%;border-collapse:collapse;font-size:13.5px}th{text-align:left;fo
       <label><input type="checkbox" id="impPub" checked>Publier directement les lignes importées (sinon, elles rejoignent la file « À valider »)</label>
       <div id="impRes"></div>
     </div>
+    <div data-p="securite" hidden><div class="secu" id="secuBox"></div></div>
     <div data-p="toutes" hidden>
       <div class="filterbar"><input type="search" id="tQ" placeholder="Rechercher"><select id="tSt"><option value="">Tous les statuts</option><option value="en_attente">En attente</option><option value="valide">Validées</option><option value="rejete">Rejetées</option></select></div>
       <div id="tList"></div>
@@ -267,6 +305,13 @@ $("fReset").onsubmit = async function (e) {
 $("fNewPass").onsubmit = async function (e) {
   e.preventDefault();
   if (!mdpValide($("nPass").value)) { say("authMsg", REGLE_MDP, "err"); return; }
+  /* Un compte protégé par la double authentification donne son code avant de changer de mot de passe */
+  var n = await niveau();
+  if (n.currentLevel === "aal1" && n.nextLevel === "aal2") {
+    if ($("nCodeBox").hidden) { $("nCodeBox").hidden = false; $("nCode").required = true; $("nCode").focus(); say("authMsg", "Ce compte est protégé par la double authentification : saisissez aussi le code de votre application."); return; }
+    var v = await verifierCode($("nCode").value);
+    if (v) { say("authMsg", v, "err"); return; }
+  }
   var r = await sb.auth.updateUser({ password: $("nPass").value });
   say("authMsg", r.error ? erreurMdp(r.error.message) : "Mot de passe enregistré.", r.error ? "err" : "ok");
   if (!r.error) setTimeout(function () { location.replace(here); }, 900);
@@ -291,12 +336,13 @@ sb.auth.onAuthStateChange(function (ev, session) {
    Le relais déjà connecté sur cet appareil n'attend pas : son formulaire s'ouvre après 2 secondes en mode hors connexion. */
 setTimeout(function () { if (booted === null && !recovering && profilLocal() && jetonGarde()) boot(null); }, navigator.onLine === false ? 300 : 2000);
 
-function show(v) { ["vAuth", "vWait", "vApp"].forEach(function (x) { $(x).hidden = x !== v; }); }
+function show(v) { ["vAuth", "vWait", "vMfa", "vApp"].forEach(function (x) { $(x).hidden = x !== v; }); }
 var booted = null;
 async function boot(session) {
   var uid = session && session.user ? session.user.id : null;
   if (booted === uid && uid) return; booted = uid;
-  var local = profilLocal();
+  var local = profilLocal(), aal = {};
+  MFA_ATTENTE = false;
   if (!session) {
     if (HORS_LIGNE && ME && local && ME.id === local.id && !$("vApp").hidden) return;
     /* Pas de session renvoyée mais un jeton toujours enregistré : le renouvellement a échoué faute de réseau.
@@ -305,6 +351,10 @@ async function boot(session) {
     else { ME = null; HORS_LIGNE = false; $("who").hidden = $("logout").hidden = true; show("vAuth"); showAuth("fLogin"); if (navigator.onLine === false) say("authMsg", "Pas de connexion. La première connexion sur cet appareil demande du réseau ; ensuite, le formulaire s'ouvre et enregistre les saisies sans connexion."); return; }
   } else {
     ME = session.user;
+    /* Compte protégé par la double authentification, connecté par mot de passe seulement : le code est demandé avant tout */
+    aal = await niveau();
+    if (recovering) return;
+    if (aal.currentLevel === "aal1" && aal.nextLevel === "aal2") { voirMfa("code"); return; }
     var p = await sb.from("profils").select("*").eq("id", ME.id).maybeSingle();
     if (p.error && local && local.id === ME.id) { PROFILE = local.profil; HORS_LIGNE = true; }
     else {
@@ -316,11 +366,117 @@ async function boot(session) {
   if (!PROFILE || !PROFILE.actif) { show("vWait"); $("title").textContent = "Compte en attente"; return; }
   if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(function () {});
   var admin = PROFILE.role === "admin";
+  /* Les droits d'administrateur demandent la double authentification : sans elle, l'administrateur l'active d'abord */
+  if (admin && MFA_OBLIGATOIRE_ADMIN && !HORS_LIGNE && aal.currentLevel !== "aal2") { voirMfa("inscription"); return; }
   $("title").textContent = admin ? "Saisie et validation" : "Signaler un incident";
   $("lede").textContent = admin ? "Vous administrez le Chad Conflict and Violence Tracker : vous validez les saisies des relais, activez leurs comptes et importez les fichiers du CRASH." : "Chaque saisie est relue par l'administrateur avant d'apparaître dans le tableau de bord.";
   Array.prototype.forEach.call(document.querySelectorAll("[data-admin]"), function (b) { b.hidden = !admin; });
   show("vApp"); restoreDraft(); initPick(); loadLists(); if (admin && !HORS_LIGNE) refreshCounts();
   finEditions().then(envoyer);
+}
+
+/* ---------- Double authentification ----------
+   Code à 6 chiffres d'une application d'authentification (Google Authenticator, Microsoft Authenticator…), service inclus dans l'offre gratuite de Supabase.
+   Au choix pour tous les comptes, administrateurs compris, depuis l'onglet « Sécurité du compte » (choix du 20 décembre 2026).
+   MFA_OBLIGATOIRE_ADMIN doit rester identique à la règle de la base (prive.est_admin, migration 20261220_double_authentification.sql) :
+   à true, un administrateur sans code l'active avant d'ouvrir l'administration. */
+var MFA_OBLIGATOIRE_ADMIN = false;
+var MFA_ATTENTE = false, mfaFacteur = null, mfaRemplace = [], mfaDepuisOnglet = false, SECU_NOTE = "";
+function niveau() { return sb.auth.mfa.getAuthenticatorAssuranceLevel().then(function (r) { return r.data || {}; }).catch(function () { return {}; }); }
+function codeOk(c) { return /^[0-9]{6}$/.test(c); }
+function msgMfa(err) {
+  var m = (err && err.message) || "";
+  if (/invalid.*(code|totp)|code.*invalid/i.test(m) || (err && err.code === "mfa_verification_failed")) return "Code incorrect ou expiré. Saisissez le code affiché en ce moment par l'application.";
+  if (err && (err.status === 429 || /rate limit|too many/i.test(m))) return "Trop d'essais. Attendez une minute avant de recommencer.";
+  if (!err || !err.status || /fetch|network/i.test(m)) return "Pas de réponse du serveur. Vérifiez la connexion et recommencez.";
+  return m;
+}
+/* Vérifie un code pour le facteur déjà actif du compte ; renvoie un message d'erreur ou rien */
+async function verifierCode(code) {
+  code = String(code || "").replace(/\s/g, "");
+  if (!codeOk(code)) return "Le code compte 6 chiffres.";
+  var l = await sb.auth.mfa.listFactors();
+  if (l.error) return msgMfa(l.error);
+  var f = (l.data.totp || [])[0];
+  if (!f) return "Aucune application d'authentification n'est liée à ce compte.";
+  var r = await sb.auth.mfa.challengeAndVerify({ factorId: f.id, code: code });
+  return r.error ? msgMfa(r.error) : "";
+}
+function voirMfa(mode) {
+  MFA_ATTENTE = mode !== "onglet";
+  $("who").hidden = $("logout").hidden = false; $("who").textContent = ME.email;
+  $("mfaCode").hidden = mode !== "code"; $("mfaInscr").hidden = mode === "code";
+  say("mfaMsg", ""); $("mCode").value = $("mCode2").value = "";
+  show("vMfa");
+  if (mode === "code") { $("title").textContent = "Vérification en deux étapes"; $("lede").textContent = "Votre compte est protégé : le code de votre téléphone est demandé en plus du mot de passe."; $("mCode").focus(); return; }
+  mfaDepuisOnglet = mode === "onglet";
+  $("mfaAnnuler").hidden = !mfaDepuisOnglet;
+  $("title").textContent = "Double authentification";
+  $("lede").textContent = "Le mot de passe seul ne suffit plus pour ouvrir le compte : il faut aussi le code affiché par votre téléphone.";
+  $("mfaTitre").textContent = mfaRemplace.length ? "Lier un nouveau téléphone" : "Activer la double authentification";
+  $("mfaLede").textContent = mfaDepuisOnglet
+    ? (mfaRemplace.length ? "Le nouveau téléphone remplace l'ancien dès que son premier code est accepté." : "À chaque connexion, un code à 6 chiffres affiché par votre téléphone vous sera demandé en plus du mot de passe.")
+    : "Les comptes d'administrateur du C-VIT sont protégés par un code à 6 chiffres affiché par le téléphone, demandé à chaque connexion en plus du mot de passe. Activez-le une fois pour ouvrir l'espace d'administration.";
+  inscrire();
+}
+async function inscrire() {
+  $("mfaQr").hidden = true; $("mfaCle").textContent = ""; mfaFacteur = null;
+  say("mfaMsg", "Préparation du code…");
+  /* Une activation commencée puis abandonnée est retirée avant d'en créer une nouvelle */
+  var l = await sb.auth.mfa.listFactors();
+  if (!l.error) for (var i = 0; i < (l.data.all || []).length; i++) { var f = l.data.all[i]; if (f.factor_type === "totp" && f.status !== "verified") await sb.auth.mfa.unenroll({ factorId: f.id }); }
+  var nom = "C-VIT " + new Date().toLocaleString("fr-FR", { day: "numeric", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit", second: "2-digit" });
+  var r = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: nom, issuer: "C-VIT" });
+  if (r.error) { say("mfaMsg", msgMfa(r.error), "err"); return; }
+  mfaFacteur = r.data.id;
+  $("mfaQr").src = r.data.totp.qr_code; $("mfaQr").hidden = false;
+  $("mfaCle").textContent = r.data.totp.secret.replace(/(.{4})/g, "$1 ").trim();
+  say("mfaMsg", "");
+}
+$("fMfaCode").onsubmit = async function (e) {
+  e.preventDefault(); var b = this.querySelector("button[type=submit]"); b.disabled = true; say("mfaMsg", "Vérification…");
+  var err = await verifierCode($("mCode").value); b.disabled = false;
+  if (err) { say("mfaMsg", err, "err"); $("mCode").select(); return; }
+  say("mfaMsg", ""); var s = (await sb.auth.getSession()).data.session; booted = null; boot(s);
+};
+$("fMfaInscr").onsubmit = async function (e) {
+  e.preventDefault();
+  var code = $("mCode2").value.replace(/\s/g, "");
+  if (!mfaFacteur) { inscrire(); return; }
+  if (!codeOk(code)) { say("mfaMsg", "Le code compte 6 chiffres.", "err"); return; }
+  var b = this.querySelector("button[type=submit]"); b.disabled = true; say("mfaMsg", "Vérification…");
+  var r = await sb.auth.mfa.challengeAndVerify({ factorId: mfaFacteur, code: code }); b.disabled = false;
+  if (r.error) { say("mfaMsg", msgMfa(r.error), "err"); $("mCode2").select(); return; }
+  /* Changement de téléphone : l'ancien appareil est retiré une fois le nouveau vérifié */
+  for (var i = 0; i < mfaRemplace.length; i++) await sb.auth.mfa.unenroll({ factorId: mfaRemplace[i] });
+  var remplace = mfaRemplace.length > 0; mfaRemplace = []; mfaFacteur = null;
+  var s = (await sb.auth.getSession()).data.session; booted = null; await boot(s);
+  if (mfaDepuisOnglet || remplace) { SECU_NOTE = remplace ? "Le nouveau téléphone est lié au compte ; l'ancien ne donne plus accès." : "Double authentification activée."; tab("securite"); }
+};
+$("mfaAnnuler").onclick = function () { mfaRemplace = []; mfaFacteur = null; MFA_ATTENTE = false; show("vApp"); tab("securite"); };
+async function loadSecurite() {
+  var box = $("secuBox"); box.innerHTML = '<p class="empty">Chargement…</p>';
+  var l = await sb.auth.mfa.listFactors();
+  if (l.error) { box.innerHTML = '<p class="msg err">' + esc(msgMfa(l.error)) + "</p>"; return; }
+  var actifs = l.data.totp || [], admin = PROFILE && PROFILE.role === "admin", oblig = admin && MFA_OBLIGATOIRE_ADMIN;
+  if (actifs.length) {
+    box.innerHTML = '<p><span class="tag t-val">Activée</span></p><p style="margin-top:10px">Votre compte demande, à chaque connexion, le code à 6 chiffres de votre application d\'authentification (activée le ' + esc(fdate(actifs[0].created_at)) + ").</p>" +
+      '<div class="row"><button class="btn" type="button" data-s="changer">Changer de téléphone</button>' + (oblig ? "" : '<button class="btn danger" type="button" data-s="retirer">Désactiver</button>') + "</div>" +
+      (oblig ? '<p class="hint">Obligatoire pour les administrateurs : elle ne peut pas être désactivée sur ce compte.</p>' : "") + '<p class="msg" id="secuMsg" aria-live="polite"></p>';
+  } else {
+    box.innerHTML = '<p><span class="tag t-off">Non activée</span></p><p style="margin-top:10px">Avec la double authentification, votre mot de passe ne suffit plus pour ouvrir votre compte : il faut aussi le code à 6 chiffres affiché par votre téléphone. Le téléphone n\'a pas besoin de réseau pour afficher ce code.</p>' +
+      '<div class="row"><button class="btn pri" type="button" data-s="activer">Activer la double authentification</button></div><p class="msg" id="secuMsg" aria-live="polite"></p>';
+  }
+  if (SECU_NOTE) { say("secuMsg", SECU_NOTE, "ok"); SECU_NOTE = ""; }
+  box.onclick = async function (e) {
+    var b = e.target.closest("button[data-s]"); if (!b) return;
+    if (b.dataset.s === "activer") { mfaRemplace = []; voirMfa("onglet"); return; }
+    if (b.dataset.s === "changer") { mfaRemplace = actifs.map(function (f) { return f.id; }); voirMfa("onglet"); return; }
+    if (!confirm("Désactiver la double authentification ? Le mot de passe suffira de nouveau pour ouvrir ce compte.")) return;
+    b.disabled = true;
+    for (var i = 0; i < actifs.length; i++) { var r = await sb.auth.mfa.unenroll({ factorId: actifs[i].id }); if (r.error) { b.disabled = false; say("secuMsg", msgMfa(r.error), "err"); return; } }
+    await sb.auth.refreshSession(); await loadSecurite(); say("secuMsg", "Double authentification désactivée.", "ok");
+  };
 }
 
 /* ---------- Onglets ---------- */
@@ -332,10 +488,10 @@ function tab(t) {
   /* Les listes de l'administrateur viennent de la base : sans réseau, on le dit au lieu d'afficher une liste vide */
   var panneau = document.querySelector('#vApp > div[data-p="' + t + '"]'), note = panneau.querySelector(".offnote");
   if (t !== "saisie" && t !== "mes") {
-    if (horsLigne()) { if (!note) panneau.insertAdjacentHTML("afterbegin", '<p class="offnote">Pas de connexion : cette liste s\'affichera au retour du réseau.</p>'); return; }
+    if (horsLigne()) { if (!note) panneau.insertAdjacentHTML("afterbegin", '<p class="offnote">' + (t === "securite" ? "Pas de connexion : la sécurité du compte se règle au retour du réseau." : "Pas de connexion : cette liste s'affichera au retour du réseau.") + "</p>"); return; }
     if (note) note.remove();
   }
-  if (t === "mes") loadMine(); if (t === "valider") loadQueue(); if (t === "relais") loadRelais(); if (t === "toutes") loadAll();
+  if (t === "mes") loadMine(); if (t === "valider") loadQueue(); if (t === "relais") loadRelais(); if (t === "toutes") loadAll(); if (t === "securite") loadSecurite();
 }
 
 /* ---------- Formulaire ---------- */
@@ -594,7 +750,7 @@ function envoyer() {
   if (enCours) return enCours;
   enCours = (async function () {
     var items = (await qMine()).filter(function (x) { return x.etat === "a_envoyer"; }), res = { envoyes: 0 };
-    if (!items.length || navigator.onLine === false) return res;
+    if (!items.length || navigator.onLine === false || MFA_ATTENTE) return res;
     var s = (await sb.auth.getSession()).data.session;
     if (!s || s.user.id !== ME.id) return res;
     if (HORS_LIGNE) {
